@@ -1,0 +1,51 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Header levels should only increment by one level at a time.",
+         "policy" : "error",
+         "rule" : "MD001"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 3,
+         "message" : "Header levels should only increment by one level at a time.",
+         "policy" : "error",
+         "rule" : "MD001"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Header levels should only increment by one level at a time.",
+         "policy" : "error",
+         "rule" : "MD001"
+      }
+   ]
+}

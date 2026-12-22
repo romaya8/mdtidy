@@ -1,0 +1,115 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Ordered list item prefix (expected 1., got 2.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Ordered list item prefix (expected 1., got 2.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 13,
+         "message" : "Ordered list item prefix (expected 1., got 2.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ],
+   "result" : {
+      "attempts" : 2,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,5 +1,5 @@\n 1. earlier run\n-2. safe correction\n+1. safe correction\n \n # Boundary\n \n",
+      "edit_log" : [
+         {
+            "end_byte" : 16,
+            "reason" : "ordered list prefix",
+            "replacement" : "1",
+            "revision" : 0,
+            "rule_id" : "MD029",
+            "start_byte" : 15
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "List context is outside the supported plain flat-list prefix.",
+            "status" : "unavailable"
+         },
+         "line" : 7,
+         "message" : "Ordered list item prefix (expected 1., got 2.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "List context is outside the supported plain flat-list prefix.",
+            "status" : "unavailable"
+         },
+         "line" : 13,
+         "message" : "Ordered list item prefix (expected 1., got 2.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Ordered list item prefix (expected 1., got 2.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Ordered list item prefix (expected 1., got 2.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 13,
+         "message" : "Ordered list item prefix (expected 1., got 2.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ]
+}

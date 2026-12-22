@@ -1,0 +1,78 @@
+{
+   "check" : [
+      {
+         "column" : 24,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 24,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,7 +1,7 @@\n # Section\n \n Line with two spaces:  \n-Line with three spaces:   \n-Line with trailing tab:\t\n+Line with three spaces:\n+Line with trailing tab:\n Clean line.\n \n",
+      "edit_log" : [
+         {
+            "end_byte" : 61,
+            "reason" : "trailing spaces",
+            "replacement" : "",
+            "revision" : 0,
+            "rule_id" : "MD009",
+            "start_byte" : 58
+         },
+         {
+            "end_byte" : 83,
+            "reason" : "trailing spaces",
+            "replacement" : "",
+            "revision" : 1,
+            "rule_id" : "MD009",
+            "start_byte" : 82
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 24,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 24,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      }
+   ]
+}

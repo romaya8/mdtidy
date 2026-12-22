@@ -1,0 +1,4 @@
+--config-version=1
+--all=off
+--MD010=error
+--MD010-ignore-code-blocks

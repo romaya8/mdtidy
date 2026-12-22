@@ -1,0 +1,4 @@
+--config-version=1
+--all=off
+--MD018=fix
+--MD305=error

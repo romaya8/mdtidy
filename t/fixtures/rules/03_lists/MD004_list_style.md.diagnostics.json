@@ -1,0 +1,78 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,4 +1,4 @@\n * Item 1\n-+ Item 2\n-- Item 3\n+* Item 2\n+* Item 3\n \n",
+      "edit_log" : [
+         {
+            "end_byte" : 10,
+            "reason" : "unordered list style",
+            "replacement" : "*",
+            "revision" : 0,
+            "rule_id" : "MD004",
+            "start_byte" : 9
+         },
+         {
+            "end_byte" : 19,
+            "reason" : "unordered list style",
+            "replacement" : "*",
+            "revision" : 1,
+            "rule_id" : "MD004",
+            "start_byte" : 18
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      }
+   ]
+}

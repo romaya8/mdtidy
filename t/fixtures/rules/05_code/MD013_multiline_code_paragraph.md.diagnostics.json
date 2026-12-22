@@ -1,0 +1,160 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 12,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,12 +1,17 @@\n-Paragraph text with many words before a `multiline\r\n-code` span and a long tail of more words here.\r\n+Paragraph text with many words before a\r\n+`multiline\r\n+code` span and a long tail of more words\r\n+here.\r\n \r\n Opens at end `\r\n foo\r\n-` closes at start and then continues long.\r\n+` closes at start and then continues\r\n+long.\r\n \r\n-> Quoted Grüße text with plenty of words and a `multiline\r\n+> Quoted Grüße text with plenty of words\r\n+> and a `multiline\r\n > code` span and a long tail of words.\r\n \r\n Trailing `spaces  \r\n-inside` code with a long tail of words to wrap here.\r\n+inside` code with a long tail of words\r\n+to wrap here.\r\n",
+      "edit_log" : [
+         {
+            "end_byte" : 346,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "Trailing `spaces  \r\ninside` code with a long tail of words\r\nto wrap here.\r\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 272
+         },
+         {
+            "end_byte" : 270,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "> Quoted Grüße text with plenty of words\r\n> and a `multiline\r\n> code` span and a long tail of words.\r\n",
+            "revision" : 1,
+            "rule_id" : "MD013",
+            "start_byte" : 169
+         },
+         {
+            "end_byte" : 167,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "Opens at end `\r\nfoo\r\n` closes at start and then continues\r\nlong.\r\n",
+            "revision" : 2,
+            "rule_id" : "MD013",
+            "start_byte" : 102
+         },
+         {
+            "end_byte" : 100,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "Paragraph text with many words before a\r\n`multiline\r\ncode` span and a long tail of more words\r\nhere.\r\n",
+            "revision" : 3,
+            "rule_id" : "MD013",
+            "start_byte" : 0
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 12,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

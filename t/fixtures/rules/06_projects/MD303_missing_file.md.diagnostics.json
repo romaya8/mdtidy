@@ -1,0 +1,84 @@
+{
+   "check" : [
+      {
+         "column" : 12,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 9,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 12,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 3,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 9,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 6,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 12,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 9,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      }
+   ]
+}

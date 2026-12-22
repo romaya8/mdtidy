@@ -1,0 +1,28 @@
+# Version control, editor files, and local development data
+^\.
+^local/
+^tmp/
+\b(?:RCS|CVS)\b
+,v$
+\B\.svn\b
+\.cvsignore$
+\.svnignore$
+[~#]$
+\.(?:tmp|old|bak)$
+
+# Local task records and skill development exercises
+^TODO.*\.md$
+^docs/todo/
+^docs/mdtidy/skills/mdtidy/exams/
+
+# Build products
+^Build$
+^_build(?:/|$)
+^blib(?:/|$)
+^MYMETA\.
+^Makefile(?:\.PL)?$
+^pm_to_blib$
+^blibdirs$
+^cover_db/
+^Markdown-Tidy-
+\.tar\.gz$

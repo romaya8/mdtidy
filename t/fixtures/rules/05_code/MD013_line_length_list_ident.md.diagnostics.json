@@ -1,0 +1,165 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 6,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 8,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,9 +1,13 @@\n # line length + list ident\n \n-- [ ] SAFE-06 [UNKNOWN]: Trigger alerts for checkout/payment/stuck-order failures,\n-      background jobs, price/index refresh, email and certificate expiry.\n-- [ ] SAFE-07 [UNKNOWN]: Rehearse configuration, scheduled jobs, deployment, rollback and a way to stop new orders while preserving paid orders.\n+- [ ] SAFE-06 [UNKNOWN]: Trigger alerts for checkout/payment/stuck-order\n+      failures, background jobs, price/index refresh, email and certificate\n+      expiry.\n+- [ ] SAFE-07 [UNKNOWN]: Rehearse configuration, scheduled jobs, deployment,\n+      rollback and a way to stop new orders while preserving paid orders.\n - [EU accessibility requirements](https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/accessibility/index_en.htm)\n-  includes online shops and conditional exemptions. Verify the seller's actual status before claiming an exemption.\n+      includes online shops and conditional exemptions. Verify the seller's\n+      actual status before claiming an exemption.\n - [EU online privacy guidance](https://europa.eu/youreurope/business/dealing-with-customers/data-protection/online-privacy/index_en.htm)\n-  distinguishes necessary basket/authentication cookies from optional tracking.\n+      distinguishes necessary basket/authentication cookies from optional\n+      tracking.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 800,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- [ ] SAFE-06 [UNKNOWN]: Trigger alerts for checkout/payment/stuck-order\n      failures, background jobs, price/index refresh, email and certificate\n      expiry.\n- [ ] SAFE-07 [UNKNOWN]: Rehearse configuration, scheduled jobs, deployment,\n      rollback and a way to stop new orders while preserving paid orders.\n- [EU accessibility requirements](https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/accessibility/index_en.htm)\n      includes online shops and conditional exemptions. Verify the seller's\n      actual status before claiming an exemption.\n- [EU online privacy guidance](https://europa.eu/youreurope/business/dealing-with-customers/data-protection/online-privacy/index_en.htm)\n      distinguishes necessary basket/authentication cookies from optional\n      tracking.\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 28
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 8,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 11,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 6,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 8,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

@@ -1,0 +1,78 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Missing closing fence",
+         "policy" : "fix",
+         "rule" : "MD301"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "JSON fenced code is not formatted.",
+         "policy" : "fix",
+         "rule" : "MD307"
+      }
+   ],
+   "result" : {
+      "attempts" : 2,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,2 +1,6 @@\n ```json\n-{\"b\": 2, \"a\": 1}\n+{\n+  \"b\": 2,\n+  \"a\": 1\n+}\n+```\n",
+      "edit_log" : [
+         {
+            "end_byte" : 25,
+            "reason" : "Missing closing fence",
+            "replacement" : "```\n",
+            "revision" : 0,
+            "rule_id" : "MD301",
+            "start_byte" : 25
+         },
+         {
+            "end_byte" : 25,
+            "reason" : "Formatted JSON fenced code on current line 2.",
+            "replacement" : "{\n  \"b\": 2,\n  \"a\": 1\n}\n",
+            "revision" : 1,
+            "rule_id" : "MD307",
+            "start_byte" : 8
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Missing closing fence",
+         "policy" : "fix",
+         "rule" : "MD301"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "JSON fenced code is not formatted.",
+         "policy" : "fix",
+         "rule" : "MD307"
+      }
+   ]
+}

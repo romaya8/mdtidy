@@ -1,0 +1,48 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,7 +1,7 @@\n # T\n \n-- Source: user request, 2026-12-08: `max-width` 70em instead of 50em;\n-   below the \"About the test\" text and the second \"Go explore\" button, add a section titled\n-   question.\n+- Source: user request, 2026-12-08: `max-width` 70em instead of 50em; below the\n+   \"About the test\" text and the second \"Go explore\" button, add a section\n+   titled question.\n - Inspiration: `rg awareness\n    /home/x -C5`, especially.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 238,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- Source: user request, 2026-12-08: `max-width` 70em instead of 50em; below the\n   \"About the test\" text and the second \"Go explore\" button, add a section\n   titled question.\n- Inspiration: `rg awareness\n   /home/x -C5`, especially.\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 5
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

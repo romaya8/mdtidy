@@ -1,0 +1,144 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 14,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 17,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,18 +1,24 @@\n # list\n \n-- After a while an animal - a deer perhaps - would appear from out of the trees and watch him cautiously. Ford would continue to smile at it,\n+- After a while an animal - a deer perhaps - would appear from out of the trees\n+  and watch him cautiously. Ford would continue to smile at it,\n   his eyes would soften and shine,\n-  and he would seem to radiate a deep and universal love, a love which reached out to embrace all of creation.\n+  and he would seem to radiate a deep and universal love, a love which reached\n+  out to embrace all of creation.\n - A wonderful quietness would descend on the surrounding countryside,\n   peaceful and serene, emanating from this transfigured man.\n-  Slowly the deer `would approach`, step by step, until it was almost `nuzzling him`, whereupon Ford Prefect would reach out to it and break its neck.\n+  Slowly the deer `would approach`, step by step, until it was almost\n+  `nuzzling him`, whereupon Ford Prefect would reach out to it and break its\n+  neck.\n \n # list with check-boxes\n \n - [x] do something\n - [x] Replace fixture runner, remove helper and obsolete\n-      scaffolding, migrate unique coverage, and adapt release checks. Demonstrate readable failures with whatever\n+      scaffolding, migrate unique coverage, and adapt release checks.\n+      Demonstrate readable failures with whatever\n       (/extra-line)\n     - [ ] Implement something\n-    - [ ] Implement something else that has along description which would                       end-up an a new line which do not exceed 80 chars                \n+    - [ ] Implement something else that has along description which would\n+      end-up an a new line which do not exceed 80 chars\n       (/extra-line2)\n",
+      "edit_log" : [
+         {
+            "end_byte" : 1027,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- [x] do something\n- [x] Replace fixture runner, remove helper and obsolete\n      scaffolding, migrate unique coverage, and adapt release checks.\n      Demonstrate readable failures with whatever\n      (/extra-line)\n    - [ ] Implement something\n    - [ ] Implement something else that has along description which would\n      end-up an a new line which do not exceed 80 chars\n      (/extra-line2)\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 604
+         },
+         {
+            "end_byte" : 578,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- After a while an animal - a deer perhaps - would appear from out of the trees\n  and watch him cautiously. Ford would continue to smile at it,\n  his eyes would soften and shine,\n  and he would seem to radiate a deep and universal love, a love which reached\n  out to embrace all of creation.\n- A wonderful quietness would descend on the surrounding countryside,\n  peaceful and serene, emanating from this transfigured man.\n  Slowly the deer `would approach`, step by step, until it was almost\n  `nuzzling him`, whereupon Ford Prefect would reach out to it and break its\n  neck.\n",
+            "revision" : 1,
+            "rule_id" : "MD013",
+            "start_byte" : 8
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 14,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 17,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

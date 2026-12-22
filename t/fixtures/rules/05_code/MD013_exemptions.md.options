@@ -1,0 +1,6 @@
+--config-version=1
+--all=off
+--MD013=error
+--MD013-headings=false
+--MD013-tables=false
+--MD013-ignore-code-blocks=true

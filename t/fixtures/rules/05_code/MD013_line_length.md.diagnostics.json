@@ -1,0 +1,130 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 12,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,12 +1,14 @@\n # Short Title\n \n-This is not her story.\n-This is a very long line that exceeds the default limit of eighty characters by having lots of extra text.\n-And the text paragraph continues.\n-This planet has - or rather had - a problem, which was this: most of the people on it were unhappy for pretty much of the time.\n+This is not her story. This is a very long line that exceeds the default limit\n+of eighty characters by having lots of extra text. And the text paragraph\n+continues. This planet has - or rather had - a problem, which was this: most of\n+the people on it were unhappy for pretty much of the time.\n \n-\"Some factual information for you. Have you any idea how much damage that bulldozer would suffer if I just let it roll straight over you?\"\n+\"Some factual information for you. Have you any idea how much damage that\n+bulldozer would suffer if I just let it roll straight over you?\"\n \n \"How much?\" said Arthur.\n \n-\"None at all,\" said Mr Prosser, and stormed nervously off wondering why his brain was filled with a thousand hairy horsemen all shouting at him.\n+\"None at all,\" said Mr Prosser, and stormed nervously off wondering why his\n+brain was filled with a thousand hairy horsemen all shouting at him.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 619,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "\"None at all,\" said Mr Prosser, and stormed nervously off wondering why his\nbrain was filled with a thousand hairy horsemen all shouting at him.\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 474
+         },
+         {
+            "end_byte" : 447,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "\"Some factual information for you. Have you any idea how much damage that\nbulldozer would suffer if I just let it roll straight over you?\"\n",
+            "revision" : 1,
+            "rule_id" : "MD013",
+            "start_byte" : 308
+         },
+         {
+            "end_byte" : 307,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "This is not her story. This is a very long line that exceeds the default limit\nof eighty characters by having lots of extra text. And the text paragraph\ncontinues. This planet has - or rather had - a problem, which was this: most of\nthe people on it were unhappy for pretty much of the time.\n",
+            "revision" : 2,
+            "rule_id" : "MD013",
+            "start_byte" : 15
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 12,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

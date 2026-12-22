@@ -1,0 +1,78 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Ordered list item prefix (expected 1., got 2.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Ordered list item prefix (expected 1., got 3.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -2,5 +2,5 @@\n \n 1. First item text\n    [P](p.md) here.\n-2. Second\n-3. Third\n+1. Second\n+1. Third\n",
+      "edit_log" : [
+         {
+            "end_byte" : 65,
+            "reason" : "ordered list prefix",
+            "replacement" : "1",
+            "revision" : 0,
+            "rule_id" : "MD029",
+            "start_byte" : 64
+         },
+         {
+            "end_byte" : 55,
+            "reason" : "ordered list prefix",
+            "replacement" : "1",
+            "revision" : 1,
+            "rule_id" : "MD029",
+            "start_byte" : 54
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Ordered list item prefix (expected 1., got 2.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Ordered list item prefix (expected 1., got 3.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ]
+}

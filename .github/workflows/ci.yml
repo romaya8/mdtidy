@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+    branches:
+      - '**'
+
+jobs:
+  test:
+    name: Perl ${{ matrix.perl-version }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+        perl-version:
+          - '5.36'
+          - '5.38'
+          - '5.40'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Perl
+        uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: ${{ matrix.perl-version }}
+
+      - name: Install build and test dependencies
+        run: |
+          cpanm --notest 'Module::Build~0.4004' 'Module::Build::SysPath~0.20'
+          cpanm --installdeps .
+
+      - name: Run test suite
+        run: prove -lr t
+
+      - name: Run distribution tests
+        run: |
+          perl Build.PL
+          ./Build disttest
+
+      - name: Test unpacked archive
+        run: |
+          ./Build dist
+          archive=$(printf '%s\n' Markdown-Tidy-*.tar.gz)
+          unpacked=$(mktemp -d)
+          tar -xzf "$archive" -C "$unpacked"
+          cd "$unpacked/${archive%.tar.gz}"
+          perl Build.PL
+          ./Build
+          ./Build test
+          prove xt/author/staged-install.t
+
+  lint:
+    name: Documentation and Linting
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Perl
+        uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: '5.40'
+
+      - name: Install build and lint dependencies
+        run: |
+          cpanm --notest 'Module::Build~0.4004' 'Module::Build::SysPath~0.20'
+          cpanm --installdeps .
+          cpanm --notest Pod::Checker Test::CPAN::Meta 'Test::Pod~1.41'
+
+      - name: Check POD syntax
+        run: |
+          find lib -name '*.pm' -exec podchecker {} +
+          podchecker script/mdtidy
+          prove xt/author/pod-syntax.t
+
+      - name: Check generated metadata
+        run: |
+          perl Build.PL
+          ./Build distmeta
+          prove xt/author/distmeta.t
+
+      - name: Check Markdown documentation
+        run: |
+          perl -Ilib script/mdtidy docs/mdtidy/*.md
+

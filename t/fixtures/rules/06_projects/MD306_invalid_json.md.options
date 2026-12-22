@@ -1,0 +1,4 @@
+--config-version=1
+--all=off
+--MD306=error
+--MD306-languages=json

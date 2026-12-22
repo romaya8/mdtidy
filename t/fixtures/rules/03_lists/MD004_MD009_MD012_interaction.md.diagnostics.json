@@ -1,0 +1,202 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      },
+      {
+         "column" : 11,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      }
+   ],
+   "result" : {
+      "attempts" : 2,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,7 +1,5 @@\n-+   Item 1   \n-+   Item 2\n+*   Item 1\n+*   Item 2\n \n-\n-\n -   Item 3\n \n",
+      "edit_log" : [
+         {
+            "end_byte" : 1,
+            "reason" : "unordered list style",
+            "replacement" : "*",
+            "revision" : 0,
+            "rule_id" : "MD004",
+            "start_byte" : 0
+         },
+         {
+            "end_byte" : 15,
+            "reason" : "unordered list style",
+            "replacement" : "*",
+            "revision" : 1,
+            "rule_id" : "MD004",
+            "start_byte" : 14
+         },
+         {
+            "end_byte" : 13,
+            "reason" : "trailing spaces",
+            "replacement" : "",
+            "revision" : 2,
+            "rule_id" : "MD009",
+            "start_byte" : 10
+         },
+         {
+            "end_byte" : 24,
+            "reason" : "multiple consecutive blank lines",
+            "replacement" : "",
+            "revision" : 3,
+            "rule_id" : "MD012",
+            "start_byte" : 23
+         },
+         {
+            "end_byte" : 24,
+            "reason" : "multiple consecutive blank lines",
+            "replacement" : "",
+            "revision" : 4,
+            "rule_id" : "MD012",
+            "start_byte" : 23
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; the marker change separates this list from the adjacent one, and unifying it would merge both lists.",
+            "status" : "unavailable"
+         },
+         "line" : 4,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      },
+      {
+         "column" : 11,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      }
+   ]
+}

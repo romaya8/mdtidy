@@ -1,0 +1,51 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "First header should be a top level header.",
+         "policy" : "fix",
+         "rule" : "MD002"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; outline review is required to choose the document title.",
+            "status" : "unavailable"
+         },
+         "line" : 1,
+         "message" : "First header should be a top level header.",
+         "policy" : "fix",
+         "rule" : "MD002"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "First header should be a top level header.",
+         "policy" : "fix",
+         "rule" : "MD002"
+      }
+   ]
+}

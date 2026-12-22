@@ -1,0 +1,78 @@
+{
+   "check" : [
+      {
+         "column" : 25,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,2 +1,2 @@\n-one two three four five.  \n-next words.\n+one two three four\n+five. next words.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 26,
+            "reason" : "trailing spaces",
+            "replacement" : "",
+            "revision" : 0,
+            "rule_id" : "MD009",
+            "start_byte" : 24
+         },
+         {
+            "end_byte" : 37,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "one two three four\nfive. next words.\n",
+            "revision" : 1,
+            "rule_id" : "MD013",
+            "start_byte" : 0
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 25,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

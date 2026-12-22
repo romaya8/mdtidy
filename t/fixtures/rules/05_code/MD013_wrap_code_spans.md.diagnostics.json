@@ -1,0 +1,156 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 2,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,7 +1,11 @@\n-After editing Markdown, run `mdtidy --inplace FILE` to exercise automatic tidying,\n-inspect the diff for unintended changes to content or structure, and run\n-`mdtidy FILE` to check the result. For read-only work, use the report-only command.\n+After editing Markdown, run\n+`mdtidy --inplace FILE` to exercise automatic\n+tidying, inspect the diff for unintended changes\n+to content or structure, and run `mdtidy FILE` to\n+check the result. For read-only work, use the\n+report-only command.\n \n-Keep ``a ` b`` and `two  spaces` intact when wrapping ordinary paragraph text.\n+Keep ``a ` b`` and `two  spaces` intact when\n+wrapping ordinary paragraph text.\n \n Keep `unmatched code spans unchanged even when this line exceeds the limit.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 320,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "Keep ``a ` b`` and `two  spaces` intact when\nwrapping ordinary paragraph text.\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 241
+         },
+         {
+            "end_byte" : 240,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "After editing Markdown, run\n`mdtidy --inplace FILE` to exercise automatic\ntidying, inspect the diff for unintended changes\nto content or structure, and run `mdtidy FILE` to\ncheck the result. For read-only work, use the\nreport-only command.\n",
+            "revision" : 1,
+            "rule_id" : "MD013",
+            "start_byte" : 0
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Safe paragraph wrapping is unavailable for this line",
+            "status" : "unavailable"
+         },
+         "line" : 11,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

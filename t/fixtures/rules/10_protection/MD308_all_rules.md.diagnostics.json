@@ -1,0 +1,51 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Invalid YAML front matter or skill metadata",
+         "policy" : "fix",
+         "rule" : "MD304"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic correction is unavailable.",
+            "status" : "unavailable"
+         },
+         "line" : 1,
+         "message" : "Invalid YAML front matter or skill metadata",
+         "policy" : "fix",
+         "rule" : "MD304"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Invalid YAML front matter or skill metadata",
+         "policy" : "fix",
+         "rule" : "MD304"
+      }
+   ]
+}

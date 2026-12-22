@@ -1,0 +1,4 @@
+--config-version=1
+--all=off
+--MD033=fix
+--MD033-allowed-elements=b

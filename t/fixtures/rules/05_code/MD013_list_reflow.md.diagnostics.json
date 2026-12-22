@@ -1,0 +1,70 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,5 +1,5 @@\n-- [x] alpha beta\n-      gamma delta epsilon zeta eta theta\n+- [x] alpha beta gamma delta\n+      epsilon zeta eta theta\n       iota\n-  - alpha beta gamma delta epsilon\n-    zeta\n+  - alpha beta gamma delta\n+    epsilon zeta\n",
+      "edit_log" : [
+         {
+            "end_byte" : 113,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- [x] alpha beta gamma delta\n      epsilon zeta eta theta\n      iota\n  - alpha beta gamma delta\n    epsilon zeta\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 0
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

@@ -1,0 +1,4 @@
+--config-version=1
+--all=off
+--MD304=error
+--MD304-schema=yaml

@@ -1,0 +1,48 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -2,5 +2,5 @@\n \n > **W**\n >\n-> While the switch is `no`, the uploader deletes new files in `incoming/` and `pending/` of the work\n-> directory.\n+> While the switch is `no`, the uploader deletes new files in `incoming/` and\n+> `pending/` of the work directory.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 129,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "> While the switch is `no`, the uploader deletes new files in `incoming/` and\n> `pending/` of the work directory.\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 15
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

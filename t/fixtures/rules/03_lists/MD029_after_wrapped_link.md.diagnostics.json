@@ -1,0 +1,48 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Ordered list item prefix (expected 1., got 2.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -4,4 +4,4 @@\n [router](other.md).\n \n 1. one\n-2. two\n+1. two\n",
+      "edit_log" : [
+         {
+            "end_byte" : 42,
+            "reason" : "ordered list prefix",
+            "replacement" : "1",
+            "revision" : 0,
+            "rule_id" : "MD029",
+            "start_byte" : 41
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Ordered list item prefix (expected 1., got 2.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ]
+}

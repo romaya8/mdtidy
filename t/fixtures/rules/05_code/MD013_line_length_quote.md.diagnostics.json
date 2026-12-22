@@ -1,0 +1,70 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,6 +1,10 @@\n # quot\n \n-> So he sat by a window and looked out at a summer lawn and designed and designed and designed,\n-> but inevitably got a little distracted by things, and by the time the invaders were practically in orbit round them, had come up with a remarkable new breed of super-fly that could, unaided, figure out how to fly through the open half of a half-open window, and also an off- switch for children.\n+> So he sat by a window and looked out at a summer lawn and designed and\n+> designed and designed, but inevitably got a little distracted by things, and\n+> by the time the invaders were practically in orbit round them, had come up\n+> with a remarkable new breed of super-fly that could, unaided, figure out how\n+> to fly through the open half of a half-open window, and also an off- switch\n+> for children.\n \n --hhgttg\n",
+      "edit_log" : [
+         {
+            "end_byte" : 402,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "> So he sat by a window and looked out at a summer lawn and designed and\n> designed and designed, but inevitably got a little distracted by things, and\n> by the time the invaders were practically in orbit round them, had come up\n> with a remarkable new breed of super-fly that could, unaided, figure out how\n> to fly through the open half of a half-open window, and also an off- switch\n> for children.\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 8
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

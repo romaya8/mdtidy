@@ -1,0 +1,274 @@
+{
+   "check" : [
+      {
+         "column" : 7,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 8,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 7,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 4,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 10,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 12,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 10,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 11,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      }
+   ],
+   "result" : {
+      "attempts" : 2,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,12 +1,12 @@\n # Fenced whitespace\n \n-Prose.   \n+Prose.\n \n-```diff  \n+```diff\n  context\n  \n +added  \n-```  \n+```\n \n > ~~~text\n > payload \t\n",
+      "edit_log" : [
+         {
+            "end_byte" : 30,
+            "reason" : "trailing spaces",
+            "replacement" : "",
+            "revision" : 0,
+            "rule_id" : "MD009",
+            "start_byte" : 27
+         },
+         {
+            "end_byte" : 38,
+            "reason" : "trailing spaces",
+            "replacement" : "",
+            "revision" : 1,
+            "rule_id" : "MD009",
+            "start_byte" : 36
+         },
+         {
+            "end_byte" : 62,
+            "reason" : "trailing spaces",
+            "replacement" : "",
+            "revision" : 2,
+            "rule_id" : "MD009",
+            "start_byte" : 60
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Trailing whitespace in fenced code is preserved because it may be significant.",
+            "status" : "unavailable"
+         },
+         "line" : 7,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 7,
+         "correction" : {
+            "message" : "Trailing whitespace in fenced code is preserved because it may be significant.",
+            "status" : "unavailable"
+         },
+         "line" : 8,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 10,
+         "correction" : {
+            "message" : "Trailing whitespace in fenced code is preserved because it may be significant.",
+            "status" : "unavailable"
+         },
+         "line" : 12,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 10,
+         "correction" : {
+            "message" : "Trailing whitespace in fenced code is preserved because it may be significant.",
+            "status" : "unavailable"
+         },
+         "line" : 18,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 11,
+         "correction" : {
+            "message" : "Trailing whitespace in fenced code is preserved because it may be significant.",
+            "status" : "unavailable"
+         },
+         "line" : 22,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 7,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 8,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 7,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 4,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 10,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 12,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 10,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 11,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      }
+   ]
+}

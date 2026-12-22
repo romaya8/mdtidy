@@ -1,0 +1,4 @@
+--config-version=1
+--all=off
+--MD003=error
+--MD022=error

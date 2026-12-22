@@ -1,0 +1,48 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Missing closing fence",
+         "policy" : "fix",
+         "rule" : "MD301"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -2,3 +2,4 @@\n \n ```\n code without closing fence\n+```\n",
+      "edit_log" : [
+         {
+            "end_byte" : 42,
+            "reason" : "Missing closing fence",
+            "replacement" : "```\n",
+            "revision" : 0,
+            "rule_id" : "MD301",
+            "start_byte" : 42
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Missing closing fence",
+         "policy" : "fix",
+         "rule" : "MD301"
+      }
+   ]
+}

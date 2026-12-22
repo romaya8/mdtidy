@@ -1,0 +1,150 @@
+{
+   "check" : [
+      {
+         "column" : 17,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 28,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 23,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 16,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 17,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 3,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 28,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 4,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 23,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 5,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 16,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 9,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 17,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 28,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 23,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 16,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      }
+   ]
+}

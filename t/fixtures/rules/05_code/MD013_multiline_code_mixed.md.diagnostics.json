@@ -1,0 +1,92 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,5 +1,8 @@\n-- The first item contains enough ordinary prose to wrap.\r\n+- The first item contains enough\r\n+   ordinary prose to wrap.\r\n    This line stays separate.\r\n - Grüß dich with a `split code\r\n-   span` and this overlong prose then wraps after the code span.\r\n-- The final item contains enough ordinary prose to wrap.\r\n+   span` and this overlong prose then\r\n+   wraps after the code span.\r\n+- The final item contains enough\r\n+   ordinary prose to wrap.\r\n",
+      "edit_log" : [
+         {
+            "end_byte" : 246,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- The first item contains enough\r\n   ordinary prose to wrap.\r\n   This line stays separate.\r\n- Grüß dich with a `split code\r\n   span` and this overlong prose then\r\n   wraps after the code span.\r\n- The final item contains enough\r\n   ordinary prose to wrap.\r\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 0
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

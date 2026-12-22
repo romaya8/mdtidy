@@ -1,0 +1,78 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Ordered list item prefix (expected 2., got 1.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Ordered list item prefix (expected 2., got 1.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -3,9 +3,9 @@\n - Bullet x.\n \n 1. First a\n-1. Second b\n+2. Second b\n \n - Bullet c.\n \n 1. First d\n-1. Second e\n+2. Second e\n",
+      "edit_log" : [
+         {
+            "end_byte" : 67,
+            "reason" : "ordered list prefix",
+            "replacement" : "2",
+            "revision" : 0,
+            "rule_id" : "MD029",
+            "start_byte" : 66
+         },
+         {
+            "end_byte" : 30,
+            "reason" : "ordered list prefix",
+            "replacement" : "2",
+            "revision" : 1,
+            "rule_id" : "MD029",
+            "start_byte" : 29
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Ordered list item prefix (expected 2., got 1.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Ordered list item prefix (expected 2., got 1.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ]
+}

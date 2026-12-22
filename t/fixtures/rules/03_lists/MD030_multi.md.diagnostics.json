@@ -1,0 +1,51 @@
+{
+   "check" : [
+      {
+         "column" : 2,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Spaces after list markers (expected 3, got 2)",
+         "policy" : "fix",
+         "rule" : "MD030"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 2,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; adjusting marker spacing may alter list item content alignment and continuation indentation.",
+            "status" : "unavailable"
+         },
+         "line" : 4,
+         "message" : "Spaces after list markers (expected 3, got 2)",
+         "policy" : "fix",
+         "rule" : "MD030"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 2,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Spaces after list markers (expected 3, got 2)",
+         "policy" : "fix",
+         "rule" : "MD030"
+      }
+   ]
+}

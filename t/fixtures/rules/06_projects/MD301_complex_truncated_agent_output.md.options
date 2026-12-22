@@ -1,0 +1,8 @@
+--config-version=1
+--all=off
+--MD009=fix
+--MD012=fix
+--MD047=fix
+--MD301=fix
+--MD307=fix
+--MD040=error

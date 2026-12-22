@@ -1,0 +1,168 @@
+{
+   "check" : [
+      {
+         "column" : 42,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      },
+      {
+         "column" : 21,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "File should end with a single newline character.",
+         "policy" : "fix",
+         "rule" : "MD047"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Missing closing fence",
+         "policy" : "fix",
+         "rule" : "MD301"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "JSON fenced code is not formatted.",
+         "policy" : "fix",
+         "rule" : "MD307"
+      }
+   ],
+   "result" : {
+      "attempts" : 2,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,5 +1,11 @@\n-Here is the requested JSON configuration:   \n+Here is the requested JSON configuration:\n \n-\n ```json\n-{\"items\": [1, 2, 3]}\n\\ No newline at end of file\n+{\n+  \"items\": [\n+    1,\n+    2,\n+    3\n+  ]\n+}\n+```\n",
+      "edit_log" : [
+         {
+            "end_byte" : 44,
+            "reason" : "trailing spaces",
+            "replacement" : "",
+            "revision" : 0,
+            "rule_id" : "MD009",
+            "start_byte" : 41
+         },
+         {
+            "end_byte" : 44,
+            "reason" : "multiple consecutive blank lines",
+            "replacement" : "",
+            "revision" : 1,
+            "rule_id" : "MD012",
+            "start_byte" : 43
+         },
+         {
+            "end_byte" : 71,
+            "reason" : "single trailing newline",
+            "replacement" : "\n",
+            "revision" : 2,
+            "rule_id" : "MD047",
+            "start_byte" : 71
+         },
+         {
+            "end_byte" : 72,
+            "reason" : "Missing closing fence",
+            "replacement" : "```\n",
+            "revision" : 3,
+            "rule_id" : "MD301",
+            "start_byte" : 72
+         },
+         {
+            "end_byte" : 72,
+            "reason" : "Formatted JSON fenced code on current line 4.",
+            "replacement" : "{\n  \"items\": [\n    1,\n    2,\n    3\n  ]\n}\n",
+            "revision" : 4,
+            "rule_id" : "MD307",
+            "start_byte" : 51
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 42,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      },
+      {
+         "column" : 21,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "File should end with a single newline character.",
+         "policy" : "fix",
+         "rule" : "MD047"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Missing closing fence",
+         "policy" : "fix",
+         "rule" : "MD301"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "JSON fenced code is not formatted.",
+         "policy" : "fix",
+         "rule" : "MD307"
+      }
+   ]
+}

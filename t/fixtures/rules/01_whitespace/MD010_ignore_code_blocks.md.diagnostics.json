@@ -1,0 +1,84 @@
+{
+   "check" : [
+      {
+         "column" : 15,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Hard tabs.",
+         "policy" : "error",
+         "rule" : "MD010"
+      },
+      {
+         "column" : 28,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 10,
+         "message" : "Hard tabs.",
+         "policy" : "error",
+         "rule" : "MD010"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 15,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 3,
+         "message" : "Hard tabs.",
+         "policy" : "error",
+         "rule" : "MD010"
+      },
+      {
+         "column" : 28,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 10,
+         "message" : "Hard tabs.",
+         "policy" : "error",
+         "rule" : "MD010"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 15,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Hard tabs.",
+         "policy" : "error",
+         "rule" : "MD010"
+      },
+      {
+         "column" : 28,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 10,
+         "message" : "Hard tabs.",
+         "policy" : "error",
+         "rule" : "MD010"
+      }
+   ]
+}

@@ -1,0 +1,15 @@
+{
+   "check" : [],
+   "result" : {
+      "attempts" : 0,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : true,
+      "is_valid" : false
+   },
+   "tidy_after" : [],
+   "tidy_before" : []
+}

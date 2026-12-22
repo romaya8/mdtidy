@@ -1,0 +1,78 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 14,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -6,10 +6,10 @@\n   ls\n   ```\n \n-  While the switch is `no`, the uploader deletes new files in `incoming/` and `pending/` of the work\n-  directory.\n+  While the switch is `no`, the uploader deletes new files in `incoming/` and\n+  `pending/` of the work directory.\n \n - next\n \n-  While the switch is `no`, the uploader deletes new files in `incoming/` and `pending/` of the work\n-  directory.\n+  While the switch is `no`, the uploader deletes new files in `incoming/` and\n+  `pending/` of the work directory.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 270,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "  While the switch is `no`, the uploader deletes new files in `incoming/` and\n  `pending/` of the work directory.\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 156
+         },
+         {
+            "end_byte" : 147,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "  While the switch is `no`, the uploader deletes new files in `incoming/` and\n  `pending/` of the work directory.\n",
+            "revision" : 1,
+            "rule_id" : "MD013",
+            "start_byte" : 33
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 14,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

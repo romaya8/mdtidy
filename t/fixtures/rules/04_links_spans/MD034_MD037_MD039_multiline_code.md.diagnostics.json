@@ -1,0 +1,579 @@
+{
+   "check" : [
+      {
+         "column" : 36,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 13,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 15,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 15,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 21,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 20,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 24,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 31,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 34,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 37,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 40,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 43,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 46,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 49,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 36,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Spaces inside emphasis markers",
+         "policy" : "fix",
+         "rule" : "MD037"
+      },
+      {
+         "column" : 17,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 10,
+         "message" : "Spaces inside emphasis markers",
+         "policy" : "fix",
+         "rule" : "MD037"
+      },
+      {
+         "column" : 44,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Spaces inside link text",
+         "policy" : "fix",
+         "rule" : "MD039"
+      },
+      {
+         "column" : 5,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 53,
+         "message" : "Spaces inside link text",
+         "policy" : "fix",
+         "rule" : "MD039"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 36,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 3,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 13,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 7,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 15,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 18,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 15,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 21,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 20,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 24,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 31,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 34,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 37,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 40,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 43,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 46,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; bare URLs require manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 49,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 36,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; spaces inside emphasis require editorial review.",
+            "status" : "unavailable"
+         },
+         "line" : 7,
+         "message" : "Spaces inside emphasis markers",
+         "policy" : "fix",
+         "rule" : "MD037"
+      },
+      {
+         "column" : 17,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; spaces inside emphasis require editorial review.",
+            "status" : "unavailable"
+         },
+         "line" : 10,
+         "message" : "Spaces inside emphasis markers",
+         "policy" : "fix",
+         "rule" : "MD037"
+      },
+      {
+         "column" : 44,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; spaces inside link text require editorial review.",
+            "status" : "unavailable"
+         },
+         "line" : 7,
+         "message" : "Spaces inside link text",
+         "policy" : "fix",
+         "rule" : "MD039"
+      },
+      {
+         "column" : 5,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; spaces inside link text require editorial review.",
+            "status" : "unavailable"
+         },
+         "line" : 53,
+         "message" : "Spaces inside link text",
+         "policy" : "fix",
+         "rule" : "MD039"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 36,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 13,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 15,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 15,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 21,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 20,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 24,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 31,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 34,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 37,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 40,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 43,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 46,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 49,
+         "message" : "Bare URL used",
+         "policy" : "fix",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 36,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Spaces inside emphasis markers",
+         "policy" : "fix",
+         "rule" : "MD037"
+      },
+      {
+         "column" : 17,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 10,
+         "message" : "Spaces inside emphasis markers",
+         "policy" : "fix",
+         "rule" : "MD037"
+      },
+      {
+         "column" : 44,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Spaces inside link text",
+         "policy" : "fix",
+         "rule" : "MD039"
+      },
+      {
+         "column" : 5,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 53,
+         "message" : "Spaces inside link text",
+         "policy" : "fix",
+         "rule" : "MD039"
+      }
+   ]
+}

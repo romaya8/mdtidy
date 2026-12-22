@@ -1,0 +1,48 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,4 +1,6 @@\n - First item text.\n \n   Para back\\slash ok.\n-- Second item with many words that clearly exceed the configured limit of forty.\n+- Second item with many words that\n+   clearly exceed the configured limit\n+   of forty.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 123,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "  Para back\\slash ok.\n- Second item with many words that\n   clearly exceed the configured limit\n   of forty.\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 20
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

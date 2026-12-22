@@ -1,0 +1,17 @@
+1) a
+1) b
+1) c
+1) d
+1) e
+1) f
+1) g
+1) h
+1) i
+1) j
+12) k
+
+# Delimiter boundary
+
+1. dot
+1) parenthesis start
+1) counter disagreement

@@ -1,0 +1,48 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,4 +1,3 @@\n # Heading\n \n-\n Paragraph.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 12,
+            "reason" : "multiple consecutive blank lines",
+            "replacement" : "",
+            "revision" : 0,
+            "rule_id" : "MD012",
+            "start_byte" : 11
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      }
+   ]
+}

@@ -1,0 +1,307 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 19,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 20,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 23,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 2,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,7 +1,7 @@\n - Words words words words words words ```a\n   b``` end of the item text.\n-- Sibling item with plenty of ordinary words to wrap here.\n-lazy continuation\n+- Sibling item with plenty of ordinary\n+  words to wrap here. lazy continuation\n - `a long code fragment that cannot break here\n   end` ok.\n \n@@ -16,8 +16,12 @@\n   span` and words that run past the limit here.\n - Next sibling.\n \n-- Ends `with a long code fragment that cannot fit\n-  here` and more words after the span to wrap.\n+- Ends\n+  `with a long code fragment that cannot fit\n+  here` and more words after the span to\n+  wrap.\n \n-Ends `with a long code fragment that cannot fit\n-here` and more words after the span to wrap.\n+Ends\n+`with a long code fragment that cannot fit\n+here` and more words after the span to\n+wrap.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 647,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "Ends\n`with a long code fragment that cannot fit\nhere` and more words after the span to\nwrap.\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 554
+         },
+         {
+            "end_byte" : 553,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- Ends\n  `with a long code fragment that cannot fit\n  here` and more words after the span to\n  wrap.\n",
+            "revision" : 1,
+            "rule_id" : "MD013",
+            "start_byte" : 456
+         },
+         {
+            "end_byte" : 207,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- Words words words words words words ```a\n  b``` end of the item text.\n- Sibling item with plenty of ordinary\n  words to wrap here. lazy continuation\n- `a long code fragment that cannot break here\n  end` ok.\n",
+            "revision" : 2,
+            "rule_id" : "MD013",
+            "start_byte" : 0
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Safe paragraph wrapping is unavailable for this line",
+            "status" : "unavailable"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Safe paragraph wrapping is unavailable for this line",
+            "status" : "unavailable"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Safe paragraph wrapping is unavailable for this line",
+            "status" : "unavailable"
+         },
+         "line" : 11,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Safe paragraph wrapping is unavailable for this line",
+            "status" : "unavailable"
+         },
+         "line" : 16,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Safe paragraph wrapping is unavailable for this line",
+            "status" : "unavailable"
+         },
+         "line" : 20,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Safe paragraph wrapping is unavailable for this line",
+            "status" : "unavailable"
+         },
+         "line" : 25,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 19,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 20,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 23,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

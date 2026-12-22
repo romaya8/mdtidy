@@ -1,0 +1,114 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,11 +1,15 @@\n-- Alpha beta gamma delta epsilon zeta eta theta iota.\n-  It reports `chapter heading\n+- Alpha beta gamma delta epsilon zeta\n+  eta theta iota. It reports\n+  `chapter heading\n   differs` here.\n - Short `code\n-  span` then a long tail alpha beta gamma delta epsilon.\n+  span` then a long tail alpha beta\n+  gamma delta epsilon.\n - Two `breaks\n   inside\n   span`, and `second\n-  one`; then words to wrap here at the end.\n+  one`; then words to wrap here at the\n+  end.\n - See [label `a\n-  b`](x.md) and more words to wrap at the end here.\n+  b`](x.md) and more words to wrap at\n+  the end here.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 328,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- Alpha beta gamma delta epsilon zeta\n  eta theta iota. It reports\n  `chapter heading\n  differs` here.\n- Short `code\n  span` then a long tail alpha beta\n  gamma delta epsilon.\n- Two `breaks\n  inside\n  span`, and `second\n  one`; then words to wrap here at the\n  end.\n- See [label `a\n  b`](x.md) and more words to wrap at\n  the end here.\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 0
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

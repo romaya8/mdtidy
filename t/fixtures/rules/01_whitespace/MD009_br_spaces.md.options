@@ -1,0 +1,4 @@
+--config-version=1
+--all=off
+--MD009=fix
+--MD009-br-spaces=2

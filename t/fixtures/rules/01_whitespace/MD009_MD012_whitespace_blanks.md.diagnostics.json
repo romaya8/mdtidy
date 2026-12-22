@@ -1,0 +1,108 @@
+{
+   "check" : [
+      {
+         "column" : 10,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 17,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,6 +1,5 @@\n-# Section   \n+# Section\n \n-First paragraph.   \n+First paragraph.\n \n-\n Second paragraph.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 12,
+            "reason" : "trailing spaces",
+            "replacement" : "",
+            "revision" : 0,
+            "rule_id" : "MD009",
+            "start_byte" : 9
+         },
+         {
+            "end_byte" : 30,
+            "reason" : "trailing spaces",
+            "replacement" : "",
+            "revision" : 1,
+            "rule_id" : "MD009",
+            "start_byte" : 27
+         },
+         {
+            "end_byte" : 30,
+            "reason" : "multiple consecutive blank lines",
+            "replacement" : "",
+            "revision" : 2,
+            "rule_id" : "MD012",
+            "start_byte" : 29
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 10,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 17,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      }
+   ]
+}

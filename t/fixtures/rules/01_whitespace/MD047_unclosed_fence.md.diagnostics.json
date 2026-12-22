@@ -1,0 +1,117 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "File should end with a single newline character.",
+         "policy" : "fix",
+         "rule" : "MD047"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "File should end with a single newline character.",
+         "policy" : "fix",
+         "rule" : "MD047"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "File should end with a single newline character.",
+         "policy" : "fix",
+         "rule" : "MD047"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; trimming trailing blank lines in an unclosed fence could remove code content.",
+            "status" : "unavailable"
+         },
+         "line" : 3,
+         "message" : "File should end with a single newline character.",
+         "policy" : "fix",
+         "rule" : "MD047"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; trimming trailing blank lines in an unclosed fence could remove code content.",
+            "status" : "unavailable"
+         },
+         "line" : 4,
+         "message" : "File should end with a single newline character.",
+         "policy" : "fix",
+         "rule" : "MD047"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; trimming trailing blank lines in an unclosed fence could remove code content.",
+            "status" : "unavailable"
+         },
+         "line" : 5,
+         "message" : "File should end with a single newline character.",
+         "policy" : "fix",
+         "rule" : "MD047"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "File should end with a single newline character.",
+         "policy" : "fix",
+         "rule" : "MD047"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "File should end with a single newline character.",
+         "policy" : "fix",
+         "rule" : "MD047"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "File should end with a single newline character.",
+         "policy" : "fix",
+         "rule" : "MD047"
+      }
+   ]
+}

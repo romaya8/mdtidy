@@ -1,0 +1,330 @@
+#!/usr/bin/env perl
+use strict;
+use warnings;
+use Markdown::Tidy::CLI;
+sub main {return Markdown::Tidy::CLI->run(argv => \@ARGV)}
+exit main();
+__END__
+
+=encoding utf-8
+
+=head1 NAME
+
+mdtidy - Markdown checker and configurable formatter
+
+=head1 SYNOPSIS
+
+    mdtidy file.md
+    mdtidy file1.md file2.md
+    mdtidy --output formatted.md file.md
+    mdtidy --output - file.md
+    mdtidy --inplace file.md
+    mdtidy -v --inplace file.md
+    mdtidy --profile team.mdtidyrc file.md
+    mdtidy --MD040=fix --inplace file.md
+    mdtidy --noprofile --all=off --MD009=error --MD047=error --MD303=error --MD305=error file.md
+    mdtidy --noprofile --all=off --MD304=error --MD304-schema=skill docs/skill/example/SKILL.md
+    mdtidy --noprofile --all=off --MD306=error --MD306-languages=json,yaml file.md
+    mdtidy --noprofile --all=off --MD307=fix --MD307-languages=json --inplace file.md
+    mdtidy --help
+    mdtidy --version
+
+=head1 DESCRIPTION
+
+Check Markdown against configured rules. Plain C<mdtidy file.md> prints
+violations and does not modify files. Each rule has an C<off>, C<warn>,
+C<error>, or C<fix> policy and may accept rule-specific parameters.
+
+C<off> disables a rule. C<warn> and C<error> report violations. C<fix> also
+only reports in check-only runs; corrections require an explicit output mode.
+If a requested correction is unavailable, explain the violation and state
+that automated fixing is not possible, including the reason. Preserve the
+affected source.
+
+C<mdtidy --inplace file.md> applies all safe corrections permitted by the
+effective rule policies in one run and reports remaining violations for a
+person or agent to resolve. It does not guess context-dependent content.
+Plain C<mdtidy file.md> remains report-only.
+
+Use C<-v> or C<--verbose> to report informational findings and correction
+iterations on standard error. MD013 retains overlong code and indivisible
+links without treating them as violations; these explanations appear only
+in verbose mode and do not cause a failing exit status.
+
+MD009 removes trailing ASCII spaces and tabs, including two-space hard breaks, by default
+when tidying. MD047 normalizes CRLF and CR to LF and ensures a terminal LF
+for nonempty files. Both report without editing during plain checks.
+
+Enable C<--MD303=error --MD305=error> to check local link targets and heading
+anchors. MD305 defaults to C<off> because heading IDs depend on the renderer;
+enabling it selects the convention in L<Markdown::Tidy::Rule::MD305>. It has
+no automatic fix and does not fetch remote destinations.
+
+C<--help> and C<-h> display NAME, SYNOPSIS, and DESCRIPTION with status 0.
+C<--version> prints the distribution version with status 0.
+With no input arguments, read one document from standard input. A literal C<->
+also denotes standard input and must be the only input. The command buffers
+stdin as scalar content for the library; public filehandle/I/O-object API input
+is unsupported. The command writes Result bytes to stdout when requested.
+
+=head1 OPTIONS
+
+=over 4
+
+=item --output FILE
+
+Request corrected output at a separate destination. Only C<fix> rules may
+change Markdown. This option requires exactly one input; C<-> writes formatted
+Markdown to standard output. A named output file is replaced atomically after
+configuration, input, correction, and post-check processing complete. An
+existing regular file may be replaced. If FILE is a symlink, the file it
+resolves to is written and the symlink stays in place; a dangling symlink
+creates its target when the target's directory exists. Diagnostics always go
+to standard error.
+
+=item --inplace
+
+Request replacement of one or more named regular input files and reject
+standard input and directories. A symlink to a regular file is accepted: the
+symlink is resolved once before reading, that file is replaced, and the symlink
+stays in place. Relative links inside the document are still checked against
+the symlink's directory. Each changed file is
+replaced atomically without creating a backup;
+unchanged files are not rewritten. Preserve the original file's permission
+bits or fail that file. A missing input or dangling input symlink returns
+status 3, and other valid inputs can still be updated. A write failure
+can also leave earlier changes in place.
+
+C<--inplace> and C<--output> are mutually exclusive.
+
+=item -v, --verbose
+
+Show informational findings and one line for every correction iteration,
+followed by the number tried, on standard error. Iterations are numbered per
+input and indicate whether that traversal changed Markdown. Stop after a
+traversal leaves the bytes unchanged; continuing changes remain bounded by ten
+attempts. Plain report-only checks use zero correction iterations; their
+original-snapshot fix assessment does not write files or consume that budget.
+
+=item --profile FILE
+
+Use exactly FILE as the profile. A missing or unreadable file is an error.
+This option is mutually exclusive with C<--noprofile>.
+
+=item --noprofile
+
+Disable profile discovery.
+
+=item --all POLICY
+
+Set every discovered rule to C<off>, C<warn>, C<error>, or C<fix> at this
+point in command-line processing.
+
+=item --MDXXX POLICY
+
+Set one rule's policy by canonical ID. For example, C<--MD040=fix> allows
+safe corrections for MD040 when tidying; its default is C<error>.
+
+=item --MDXXX-PARAMETER VALUE
+
+Set a typed parameter for one rule, for example
+C<--MD013-line-length=100>. See L<Markdown::Tidy::Config>.
+
+=item --MD304-schema VALUE
+
+Select C<yaml> (default) or C<skill> for the opt-in MD304 rule. Enable its
+policy explicitly, for example C<--MD304=error --MD304-schema=skill>.
+The skill schema validates exactly C<name> and C<description>, their string
+types and length/pattern constraints, and the parent-directory name. MD304
+does not rewrite YAML, even under C<fix>. See L<Markdown::Tidy::Rule::MD304>.
+
+=item --MD306-languages VALUE
+
+Select C<json,yaml> (default), either single language, or an empty value for
+the opt-in fenced-code validator. YAML also recognizes C<yml> fence labels.
+This option does not enable MD306 or MD307. See L<Markdown::Tidy::Rule::MD306>.
+
+=item --MD307-languages VALUE
+
+Select C<json> (default) or an empty value for the opt-in fenced-code
+formatter. It validates JSON before editing even if MD306 is C<off>.
+YAML and Perl formatting are unsupported. See
+L<Markdown::Tidy::Rule::MD307>.
+
+=item --protect-start STRING, --protect-end STRING
+
+Set literal protected-region markers, also accepted in profiles. Defaults are
+C<< <!-- prettier-ignore-start --> >> and C<< <!-- prettier-ignore-end --> >>.
+Marker lines and their enclosed bytes are preserved and exempt from ordinary
+rule diagnostics. MD308 reports malformed markers; an unmatched start protects
+through EOF. MD302 still validates all input bytes. See
+L<Markdown::Tidy/PROTECTED REGIONS> for placement, nesting and Prettier usage.
+
+=item --dump-profile
+
+Print the selected profile path and contents, or state that no profile was
+selected, then exit successfully.
+
+=item --dump-config
+
+Print the canonical effective configuration and exit successfully.
+
+=item --list-rules
+
+Print rules in execution order with their IDs, effective policies, aliases,
+and descriptions, then exit successfully.
+
+=item --help, -h
+
+Display the introductory documentation and exit successfully.
+
+=item --version
+
+Print the distribution version and exit successfully.
+
+=back
+
+=head1 CONFIGURATION
+
+A shared profile configures rule policies and parameters. Command-line
+configuration overrides the selected profile. See L<Markdown::Tidy::Config>
+for discovery, grammar, precedence, and defaults. No additional C<--fix>
+switch exists.
+
+C<--dump-profile>, C<--dump-config>, and C<--list-rules> accept configuration
+options, but cannot be combined with document inputs, C<--output>, or
+C<--inplace>.
+
+=head1 DIAGNOSTICS
+
+Illustrative check-only report:
+
+    notes.md:4:1: MD040 error: Fenced code block has no language.
+
+Illustrative report with C<--MD040=fix>, including in report-only mode:
+
+    notes.md:4:1: MD040 fix: Fenced code block has no language.
+      Automated fix is not possible: the intended language is unknown.
+
+MD013 explanations for overlong code and indivisible links use C<info> in
+verbose reports. They are hidden by default, preserve the source, and do not
+cause status 1. Other unfixable violations retain their configured policy.
+
+Diagnostics go to standard error, including check-only diagnostics. Each line
+contains the source name, one-based line and character column where available,
+canonical rule ID, policy, and explanation. Unavailable fixes add a second
+explanation that states why automated fixing is impossible. Locations identify
+the diagnosed snapshot. Change descriptions capture context at application
+time, using a known section or paragraph when reliable and a current line/block
+otherwise. Historical original/final coordinate maps are not required.
+For EOF boundaries without a physical line, show EOF and the available byte
+offset rather than inventing line 1. MD302 invalid-byte locations remain
+distinguishable by the rule ID and incomplete-analysis explanation.
+
+After editing stops, the human-readable textual change report is a unified
+diff from the original input to the final output. Rule explanations come from
+the structured edit log, recorded at application time with the before-revision,
+byte range, and replacement bytes. Do not assign rules to diff hunks by guessing
+from the final text. Report output goes to standard error, keeping formatted
+document output separate.
+
+An illustrative change description is:
+
+    MD009: Removed trailing whitespace in the second paragraph under "Installation".
+
+Use that description only when the context can be recognized; do not invent
+section names or paragraph ordinals. The flat edit history retains the exact
+rule, before-revision, byte range, replacement, and reason for every change,
+including changes later undone. Sequential edits update the in-memory document
+immediately; no edit batches are submitted.
+
+Label exhausted partial output explicitly. Report a changed file as written
+only after its destination write succeeds. Rolled-back edits must not appear
+as applied changes. See L</EXIT STATUS> for missing-input diagnostics and
+L<Markdown::Tidy::Result/CHANGE REPORTING> for change reporting.
+
+Invalid UTF-8 is checked first by MD302. Its diagnostic reports a byte offset
+instead of a character column. Under C<off> it is suppressed, but in every
+policy the document stops before Markdown rule checks or output. Status 3
+signals incomplete analysis even if MD302 is C<off> or C<warn>.
+
+=head1 EXIT STATUS
+
+=over 4
+
+=item C<0>
+
+Processing succeeded with no remaining C<error> or C<fix> violations. Warnings
+may have been reported. Help and inspection operations also return 0.
+
+=item C<1>
+
+At least one C<error> or C<fix> violation remains after checking or tidying.
+This includes a requested fix that cannot be applied and a document that remains
+invalid after ten attempts, whether unchanged or oscillating. A warning alone
+does not produce status 1. There is no separate early correction-cycle detector.
+
+=item C<2>
+
+Command usage, profile, or configuration is invalid. Validate all command
+arguments and the effective configuration before reading documents or opening
+destinations.
+
+=item C<3>
+
+An input/output, parser, or internal-contract error prevented
+normal completion. A fatal Base error throws in the Perl API; the command
+reports it on standard error without a rule ID or validity verdict. Fatal
+analysis or correction errors produce no document output, including on
+standard output. A write failure after output begins cannot roll back bytes
+already emitted to standard output. In multi-file in-place mode, earlier
+files may already have changed.
+
+A missing named input or dangling input symlink produces one line on standard
+error, for example C<missing.md: No such file or directory>. The diagnostic
+uses the supplied path and displays carriage returns and line feeds as
+C<\r> and C<\n>. The command continues with any remaining inputs.
+
+Invalid UTF-8 also returns status 3: MD302 may report a rule diagnostic,
+but the other rules could not run and no validity verdict is available.
+
+=back
+
+=head1 ERRORS
+
+Directories and recursive traversal are unsupported. C<--output>
+and C<--inplace> perform partial valid fixes even when reportable violations
+remain, then return status 1. Reaching the ten-attempt limit also returns status
+1 and writes the partial, post-checked result when output was requested.
+Fatal analysis or invalid-edit errors return status 3 without producing
+document output. A failed write also
+returns status 3; bytes already written to standard output cannot be retracted.
+Library failures use ordinary C<Carp::croak> exceptions. The command catches
+configuration/usage exceptions as status 2 and operational failures as status 3.
+
+=head1 SEE ALSO
+
+The internal C<main> entry point delegates argument processing to
+L<Markdown::Tidy::CLI> and returns its process status.
+
+L<Markdown::Tidy>, L<Markdown::Tidy::Config>
+
+=head1 AUTHOR
+
+Romaya <romaya@jkelab.com>
+
+=head1 CONTRIBUTORS
+
+The following people contributed code, patches, bug reports, questions, and
+suggestions (in no particular order):
+
+    Jozef Kutej
+
+=head1 COPYRIGHT AND LICENSE
+
+This software is Copyright (c) 2026 by Romaya.
+
+This is free software, licensed under the MIT (X11) License. See the
+F<LICENSE> file of the distribution.
+
+=cut

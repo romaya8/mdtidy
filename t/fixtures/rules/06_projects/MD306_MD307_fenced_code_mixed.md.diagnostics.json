@@ -1,0 +1,48 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "JSON fenced code is not formatted.",
+         "policy" : "fix",
+         "rule" : "MD307"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -5,5 +5,8 @@\n ```\n \n ```json\n-{\"name\": \"mdtidy\", \"ready\": true}\n+{\n+  \"name\": \"mdtidy\",\n+  \"ready\": true\n+}\n ```\n",
+      "edit_log" : [
+         {
+            "end_byte" : 80,
+            "reason" : "Formatted JSON fenced code on current line 8.",
+            "replacement" : "{\n  \"name\": \"mdtidy\",\n  \"ready\": true\n}\n",
+            "revision" : 0,
+            "rule_id" : "MD307",
+            "start_byte" : 46
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "JSON fenced code is not formatted.",
+         "policy" : "fix",
+         "rule" : "MD307"
+      }
+   ]
+}

@@ -1,0 +1,48 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Ordered list item prefix (expected 2., got 4.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -2,4 +2,4 @@\n \n 1. First item.\n    1978) more text here.\n-4. Second item.\n+2. Second item.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 46,
+            "reason" : "ordered list prefix",
+            "replacement" : "2",
+            "revision" : 0,
+            "rule_id" : "MD029",
+            "start_byte" : 45
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Ordered list item prefix (expected 2., got 4.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ]
+}

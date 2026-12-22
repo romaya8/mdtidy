@@ -1,0 +1,3 @@
+--all=fix
+--MD308=error
+--MD013-line-length=40

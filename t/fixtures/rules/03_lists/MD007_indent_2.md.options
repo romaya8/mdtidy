@@ -1,0 +1,4 @@
+--config-version=1
+--all=off
+--MD007=error
+--MD007-indent=2

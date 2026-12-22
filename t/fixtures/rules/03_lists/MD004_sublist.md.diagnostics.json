@@ -1,0 +1,48 @@
+{
+   "check" : [
+      {
+         "column" : 3,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,4 +1,4 @@\n * Level 1 item 1\n   - Level 2 item 1\n-  + Level 2 item 2\n+  - Level 2 item 2\n \n",
+      "edit_log" : [
+         {
+            "end_byte" : 39,
+            "reason" : "unordered list style",
+            "replacement" : "-",
+            "revision" : 0,
+            "rule_id" : "MD004",
+            "start_byte" : 38
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 3,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      }
+   ]
+}

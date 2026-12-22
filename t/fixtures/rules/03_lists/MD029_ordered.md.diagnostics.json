@@ -1,0 +1,78 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Ordered list item prefix (expected 2., got 1.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Ordered list item prefix (expected 4., got 5.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,5 +1,5 @@\n 1. First\n-1. Second\n+2. Second\n 3. Third\n-5. Fourth\n+4. Fourth\n \n",
+      "edit_log" : [
+         {
+            "end_byte" : 29,
+            "reason" : "ordered list prefix",
+            "replacement" : "4",
+            "revision" : 0,
+            "rule_id" : "MD029",
+            "start_byte" : 28
+         },
+         {
+            "end_byte" : 10,
+            "reason" : "ordered list prefix",
+            "replacement" : "2",
+            "revision" : 1,
+            "rule_id" : "MD029",
+            "start_byte" : 9
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Ordered list item prefix (expected 2., got 1.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Ordered list item prefix (expected 4., got 5.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ]
+}

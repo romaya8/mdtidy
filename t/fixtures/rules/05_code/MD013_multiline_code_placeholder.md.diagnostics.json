@@ -1,0 +1,112 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 2,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,6 +1,8 @@\n-Icon  paragraph words words words words words words words words words words.\n+Icon  paragraph words words words words\n+words words words words words words.\n \n-- Icon  item words words words words words words words words words words.\n+- Icon  item words words words words\n+   words words words words words words.\n \n Icon  with a `multiline\n span` and overlong prose that stays unchanged here.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 158,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- Icon  item words words words words\n   words words words words words words.\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 81
+         },
+         {
+            "end_byte" : 80,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "Icon  paragraph words words words words\nwords words words words words words.\n",
+            "revision" : 1,
+            "rule_id" : "MD013",
+            "start_byte" : 0
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Safe paragraph wrapping is unavailable for this line",
+            "status" : "unavailable"
+         },
+         "line" : 8,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

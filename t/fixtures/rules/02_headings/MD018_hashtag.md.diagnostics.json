@@ -1,0 +1,241 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 12,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 17,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 20,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      }
+   ],
+   "result" : {
+      "attempts" : 2,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,4 +1,4 @@\n-#Title\n+# Title\n \n Intro text\n #after-text\n@@ -17,6 +17,6 @@\n #after-fence\n \n More text\n-##double-after-text\n+## double-after-text\n \n-##double-after-blank\n+## double-after-blank\n",
+      "edit_log" : [
+         {
+            "end_byte" : 1,
+            "reason" : "no space after hash on atx style header",
+            "replacement" : " ",
+            "revision" : 0,
+            "rule_id" : "MD018",
+            "start_byte" : 1
+         },
+         {
+            "end_byte" : 138,
+            "reason" : "no space after hash on atx style header",
+            "replacement" : " ",
+            "revision" : 1,
+            "rule_id" : "MD018",
+            "start_byte" : 138
+         },
+         {
+            "end_byte" : 160,
+            "reason" : "no space after hash on atx style header",
+            "replacement" : " ",
+            "revision" : 2,
+            "rule_id" : "MD018",
+            "start_byte" : 160
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; \"#text\" after a blank line, heading, list item, or fence may be a tag rather than a heading.",
+            "status" : "unavailable"
+         },
+         "line" : 6,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; \"#text\" after a blank line, heading, list item, or fence may be a tag rather than a heading.",
+            "status" : "unavailable"
+         },
+         "line" : 9,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; \"#text\" after a blank line, heading, list item, or fence may be a tag rather than a heading.",
+            "status" : "unavailable"
+         },
+         "line" : 12,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; \"#text\" after a blank line, heading, list item, or fence may be a tag rather than a heading.",
+            "status" : "unavailable"
+         },
+         "line" : 17,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 12,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 17,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 20,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      }
+   ]
+}

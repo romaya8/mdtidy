@@ -1,0 +1,189 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 7,
+         "message" : "Line length: Code block cannot be wrapped safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 10,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 17,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 23,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -7,17 +7,24 @@\n      literal payload must remain exactly as written here\n      ```\n \n-     This paragraph has `inline code` and enough words to require wrapping safely.\n-  2. This sibling has `more code` and enough words to require wrapping safely.\n+     This paragraph has `inline code`\n+     and enough words to require\n+     wrapping safely.\n+  2. This sibling has `more code` and\n+     enough words to require wrapping\n+     safely.\n \n - parent\n   1. first\n \n      Short paragraph.\n-  2. Another sibling with enough words to require wrapping safely.\n+  2. Another sibling with enough words\n+     to require wrapping safely.\n \n - parent\n   - first\n \n-    This paragraph has enough words to require wrapping safely.\n-  - This sibling also has enough words to require wrapping safely.\n+    This paragraph has enough words to\n+    require wrapping safely.\n+  - This sibling also has enough words\n+     to require wrapping safely.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 545,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "    This paragraph has enough words to\n    require wrapping safely.\n  - This sibling also has enough words\n     to require wrapping safely.\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 414
+         },
+         {
+            "end_byte" : 393,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "     Short paragraph.\n  2. Another sibling with enough words\n     to require wrapping safely.\n",
+            "revision" : 1,
+            "rule_id" : "MD013",
+            "start_byte" : 304
+         },
+         {
+            "end_byte" : 282,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "     This paragraph has `inline code`\n     and enough words to require\n     wrapping safely.\n  2. This sibling has `more code` and\n     enough words to require wrapping\n     safely.\n",
+            "revision" : 2,
+            "rule_id" : "MD013",
+            "start_byte" : 120
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 7,
+         "message" : "Line length: Code block cannot be wrapped safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 7,
+         "message" : "Line length: Code block cannot be wrapped safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 10,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 17,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 23,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

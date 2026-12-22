@@ -1,0 +1,16 @@
+--config-version=1
+--all=off
+--MD004=fix
+--MD004-style=dash
+--MD009=fix
+--MD012=fix
+--MD018=fix
+--MD019=fix
+--MD021=fix
+--MD023=fix
+--MD027=fix
+--MD047=fix
+--MD306=fix
+--MD307=fix
+--MD026=error
+--MD033=error

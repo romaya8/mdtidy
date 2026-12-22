@@ -1,0 +1,108 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Multiple spaces after blockquote symbol",
+         "policy" : "fix",
+         "rule" : "MD027"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Multiple spaces after blockquote symbol",
+         "policy" : "fix",
+         "rule" : "MD027"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Multiple spaces after blockquote symbol",
+         "policy" : "fix",
+         "rule" : "MD027"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,6 +1,6 @@\n # Quotes\n \n->  Two spaces here.\n->   Three spaces here.\n->>  Nested two spaces.\n+> Two spaces here.\n+> Three spaces here.\n+>> Nested two spaces.\n \n",
+      "edit_log" : [
+         {
+            "end_byte" : 13,
+            "reason" : "Multiple spaces after blockquote symbol",
+            "replacement" : " ",
+            "revision" : 0,
+            "rule_id" : "MD027",
+            "start_byte" : 11
+         },
+         {
+            "end_byte" : 33,
+            "reason" : "Multiple spaces after blockquote symbol",
+            "replacement" : " ",
+            "revision" : 1,
+            "rule_id" : "MD027",
+            "start_byte" : 30
+         },
+         {
+            "end_byte" : 54,
+            "reason" : "Multiple spaces after blockquote symbol",
+            "replacement" : " ",
+            "revision" : 2,
+            "rule_id" : "MD027",
+            "start_byte" : 52
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Multiple spaces after blockquote symbol",
+         "policy" : "fix",
+         "rule" : "MD027"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Multiple spaces after blockquote symbol",
+         "policy" : "fix",
+         "rule" : "MD027"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Multiple spaces after blockquote symbol",
+         "policy" : "fix",
+         "rule" : "MD027"
+      }
+   ]
+}

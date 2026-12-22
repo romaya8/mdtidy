@@ -1,0 +1,5 @@
+--config-version=1
+--all=off
+--MD013=fix
+--MD013-line-length=40
+--MD013-reflow-list-items=false

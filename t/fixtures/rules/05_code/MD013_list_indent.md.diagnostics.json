@@ -1,0 +1,108 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,5 +1,8 @@\n-- [ ] alpha beta gamma delta epsilon zeta\n+- [ ] alpha beta gamma\n+    delta epsilon zeta\n \n-10. alpha beta gamma delta epsilon zeta\n+10. alpha beta gamma\n+    delta epsilon zeta\n \n-- alpha beta gamma delta epsilon zeta\n+- alpha beta gamma delta\n+    epsilon zeta\n",
+      "edit_log" : [
+         {
+            "end_byte" : 122,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- alpha beta gamma delta\n    epsilon zeta\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 84
+         },
+         {
+            "end_byte" : 83,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "10. alpha beta gamma\n    delta epsilon zeta\n",
+            "revision" : 1,
+            "rule_id" : "MD013",
+            "start_byte" : 43
+         },
+         {
+            "end_byte" : 42,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- [ ] alpha beta gamma\n    delta epsilon zeta\n",
+            "revision" : 2,
+            "rule_id" : "MD013",
+            "start_byte" : 0
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

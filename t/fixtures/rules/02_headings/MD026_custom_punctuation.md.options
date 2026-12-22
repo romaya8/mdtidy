@@ -1,0 +1,4 @@
+--config-version=1
+--all=off
+--MD026=error
+--MD026-punctuation=.,;

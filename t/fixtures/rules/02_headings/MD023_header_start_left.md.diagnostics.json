@@ -1,0 +1,78 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Headers must start at the beginning of the line.",
+         "policy" : "fix",
+         "rule" : "MD023"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Headers must start at the beginning of the line.",
+         "policy" : "fix",
+         "rule" : "MD023"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,5 +1,5 @@\n-  # Header 1\n+# Header 1\n \n Paragraph text.\n \n-   ## Header 2\n+## Header 2\n",
+      "edit_log" : [
+         {
+            "end_byte" : 2,
+            "reason" : "headers must start at the beginning of the line",
+            "replacement" : "",
+            "revision" : 0,
+            "rule_id" : "MD023",
+            "start_byte" : 0
+         },
+         {
+            "end_byte" : 32,
+            "reason" : "headers must start at the beginning of the line",
+            "replacement" : "",
+            "revision" : 1,
+            "rule_id" : "MD023",
+            "start_byte" : 29
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Headers must start at the beginning of the line.",
+         "policy" : "fix",
+         "rule" : "MD023"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Headers must start at the beginning of the line.",
+         "policy" : "fix",
+         "rule" : "MD023"
+      }
+   ]
+}

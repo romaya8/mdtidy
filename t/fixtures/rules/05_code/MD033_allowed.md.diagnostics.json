@@ -1,0 +1,84 @@
+{
+   "check" : [
+      {
+         "column" : 27,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Inline HTML",
+         "policy" : "fix",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 36,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Inline HTML",
+         "policy" : "fix",
+         "rule" : "MD033"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 27,
+         "correction" : {
+            "message" : "Automatic repair is not available for inline HTML",
+            "status" : "unavailable"
+         },
+         "line" : 1,
+         "message" : "Inline HTML",
+         "policy" : "fix",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 36,
+         "correction" : {
+            "message" : "Automatic repair is not available for inline HTML",
+            "status" : "unavailable"
+         },
+         "line" : 1,
+         "message" : "Inline HTML",
+         "policy" : "fix",
+         "rule" : "MD033"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 27,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Inline HTML",
+         "policy" : "fix",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 36,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Inline HTML",
+         "policy" : "fix",
+         "rule" : "MD033"
+      }
+   ]
+}

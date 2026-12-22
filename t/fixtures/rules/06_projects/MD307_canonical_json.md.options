@@ -1,0 +1,5 @@
+--config-version=1
+--all=off
+--MD306=off
+--MD307=fix
+--MD307-languages=json

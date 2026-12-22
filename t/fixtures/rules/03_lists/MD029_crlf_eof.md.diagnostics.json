@@ -1,0 +1,48 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Ordered list item prefix (expected 1., got 9.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,2 +1,2 @@\n 1. first\r\n-9. second\n\\ No newline at end of file\n+1. second\n\\ No newline at end of file\n",
+      "edit_log" : [
+         {
+            "end_byte" : 11,
+            "reason" : "ordered list prefix",
+            "replacement" : "1",
+            "revision" : 0,
+            "rule_id" : "MD029",
+            "start_byte" : 10
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Ordered list item prefix (expected 1., got 9.)",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ]
+}

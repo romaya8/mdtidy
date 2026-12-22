@@ -1,0 +1,108 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,9 +1,15 @@\n-Short lead.\n-These ordinary words should wrap together into compact paragraph lines.\n+Short lead. These\n+ordinary words\n+should wrap together\n+into compact\n+paragraph lines.\n \n-äöü 界界 alpha beta gamma delta epsilon\n+äöü 界界 alpha beta\n+gamma delta epsilon\n \n-short supercalifragilisticexpialidocious tail words\n+short\n+supercalifragilisticexpialidocious\n+tail words\n \n Keep these\n short lines.\n",
+      "edit_log" : [
+         {
+            "end_byte" : 183,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "short\nsupercalifragilisticexpialidocious\ntail words\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 131
+         },
+         {
+            "end_byte" : 130,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "äöü 界界 alpha beta\ngamma delta epsilon\n",
+            "revision" : 1,
+            "rule_id" : "MD013",
+            "start_byte" : 85
+         },
+         {
+            "end_byte" : 84,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "Short lead. These\nordinary words\nshould wrap together\ninto compact\nparagraph lines.\n",
+            "revision" : 2,
+            "rule_id" : "MD013",
+            "start_byte" : 0
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

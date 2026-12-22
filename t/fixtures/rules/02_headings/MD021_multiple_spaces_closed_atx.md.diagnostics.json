@@ -1,0 +1,94 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Multiple spaces inside hashes on closed atx style header.",
+         "policy" : "fix",
+         "rule" : "MD021"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Multiple spaces inside hashes on closed atx style header.",
+         "policy" : "fix",
+         "rule" : "MD021"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,5 +1,5 @@\n-#  Header 1  #\n+# Header 1 #\n \n Paragraph text.\n \n-##   Header 2   ##\n+## Header 2 ##\n",
+      "edit_log" : [
+         {
+            "end_byte" : 3,
+            "reason" : "multiple spaces inside hashes on closed atx style header",
+            "replacement" : " ",
+            "revision" : 0,
+            "rule_id" : "MD021",
+            "start_byte" : 1
+         },
+         {
+            "end_byte" : 12,
+            "reason" : "multiple spaces inside hashes on closed atx style header",
+            "replacement" : " ",
+            "revision" : 1,
+            "rule_id" : "MD021",
+            "start_byte" : 10
+         },
+         {
+            "end_byte" : 36,
+            "reason" : "multiple spaces inside hashes on closed atx style header",
+            "replacement" : " ",
+            "revision" : 2,
+            "rule_id" : "MD021",
+            "start_byte" : 33
+         },
+         {
+            "end_byte" : 45,
+            "reason" : "multiple spaces inside hashes on closed atx style header",
+            "replacement" : " ",
+            "revision" : 3,
+            "rule_id" : "MD021",
+            "start_byte" : 42
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Multiple spaces inside hashes on closed atx style header.",
+         "policy" : "fix",
+         "rule" : "MD021"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Multiple spaces inside hashes on closed atx style header.",
+         "policy" : "fix",
+         "rule" : "MD021"
+      }
+   ]
+}

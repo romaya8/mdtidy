@@ -1,0 +1,48 @@
+{
+   "check" : [
+      {
+         "column" : 21,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "File should end with a single newline character.",
+         "policy" : "fix",
+         "rule" : "MD047"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,3 +1,3 @@\n Heading\n \n-Text without newline\n\\ No newline at end of file\n+Text without newline\n",
+      "edit_log" : [
+         {
+            "end_byte" : 29,
+            "reason" : "single trailing newline",
+            "replacement" : "\n",
+            "revision" : 0,
+            "rule_id" : "MD047",
+            "start_byte" : 29
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 21,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "File should end with a single newline character.",
+         "policy" : "fix",
+         "rule" : "MD047"
+      }
+   ]
+}

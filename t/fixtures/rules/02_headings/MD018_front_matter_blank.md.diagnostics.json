@@ -1,0 +1,48 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -2,6 +2,6 @@\n title: x\n ---\n \n-#Title\n+# Title\n \n text\n",
+      "edit_log" : [
+         {
+            "end_byte" : 19,
+            "reason" : "no space after hash on atx style header",
+            "replacement" : " ",
+            "revision" : 0,
+            "rule_id" : "MD018",
+            "start_byte" : 19
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      }
+   ]
+}

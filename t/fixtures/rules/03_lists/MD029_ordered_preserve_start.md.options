@@ -1,0 +1,4 @@
+--config-version=1
+--all=off
+--MD029=fix
+--MD029-style=ordered

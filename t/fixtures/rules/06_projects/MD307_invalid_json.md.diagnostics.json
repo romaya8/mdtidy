@@ -1,0 +1,51 @@
+{
+   "check" : [
+      {
+         "column" : 7,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Invalid JSON fenced code; formatting unavailable.",
+         "policy" : "fix",
+         "rule" : "MD307"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 7,
+         "correction" : {
+            "message" : "Invalid JSON cannot be formatted safely.",
+            "status" : "unavailable"
+         },
+         "line" : 4,
+         "message" : "Invalid JSON fenced code; formatting unavailable.",
+         "policy" : "fix",
+         "rule" : "MD307"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 7,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Invalid JSON fenced code; formatting unavailable.",
+         "policy" : "fix",
+         "rule" : "MD307"
+      }
+   ]
+}

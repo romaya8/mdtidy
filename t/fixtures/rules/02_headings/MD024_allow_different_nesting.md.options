@@ -1,0 +1,4 @@
+--config-version=1
+--all=off
+--MD024=error
+--MD024-allow-different-nesting

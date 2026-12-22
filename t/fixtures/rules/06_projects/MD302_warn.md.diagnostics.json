@@ -1,0 +1,54 @@
+{
+   "check" : [
+      {
+         "byte_offset" : 3,
+         "column" : null,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : null,
+         "message" : "Invalid UTF-8 input.",
+         "policy" : "warn",
+         "rule" : "MD302"
+      }
+   ],
+   "result" : {
+      "attempts" : 0,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : true,
+      "incomplete" : true,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "byte_offset" : 3,
+         "column" : null,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : null,
+         "message" : "Invalid UTF-8 input.",
+         "policy" : "warn",
+         "rule" : "MD302"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "byte_offset" : 3,
+         "column" : null,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : null,
+         "message" : "Invalid UTF-8 input.",
+         "policy" : "warn",
+         "rule" : "MD302"
+      }
+   ]
+}

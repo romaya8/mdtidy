@@ -1,0 +1,388 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Ordered list item prefix (expected 2), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Ordered list item prefix (expected 3), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Ordered list item prefix (expected 4), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Ordered list item prefix (expected 5), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Ordered list item prefix (expected 6), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Ordered list item prefix (expected 7), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Ordered list item prefix (expected 8), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Ordered list item prefix (expected 9), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 10,
+         "message" : "Ordered list item prefix (expected 10), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Ordered list item prefix (expected 11), got 12))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "Ordered list item prefix (expected 2), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 17,
+         "message" : "Ordered list item prefix (expected 3), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ],
+   "result" : {
+      "attempts" : 2,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,14 +1,14 @@\n 1) a\n-1) b\n-1) c\n-1) d\n-1) e\n-1) f\n-1) g\n-1) h\n-1) i\n+2) b\n+3) c\n+4) d\n+5) e\n+6) f\n+7) g\n+8) h\n+9) i\n 1) j\n-12) k\n+11) k\n \n # Delimiter boundary\n \n",
+      "edit_log" : [
+         {
+            "end_byte" : 52,
+            "reason" : "ordered list prefix",
+            "replacement" : "11",
+            "revision" : 0,
+            "rule_id" : "MD029",
+            "start_byte" : 50
+         },
+         {
+            "end_byte" : 41,
+            "reason" : "ordered list prefix",
+            "replacement" : "9",
+            "revision" : 1,
+            "rule_id" : "MD029",
+            "start_byte" : 40
+         },
+         {
+            "end_byte" : 36,
+            "reason" : "ordered list prefix",
+            "replacement" : "8",
+            "revision" : 2,
+            "rule_id" : "MD029",
+            "start_byte" : 35
+         },
+         {
+            "end_byte" : 31,
+            "reason" : "ordered list prefix",
+            "replacement" : "7",
+            "revision" : 3,
+            "rule_id" : "MD029",
+            "start_byte" : 30
+         },
+         {
+            "end_byte" : 26,
+            "reason" : "ordered list prefix",
+            "replacement" : "6",
+            "revision" : 4,
+            "rule_id" : "MD029",
+            "start_byte" : 25
+         },
+         {
+            "end_byte" : 21,
+            "reason" : "ordered list prefix",
+            "replacement" : "5",
+            "revision" : 5,
+            "rule_id" : "MD029",
+            "start_byte" : 20
+         },
+         {
+            "end_byte" : 16,
+            "reason" : "ordered list prefix",
+            "replacement" : "4",
+            "revision" : 6,
+            "rule_id" : "MD029",
+            "start_byte" : 15
+         },
+         {
+            "end_byte" : 11,
+            "reason" : "ordered list prefix",
+            "replacement" : "3",
+            "revision" : 7,
+            "rule_id" : "MD029",
+            "start_byte" : 10
+         },
+         {
+            "end_byte" : 6,
+            "reason" : "ordered list prefix",
+            "replacement" : "2",
+            "revision" : 8,
+            "rule_id" : "MD029",
+            "start_byte" : 5
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Changing the number of digits may alter continuation indentation.",
+            "status" : "unavailable"
+         },
+         "line" : 10,
+         "message" : "Ordered list item prefix (expected 10), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "The first list marker controls rendered numbering and is preserved.",
+            "status" : "unavailable"
+         },
+         "line" : 16,
+         "message" : "Ordered list item prefix (expected 2), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "The expected number does not agree with the verified list run.",
+            "status" : "unavailable"
+         },
+         "line" : 17,
+         "message" : "Ordered list item prefix (expected 3), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Ordered list item prefix (expected 2), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Ordered list item prefix (expected 3), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Ordered list item prefix (expected 4), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Ordered list item prefix (expected 5), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Ordered list item prefix (expected 6), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Ordered list item prefix (expected 7), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Ordered list item prefix (expected 8), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Ordered list item prefix (expected 9), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 10,
+         "message" : "Ordered list item prefix (expected 10), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Ordered list item prefix (expected 11), got 12))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "Ordered list item prefix (expected 2), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 17,
+         "message" : "Ordered list item prefix (expected 3), got 1))",
+         "policy" : "fix",
+         "rule" : "MD029"
+      }
+   ]
+}

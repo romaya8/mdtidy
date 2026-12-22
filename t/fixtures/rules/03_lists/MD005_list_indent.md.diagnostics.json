@@ -1,0 +1,51 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Inconsistent indentation for list items at the same level (expected 0, got 1).",
+         "policy" : "fix",
+         "rule" : "MD005"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; inconsistent list indentation may indicate intended nesting or continuation structure.",
+            "status" : "unavailable"
+         },
+         "line" : 3,
+         "message" : "Inconsistent indentation for list items at the same level (expected 0, got 1).",
+         "policy" : "fix",
+         "rule" : "MD005"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Inconsistent indentation for list items at the same level (expected 0, got 1).",
+         "policy" : "fix",
+         "rule" : "MD005"
+      }
+   ]
+}

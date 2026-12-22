@@ -1,0 +1,498 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 10,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 21,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 26,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 30,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 36,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 37,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 39,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 44,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 47,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 50,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 57,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 2,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,48 +1,61 @@\n-1. First item with several words\n+1. First item with\n+   several words\n 1. Short item\n-  continued\n+   continued\n \n-1. First item with several words\n-  under-indented continuation\n-1. Second item with several words\n-    established continuation\n+1. First item with\n+    several words\n+    under-indented\n+    continuation\n+1. Second item with\n+    several words\n+    established\n+    continuation\n \n-1. First item with several words\n-  lazy words\n-     already aligned\n+1. First item with\n+     several words lazy\n+     words already\n+     aligned\n 1. Short item\n     following width\n \n-100. A wide marker takes room\n- continuation text\n+100. A wide marker takes\n+     room continuation\n+     text\n \n - [ ] First task\n   explicit continuation\n-- [ ] A task with several words\n- lazy words\n+- [ ] A task with\n+    several words lazy\n+    words\n - [ ] Last task\n     matching width\n \n-- [ ] A task with several words\n- lazy words\n-      aligned already\n+- [ ] A task with\n+      several words lazy\n+      words aligned\n+      already\n \n-- Parent item has several words\n-lazy words\n+- Parent item has\n+   several words lazy\n+   words\n   - Nested child\n - Following sibling\n     wider continuation\n \n-1. First item with several words\n-  under-indented continuation\n-10. Next item\n-       valid for wider marker\n+1. First item with\n+   several words\n+   under-indented\n+   continuation\n+10. Next item valid for\n+       wider marker\n \n - Parent item.\n \n   Later paragraph.\n-- Next sibling has several words\n- lazy words\n+- Next sibling has\n+   several words lazy\n+   words\n \n - An item with several words\n =\n",
+      "edit_log" : [
+         {
+            "end_byte" : 819,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "  Later paragraph.\n- Next sibling has\n   several words lazy\n   words\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 755
+         },
+         {
+            "end_byte" : 738,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "1. First item with\n   several words\n   under-indented\n   continuation\n10. Next item valid for\n       wider marker\n",
+            "revision" : 1,
+            "rule_id" : "MD013",
+            "start_byte" : 631
+         },
+         {
+            "end_byte" : 630,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- Parent item has\n   several words lazy\n   words\n  - Nested child\n- Following sibling\n    wider continuation\n",
+            "revision" : 2,
+            "rule_id" : "MD013",
+            "start_byte" : 527
+         },
+         {
+            "end_byte" : 526,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- [ ] A task with\n      several words lazy\n      words aligned\n      already\n",
+            "revision" : 3,
+            "rule_id" : "MD013",
+            "start_byte" : 460
+         },
+         {
+            "end_byte" : 459,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- [ ] First task\n  explicit continuation\n- [ ] A task with\n    several words lazy\n    words\n- [ ] Last task\n    matching width\n",
+            "revision" : 4,
+            "rule_id" : "MD013",
+            "start_byte" : 339
+         },
+         {
+            "end_byte" : 338,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "100. A wide marker takes\n     room continuation\n     text\n",
+            "revision" : 5,
+            "rule_id" : "MD013",
+            "start_byte" : 289
+         },
+         {
+            "end_byte" : 288,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "1. First item with\n     several words lazy\n     words already\n     aligned\n1. Short item\n    following width\n",
+            "revision" : 6,
+            "rule_id" : "MD013",
+            "start_byte" : 187
+         },
+         {
+            "end_byte" : 186,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "1. First item with\n    several words\n    under-indented\n    continuation\n1. Second item with\n    several words\n    established\n    continuation\n",
+            "revision" : 7,
+            "rule_id" : "MD013",
+            "start_byte" : 60
+         },
+         {
+            "end_byte" : 59,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "1. First item with\n   several words\n1. Short item\n   continued\n",
+            "revision" : 8,
+            "rule_id" : "MD013",
+            "start_byte" : 0
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Safe paragraph wrapping is unavailable for this line",
+            "status" : "unavailable"
+         },
+         "line" : 60,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Safe paragraph wrapping is unavailable for this line",
+            "status" : "unavailable"
+         },
+         "line" : 63,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Safe paragraph wrapping is unavailable for this line",
+            "status" : "unavailable"
+         },
+         "line" : 70,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 10,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 21,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 26,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 30,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 36,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 37,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 39,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 44,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 47,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 50,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 57,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

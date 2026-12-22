@@ -1,0 +1,388 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      },
+      {
+         "column" : 14,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Multiple spaces after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD019"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Multiple spaces inside hashes on closed atx style header.",
+         "policy" : "fix",
+         "rule" : "MD021"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 19,
+         "message" : "Trailing punctuation in header.",
+         "policy" : "error",
+         "rule" : "MD026"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Multiple spaces after blockquote symbol",
+         "policy" : "fix",
+         "rule" : "MD027"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 20,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 18,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 20,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "JSON fenced code is not formatted.",
+         "policy" : "fix",
+         "rule" : "MD307"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,19 +1,20 @@\n-#Messy Documentation\n+# Messy Documentation\n \n-##  Overview  ##\n+## Overview ##\n \n->  Note with multiple spaces in blockquote.\n+> Note with multiple spaces in blockquote.\n \n+- List item 1\n+- List item 2\n \n-+ List item 1   \n-+ List item 2\n-\n ```yaml\n key: value\n ```\n \n ```json\n-{\"active\": true}\n+{\n+  \"active\": true\n+}\n ```\n \n ### Trailing Punctuation!\n",
+      "edit_log" : [
+         {
+            "end_byte" : 87,
+            "reason" : "unordered list style",
+            "replacement" : "-",
+            "revision" : 0,
+            "rule_id" : "MD004",
+            "start_byte" : 86
+         },
+         {
+            "end_byte" : 104,
+            "reason" : "unordered list style",
+            "replacement" : "-",
+            "revision" : 1,
+            "rule_id" : "MD004",
+            "start_byte" : 103
+         },
+         {
+            "end_byte" : 102,
+            "reason" : "trailing spaces",
+            "replacement" : "",
+            "revision" : 2,
+            "rule_id" : "MD009",
+            "start_byte" : 99
+         },
+         {
+            "end_byte" : 86,
+            "reason" : "multiple consecutive blank lines",
+            "replacement" : "",
+            "revision" : 3,
+            "rule_id" : "MD012",
+            "start_byte" : 85
+         },
+         {
+            "end_byte" : 1,
+            "reason" : "no space after hash on atx style header",
+            "replacement" : " ",
+            "revision" : 4,
+            "rule_id" : "MD018",
+            "start_byte" : 1
+         },
+         {
+            "end_byte" : 27,
+            "reason" : "multiple spaces after hash on atx style header",
+            "replacement" : " ",
+            "revision" : 5,
+            "rule_id" : "MD019",
+            "start_byte" : 25
+         },
+         {
+            "end_byte" : 36,
+            "reason" : "multiple spaces inside hashes on closed atx style header",
+            "replacement" : " ",
+            "revision" : 6,
+            "rule_id" : "MD021",
+            "start_byte" : 34
+         },
+         {
+            "end_byte" : 42,
+            "reason" : "Multiple spaces after blockquote symbol",
+            "replacement" : " ",
+            "revision" : 7,
+            "rule_id" : "MD027",
+            "start_byte" : 40
+         },
+         {
+            "end_byte" : 161,
+            "reason" : "Formatted JSON fenced code on current line 15.",
+            "replacement" : "{\n  \"active\": true\n}\n",
+            "revision" : 8,
+            "rule_id" : "MD307",
+            "start_byte" : 144
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 20,
+         "message" : "Trailing punctuation in header.",
+         "policy" : "error",
+         "rule" : "MD026"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 21,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 18,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 21,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Unordered list style.",
+         "policy" : "fix",
+         "rule" : "MD004"
+      },
+      {
+         "column" : 14,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Trailing spaces.",
+         "policy" : "fix",
+         "rule" : "MD009"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "No space after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD018"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Multiple spaces after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD019"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Multiple spaces inside hashes on closed atx style header.",
+         "policy" : "fix",
+         "rule" : "MD021"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 19,
+         "message" : "Trailing punctuation in header.",
+         "policy" : "error",
+         "rule" : "MD026"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Multiple spaces after blockquote symbol",
+         "policy" : "fix",
+         "rule" : "MD027"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 20,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 18,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 20,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "JSON fenced code is not formatted.",
+         "policy" : "fix",
+         "rule" : "MD307"
+      }
+   ]
+}

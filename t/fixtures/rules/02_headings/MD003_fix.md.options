@@ -1,0 +1,4 @@
+--config-version=1
+--all=off
+--MD003=fix
+--MD003-style=atx

@@ -1,0 +1,235 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 10,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 13,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 2,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,16 +1,20 @@\n # MD013 link wrapping\n \n-See [the follow-up task](x.md). Verified 2026-11-04: `prove -lr t` and more words here\n-PASS.\n+See [the follow-up task](x.md). Verified 2026-11-04: `prove -lr t` and more\n+words here PASS.\n \n-An image ![alt text here](img.png \"t\") and [ref link][r] and <https://example.com/x> plus words.\n+An image ![alt text here](img.png \"t\") and [ref link][r] and\n+<https://example.com/x> plus words.\n \n-A footnote reference[^1] in prose with plenty of extra words to go past eighty cols.\n+A footnote reference[^1] in prose with plenty of extra words to go past eighty\n+cols.\n \n-> Quoted [link text](target.md) paragraph with enough words to exceed the eighty limit.\n+> Quoted [link text](target.md) paragraph with enough words to exceed the eighty\n+> limit.\n \n Words words words words words words words words words words words words words\n-[x]: followed by enough plain words to push this continuation line past eighty cols\n+[x]: followed by enough plain words to push this continuation line past eighty\n+cols\n \n Text with [a link label that\n spans lines](x.md) and more words to make this line exceed the limit of eighty cols\n",
+      "edit_log" : [
+         {
+            "end_byte" : 552,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "Words words words words words words words words words words words words words\n[x]: followed by enough plain words to push this continuation line past eighty\ncols\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 390
+         },
+         {
+            "end_byte" : 389,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "> Quoted [link text](target.md) paragraph with enough words to exceed the eighty\n> limit.\n",
+            "revision" : 1,
+            "rule_id" : "MD013",
+            "start_byte" : 301
+         },
+         {
+            "end_byte" : 300,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "A footnote reference[^1] in prose with plenty of extra words to go past eighty\ncols.\n",
+            "revision" : 2,
+            "rule_id" : "MD013",
+            "start_byte" : 215
+         },
+         {
+            "end_byte" : 214,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "An image ![alt text here](img.png \"t\") and [ref link][r] and\n<https://example.com/x> plus words.\n",
+            "revision" : 3,
+            "rule_id" : "MD013",
+            "start_byte" : 117
+         },
+         {
+            "end_byte" : 116,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "See [the follow-up task](x.md). Verified 2026-11-04: `prove -lr t` and more\nwords here PASS.\n",
+            "revision" : 4,
+            "rule_id" : "MD013",
+            "start_byte" : 23
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Safe paragraph wrapping is unavailable for this line",
+            "status" : "unavailable"
+         },
+         "line" : 20,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Safe paragraph wrapping is unavailable for this line",
+            "status" : "unavailable"
+         },
+         "line" : 22,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 8,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 10,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 13,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

@@ -1,0 +1,112 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Headers should be surrounded by blank lines.",
+         "policy" : "fix",
+         "rule" : "MD022"
+      }
+   ],
+   "result" : {
+      "attempts" : 2,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,7 +1,5 @@\n Paragraph 1\n # Heading 1\n \n-\n-\n Paragraph 2\n \n",
+      "edit_log" : [
+         {
+            "end_byte" : 26,
+            "reason" : "multiple consecutive blank lines",
+            "replacement" : "",
+            "revision" : 0,
+            "rule_id" : "MD012",
+            "start_byte" : 25
+         },
+         {
+            "end_byte" : 26,
+            "reason" : "multiple consecutive blank lines",
+            "replacement" : "",
+            "revision" : 1,
+            "rule_id" : "MD012",
+            "start_byte" : 25
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; inserting blank lines around headings requires layout review.",
+            "status" : "unavailable"
+         },
+         "line" : 2,
+         "message" : "Headers should be surrounded by blank lines.",
+         "policy" : "fix",
+         "rule" : "MD022"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 4,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Multiple consecutive blank lines.",
+         "policy" : "fix",
+         "rule" : "MD012"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 2,
+         "message" : "Headers should be surrounded by blank lines.",
+         "policy" : "fix",
+         "rule" : "MD022"
+      }
+   ]
+}

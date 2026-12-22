@@ -1,0 +1,6 @@
+--config-version=1
+--all=off
+--MD004=fix
+--MD004-style=asterisk
+--MD009=fix
+--MD012=fix
