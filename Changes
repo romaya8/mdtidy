@@ -5,6 +5,10 @@ Unreleased
       as MD013 wraps a "- " item by default, no longer makes later
       ordered-list fixes unavailable, and numeric prose after such a
       continuation is no longer reported as a list item
+    - MD013: a link or bare URL with opening punctuation glued to it, such
+      as "([guide](guide.md)).", is treated as indivisible like a link with
+      trailing punctuation: verbose mode explains it as info instead of a
+      "Line length" error
 
 0.001
     - initial release

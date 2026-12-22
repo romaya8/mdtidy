@@ -719,6 +719,10 @@ t/fixtures/rules/05_code/MD013_line_length_quote.md
 t/fixtures/rules/05_code/MD013_line_length_quote.md.diagnostics.json
 t/fixtures/rules/05_code/MD013_line_length_quote.md.expected
 t/fixtures/rules/05_code/MD013_line_length_quote.md.options
+t/fixtures/rules/05_code/MD013_link_leading_punctuation.md
+t/fixtures/rules/05_code/MD013_link_leading_punctuation.md.diagnostics.json
+t/fixtures/rules/05_code/MD013_link_leading_punctuation.md.expected
+t/fixtures/rules/05_code/MD013_link_leading_punctuation.md.options
 t/fixtures/rules/05_code/MD013_link_trailing_punctuation.md
 t/fixtures/rules/05_code/MD013_link_trailing_punctuation.md.diagnostics.json
 t/fixtures/rules/05_code/MD013_link_trailing_punctuation.md.expected

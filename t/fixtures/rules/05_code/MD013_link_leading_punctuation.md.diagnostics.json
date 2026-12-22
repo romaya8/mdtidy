@@ -1,0 +1,277 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 3,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 5,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 7,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 9,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 11,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 13,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 15,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -12,6 +12,7 @@\n \n (<https://example.com/docs/development-and-release-process-guide-with-a-long-path>).\n \n-See ([development and release process guide](docs/development-and-release-process-guide.md)).\n+See\n+([development and release process guide](docs/development-and-release-process-guide.md)).\n \n [guide]: docs/development-and-release-process-guide-with-a-long-path.md\n",
+      "edit_log" : [
+         {
+            "end_byte" : 646,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "See\n([development and release process guide](docs/development-and-release-process-guide.md)).\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 552
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 3,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 5,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 7,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 9,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 11,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 13,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 16,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 3,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 5,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 7,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 9,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 11,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 13,
+         "message" : "Line length: Link cannot be split safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 15,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

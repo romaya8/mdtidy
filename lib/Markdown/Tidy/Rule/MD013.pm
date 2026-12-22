@@ -93,10 +93,12 @@ sub _indivisible_info {
     return unless $atoms && @$atoms == 1 && $atoms->[0][0] eq $content;
     return 'Inline code cannot be split safely' if $content =~ /\A`/;
 
-    my ($bracket, $inline_link, $reference) = _bracket_atom($content);
-    # Punctuation glued to a link stays part of the same indivisible word.
-    my $link = $content =~ /\A(?:<https?:|https?:\/\/)/
-        || (defined($bracket) && index($content, $bracket) == 0
+    # Punctuation glued to a link stays part of the same indivisible word,
+    # before it as well as after it. "[" is not stripped: it opens the link.
+    (my $rest = $content) =~ s/\A[("'*_~\x{201C}\x{201E}\x{2018}\x{201A}\x{AB}\x{BB}\x{2039}\x{203A}]+//;
+    my ($bracket, $inline_link, $reference) = _bracket_atom($rest);
+    my $link = $rest =~ /\A(?:<https?:|https?:\/\/)/
+        || (defined($bracket)
             && ($inline_link || ($references && $references->{_reference_label($reference)})));
     return $link ? 'Link cannot be split safely' : undef;
 }
@@ -871,12 +873,17 @@ fenced code; indented code is still checked.
 
 Overlong fenced or recognized indented code, a standalone inline-code span,
 and a standalone indivisible link produce informational findings. A link
-followed directly by punctuation, such as C<[guide](guide.md):>, is still a
-standalone link because no whitespace separates them. They retain
-their configured policy but do not make the result invalid, count as warnings,
-or request correction retries. The CLI shows them only with C<-v> or
-C<--verbose>. Prose surrounding inline constructs remains subject to wrapping
-or an unavailable-correction diagnostic. This distinction does not suppress
+with punctuation directly before or after it, such as C<[guide](guide.md):>
+or C<([guide](guide.md)).>, is still a standalone link because no whitespace
+separates them. Opening punctuation is any run of parentheses, straight or
+typographic quotes (including low and angle quotes), and the emphasis and
+strikethrough markers C<*>, C<_> and C<~>. A bare HTTP(S) URL or autolink
+with such punctuation, such as one in parentheses, counts the same way. These
+informational findings retain their configured policy but do not make the
+result invalid, count as warnings, or request correction retries. The CLI
+shows them only with C<-v> or C<--verbose>. Prose surrounding inline
+constructs remains subject to wrapping or an unavailable-correction
+diagnostic. This distinction does not suppress
 other rules, such as code-language or code-style checks.
 Bracketed prose alone is not a link exemption. Reference-style links require
 a recognized definition; inline destinations and HTTP autolinks are recognized
