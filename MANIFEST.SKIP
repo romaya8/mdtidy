@@ -12,6 +12,7 @@
 
 # Local task records and skill development exercises
 ^TODO.*\.md$
+^CLAUDE\.local\.md$
 ^docs/todo/
 ^docs/mdtidy/skills/mdtidy/exams/
 
