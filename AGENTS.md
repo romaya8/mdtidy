@@ -32,13 +32,15 @@ Use `t/fixtures/rules/` for rule behavior tests. When adding a case, create its
 behavior. The `.md.diagnostics.json` snapshot may be absent for a new case.
 
 Run `prove -l t/03_fixtures.t` and confirm the case fails for the expected
-behavior before implementing the code. After implementation, agents may use
-`FIXIT=1 prove -l t/03_fixtures.t` to populate diagnostic snapshots and update
-minor missed or corrected expectations instead of generating sidecars separately
-or editing them by hand. Review `git diff -- t/fixtures/rules/` to verify every
-fixture change against the intended behavior, then rerun without `FIXIT`.
-Keep genuine implementation defects visible; correct the code when the diff
-shows incorrect behavior.
+behavior before implementing the code. When a defect changes only diagnostics,
+not output, `.expected` already matches; generate the snapshot before the fix
+and confirm it records the wrong diagnostics. After implementation, agents may
+use `FIXIT=1 prove -l t/03_fixtures.t` to populate diagnostic snapshots and
+update minor missed or corrected expectations instead of generating sidecars
+separately or editing them by hand. Review `git diff -- t/fixtures/rules/` to
+verify every fixture change against the intended behavior, then rerun without
+`FIXIT`. Keep genuine implementation defects visible; correct the code when the
+diff shows incorrect behavior.
 
 Use `TEST_FILTER=NN_group/` to run or regenerate a single fixture group, for
 example `TEST_FILTER=02_headings/ FIXIT=1 prove -l t/03_fixtures.t`; prefer it
