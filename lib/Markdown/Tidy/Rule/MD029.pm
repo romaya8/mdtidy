@@ -206,8 +206,12 @@ sub _scan_context {
         # Likewise, a column-0 ordered item after a blank line starts a new
         # list; the ordered-item branch below handles it.
         if ($state eq 'BULLET' && !($blank && $text =~ $ORDERED_ITEM)) {
-            if ($text =~ /\A {$bullet_indent}(\S.*)\z/
-                && $plain_prose->($1, $line_offset + $bullet_indent, !$blank, 0)) {
+            # Plain prose up to three columns past the content column stays in
+            # the item: four would start indented code after a blank line.
+            # MD013 wraps with the MD007 width, one column past a "- " item.
+            my ($extra, $content) = $text =~ /\A {$bullet_indent}( {0,3})(\S.*)\z/;
+            if (defined($content)
+                && $plain_prose->($content, $line_offset + $bullet_indent + length($extra), !$blank, 0)) {
                 $blank = 0;
                 next;
             }
@@ -414,10 +418,15 @@ Ordered items require 1–9 ASCII digits, a dot or closing parenthesis, 1–4
 ASCII spaces, and nonempty plain text. Only an ordered marker with numeric
 value 1 can interrupt a paragraph. A supported bullet block uses a single
 marker type (C<->, C<+>, or C<*>) at column zero, with 1–4 ASCII spaces and
-nonempty plain text per item. For both list types, continuation prose must
-start exactly at the current item's content column for verification to
-continue. The checker can recognize a numeric continuation without less-than
-signs and with up to three extra spaces inside a supported list item. Extra
+nonempty plain text per item. In an ordered item, continuation prose must
+start exactly at the item's content column for verification to continue. In a
+bullet item, plain prose may start up to three spaces past the content column,
+before or after a blank line. This accepts the width MD013 uses when it wraps a
+C<- > item with the default C<MD007-indent> of 3. A nested list marker at that
+indentation still stops verification.
+
+The checker can recognize a numeric continuation without less-than signs and
+with up to three extra spaces inside a supported list item. Such extra
 indentation ends edit verification for the rest of the document. In a plain
 bullet item it also allows diagnostic scanning to continue. Blank lines may
 separate items or aligned paragraphs. Scanning continues past a supported
@@ -434,11 +443,11 @@ Examples include front matter, fences, protected regions, HTML/comments,
 blockquotes, nested lists, transitions between ordered and unordered lists
 without a separating blank line, a marker change between consecutive
 bullet blocks, empty items, thematic breaks, Setext underlines, lazy
-continuations, and extra indentation. Plain-text recognition rejects tabs,
-backslashes, and block-leading syntax. The bracket exception applies only
-within the established paragraphs described above. A list after a closed fence
-or HTML block can remain unavailable even when a full parser could prove it
-safe.
+continuations, and extra indentation other than bullet prose as described
+above. Plain-text recognition rejects tabs, backslashes, and block-leading
+syntax. The bracket exception applies only within the established paragraphs
+described above. A list after a closed fence or HTML block can remain
+unavailable even when a full parser could prove it safe.
 
 Buffer each run until its end is established by a heading, a new delimiter,
 unindented prose or a column-zero bullet item after a blank line, or EOF.

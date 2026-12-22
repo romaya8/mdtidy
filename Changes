@@ -1,4 +1,10 @@
 Revision history for Markdown-Tidy
 
+Unreleased
+    - MD029: plain prose up to three spaces past a bullet's content column,
+      as MD013 wraps a "- " item by default, no longer makes later
+      ordered-list fixes unavailable, and numeric prose after such a
+      continuation is no longer reported as a list item
+
 0.001
     - initial release

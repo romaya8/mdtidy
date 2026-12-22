@@ -254,7 +254,10 @@ Set typed parameters using `--MDXXX-<parameter>=<value>`:
   numbering violations in that list, and **the extra space in the earlier
   bullet continuation makes those corrections unavailable**. The cutoff
   applies to all later lists. After a fence, numeric prose can get an MD029
-  finding because the scan has stopped.
+  finding because the scan has stopped. Only a numeric continuation has this
+  cutoff: plain prose up to three spaces past a bullet's content column, as
+  MD013 writes it with the default `MD007-indent`, keeps later corrections
+  available.
 
   To inspect MD029 findings and correction availability without editing,
   run `mdtidy --noprofile --all=off --MD029=fix file.md`.

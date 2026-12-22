@@ -375,6 +375,10 @@ t/fixtures/rules/03_lists/MD007_ul_indent.md
 t/fixtures/rules/03_lists/MD007_ul_indent.md.diagnostics.json
 t/fixtures/rules/03_lists/MD007_ul_indent.md.expected
 t/fixtures/rules/03_lists/MD007_ul_indent.md.options
+t/fixtures/rules/03_lists/MD013_MD029_wrapped_bullet.md
+t/fixtures/rules/03_lists/MD013_MD029_wrapped_bullet.md.diagnostics.json
+t/fixtures/rules/03_lists/MD013_MD029_wrapped_bullet.md.expected
+t/fixtures/rules/03_lists/MD013_MD029_wrapped_bullet.md.options
 t/fixtures/rules/03_lists/MD029_after_bullets_heading.md
 t/fixtures/rules/03_lists/MD029_after_bullets_heading.md.diagnostics.json
 t/fixtures/rules/03_lists/MD029_after_bullets_heading.md.expected
@@ -395,6 +399,10 @@ t/fixtures/rules/03_lists/MD029_aligned_link.md
 t/fixtures/rules/03_lists/MD029_aligned_link.md.diagnostics.json
 t/fixtures/rules/03_lists/MD029_aligned_link.md.expected
 t/fixtures/rules/03_lists/MD029_aligned_link.md.options
+t/fixtures/rules/03_lists/MD029_bullet_extra_indent_prose.md
+t/fixtures/rules/03_lists/MD029_bullet_extra_indent_prose.md.diagnostics.json
+t/fixtures/rules/03_lists/MD029_bullet_extra_indent_prose.md.expected
+t/fixtures/rules/03_lists/MD029_bullet_extra_indent_prose.md.options
 t/fixtures/rules/03_lists/MD029_bullet_item_code_angles.md
 t/fixtures/rules/03_lists/MD029_bullet_item_code_angles.md.diagnostics.json
 t/fixtures/rules/03_lists/MD029_bullet_item_code_angles.md.expected
@@ -507,6 +515,14 @@ t/fixtures/rules/03_lists/MD029_stop_bullet_extra_indent_transition.md
 t/fixtures/rules/03_lists/MD029_stop_bullet_extra_indent_transition.md.diagnostics.json
 t/fixtures/rules/03_lists/MD029_stop_bullet_extra_indent_transition.md.expected
 t/fixtures/rules/03_lists/MD029_stop_bullet_extra_indent_transition.md.options
+t/fixtures/rules/03_lists/MD029_stop_bullet_indented_code.md
+t/fixtures/rules/03_lists/MD029_stop_bullet_indented_code.md.diagnostics.json
+t/fixtures/rules/03_lists/MD029_stop_bullet_indented_code.md.expected
+t/fixtures/rules/03_lists/MD029_stop_bullet_indented_code.md.options
+t/fixtures/rules/03_lists/MD029_stop_bullet_nested_ordered.md
+t/fixtures/rules/03_lists/MD029_stop_bullet_nested_ordered.md.diagnostics.json
+t/fixtures/rules/03_lists/MD029_stop_bullet_nested_ordered.md.expected
+t/fixtures/rules/03_lists/MD029_stop_bullet_nested_ordered.md.options
 t/fixtures/rules/03_lists/MD029_stop_bullet_ordered_no_blank.md
 t/fixtures/rules/03_lists/MD029_stop_bullet_ordered_no_blank.md.diagnostics.json
 t/fixtures/rules/03_lists/MD029_stop_bullet_ordered_no_blank.md.expected
