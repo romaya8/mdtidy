@@ -743,6 +743,10 @@ t/fixtures/rules/05_code/MD013_list_reflow.md
 t/fixtures/rules/05_code/MD013_list_reflow.md.diagnostics.json
 t/fixtures/rules/05_code/MD013_list_reflow.md.expected
 t/fixtures/rules/05_code/MD013_list_reflow.md.options
+t/fixtures/rules/05_code/MD013_list_sibling_indent.md
+t/fixtures/rules/05_code/MD013_list_sibling_indent.md.diagnostics.json
+t/fixtures/rules/05_code/MD013_list_sibling_indent.md.expected
+t/fixtures/rules/05_code/MD013_list_sibling_indent.md.options
 t/fixtures/rules/05_code/MD013_multiline_code_guards.md
 t/fixtures/rules/05_code/MD013_multiline_code_guards.md.diagnostics.json
 t/fixtures/rules/05_code/MD013_multiline_code_guards.md.expected

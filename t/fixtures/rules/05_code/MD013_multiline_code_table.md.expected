@@ -3,7 +3,7 @@ Some prose words here `a | b
 c` and overlong trailing words to wrap past the configured limit.
 
 - Sibling item with plenty of ordinary
-   words to wrap here.
+  words to wrap here.
 - Item prose words `a | b
   | --- | --- |
   c` and overlong trailing words to wrap past the configured limit.

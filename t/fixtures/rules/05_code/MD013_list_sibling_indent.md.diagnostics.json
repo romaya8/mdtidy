@@ -1,0 +1,264 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 14,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 21,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 24,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 30,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 36,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 40,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,9 +1,11 @@\n Before and after:\n \n-- alpha beta gamma delta epsilon zeta\n+- alpha beta gamma delta\n+  epsilon zeta\n - short item\n   continued\n-- alpha beta gamma delta epsilon zeta\n+- alpha beta gamma delta\n+  epsilon zeta\n \n Siblings disagree:\n \n@@ -11,32 +13,39 @@\n   continued\n - short item\n     continued\n-- alpha beta gamma delta epsilon zeta\n+- alpha beta gamma delta\n+   epsilon zeta\n \n Nested levels:\n \n-- alpha beta gamma delta epsilon zeta\n+- alpha beta gamma delta\n+  epsilon zeta\n   - short item\n     continued\n-  - alpha beta gamma delta epsilon zeta\n+  - alpha beta gamma\n+    delta epsilon zeta\n - short item\n   continued\n-  - alpha beta gamma delta epsilon zeta\n+  - alpha beta gamma\n+     delta epsilon zeta\n \n Wider marker:\n \n 9. short item\n    continued\n-10. alpha beta gamma delta epsilon zeta\n+10. alpha beta gamma\n+    delta epsilon zeta\n \n Another delimiter:\n \n - short item\n   continued\n-* alpha beta gamma delta epsilon zeta\n+* alpha beta gamma delta\n+   epsilon zeta\n \n Later task sibling:\n \n-- [ ] alpha beta gamma delta epsilon\n+- [ ] alpha beta gamma\n+      delta epsilon\n - [ ] short item\n       continued\n",
+      "edit_log" : [
+         {
+            "end_byte" : 679,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- [ ] alpha beta gamma\n      delta epsilon\n- [ ] short item\n      continued\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 609
+         },
+         {
+            "end_byte" : 587,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- short item\n  continued\n* alpha beta gamma delta\n   epsilon zeta\n",
+            "revision" : 1,
+            "rule_id" : "MD013",
+            "start_byte" : 524
+         },
+         {
+            "end_byte" : 503,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "9. short item\n   continued\n10. alpha beta gamma\n    delta epsilon zeta\n",
+            "revision" : 2,
+            "rule_id" : "MD013",
+            "start_byte" : 436
+         },
+         {
+            "end_byte" : 420,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- alpha beta gamma delta\n  epsilon zeta\n  - short item\n    continued\n  - alpha beta gamma\n    delta epsilon zeta\n- short item\n  continued\n  - alpha beta gamma\n     delta epsilon zeta\n",
+            "revision" : 3,
+            "rule_id" : "MD013",
+            "start_byte" : 248
+         },
+         {
+            "end_byte" : 231,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- short item\n  continued\n- short item\n    continued\n- alpha beta gamma delta\n   epsilon zeta\n",
+            "revision" : 4,
+            "rule_id" : "MD013",
+            "start_byte" : 141
+         },
+         {
+            "end_byte" : 120,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- alpha beta gamma delta\n  epsilon zeta\n- short item\n  continued\n- alpha beta gamma delta\n  epsilon zeta\n",
+            "revision" : 5,
+            "rule_id" : "MD013",
+            "start_byte" : 19
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 6,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 14,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 21,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 24,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 30,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 36,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 40,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}

@@ -522,6 +522,34 @@ sub _repair_list_indent {
     return ' ' x $fallback;
 }
 
+# Give each item without a continuation the indentation its siblings agree on.
+sub _adopt_sibling_indents {
+    my ($items) = @_;
+    my (%open, @lists);
+    for my $item (@$items) {
+        my $level = length $item->{base};
+        # A shallower item ends deeper lists; another delimiter starts a new one.
+        delete @open{grep {$_ > $level} keys %open};
+        my $list = $open{$level};
+        if (!$list || $list->{delimiter} ne $item->{delimiter}) {
+            $list = $open{$level} = {delimiter => $item->{delimiter}};
+            push @lists, $list;
+        }
+        push @{$list->{items}}, $item;
+        $list->{indents}{$item->{continuation}} = 1 if defined $item->{continuation};
+    }
+    for my $list (@lists) {
+        my ($indent, @others) = keys %{$list->{indents} // {}};
+        next if !defined($indent) || @others;
+        for my $item (grep {!defined $_->{continuation}} @{$list->{items}}) {
+            $item->{indent} = $indent
+                if length($indent) >= $item->{minimum}
+                && length($indent) < length($item->{prefix}) + 4;
+        }
+    }
+    return;
+}
+
 sub _wrap_list {
     my ($bytes, $limit, $step, $reflow, $start, $spans, $coverage, $keep_lazy) = @_;
     $start //= 0;
@@ -594,6 +622,7 @@ sub _wrap_list {
     my (@output, @changed);
     my $partial = @$spans || $has_repairs;
     my $span_index = 0;
+    _adopt_sibling_indents(\@items);
     my $task_indent = $items[0] && $items[0]{task} ? $items[0]{continuation} : undef;
     for my $i (0 .. $#items) {
         my $item = $items[$i];
@@ -979,7 +1008,13 @@ align flat sibling continuations to that indentation; nested levels retain
 their own alignment. Keep links indivisible, including their labels,
 destinations, titles and reference labels. Bracket text such as C<[UNKNOWN]>
 is also retained as one token.
-If there is no continuation, add the configured C<MD007-indent> to the item's
+If the item has no continuation line, use the continuation indentation of its
+siblings in the same list group, provided they all agree, it is at least the
+width of the item's list marker and following spaces, and it is less than four
+spaces beyond the item's prefix. Siblings share the leading indentation and
+the marker character or number delimiter; nested levels and lists under other
+parents are considered separately.
+Otherwise, add the configured C<MD007-indent> to the item's
 leading indentation, using at least the width of its list marker and following
 spaces. Checkbox width does not increase that minimum. The formatter supplies
 the configuration through the optional C<config> argument; direct rule calls
@@ -1198,10 +1233,16 @@ Return the indentation for a repaired continuation. Use the item's existing
 valid width, a compatible width from the following sibling, or the three-space
 fallback adjusted for the receiving marker.
 
+=head2 _adopt_sibling_indents($items)
+
+Set the indentation for new lines of each item without a continuation line to
+the one its siblings agree on, when it fits the item. Items keep their fallback
+when siblings disagree or have no continuation line.
+
 =head2 _wrap_list($bytes, $limit, $step, $reflow, $start, $spans, $coverage, $keep_lazy)
 
-Wrap a list content group using inferred continuation indentation or the
-configured fallback step. Preserve physical line breaks unless reflow is
+Wrap a list content group using the continuation indentation of the item or its
+siblings, or the configured fallback step. Preserve physical line breaks unless reflow is
 enabled. Return UTF-8 bytes, or C<undef> for unsupported groups.
 Supply the group's starting byte offset and the verified multiline span
 ranges that overlap it. A scalar reference receives an array reference of

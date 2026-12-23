@@ -48,12 +48,12 @@
    "result" : {
       "attempts" : 2,
       "changed" : true,
-      "diff" : "--- original\n+++ output\n@@ -2,7 +2,8 @@\n | --- | --- |\n c` and overlong trailing words to wrap past the configured limit.\n \n-- Sibling item with plenty of ordinary words to wrap here.\n+- Sibling item with plenty of ordinary\n+   words to wrap here.\n - Item prose words `a | b\n   | --- | --- |\n   c` and overlong trailing words to wrap past the configured limit.\n",
+      "diff" : "--- original\n+++ output\n@@ -2,7 +2,8 @@\n | --- | --- |\n c` and overlong trailing words to wrap past the configured limit.\n \n-- Sibling item with plenty of ordinary words to wrap here.\n+- Sibling item with plenty of ordinary\n+  words to wrap here.\n - Item prose words `a | b\n   | --- | --- |\n   c` and overlong trailing words to wrap past the configured limit.\n",
       "edit_log" : [
          {
             "end_byte" : 279,
             "reason" : "Wrap paragraph lines.",
-            "replacement" : "- Sibling item with plenty of ordinary\n   words to wrap here.\n- Item prose words `a | b\n  | --- | --- |\n  c` and overlong trailing words to wrap past the configured limit.\n",
+            "replacement" : "- Sibling item with plenty of ordinary\n  words to wrap here.\n- Item prose words `a | b\n  | --- | --- |\n  c` and overlong trailing words to wrap past the configured limit.\n",
             "revision" : 0,
             "rule_id" : "MD013",
             "start_byte" : 110

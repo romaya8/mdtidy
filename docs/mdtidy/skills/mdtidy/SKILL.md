@@ -222,8 +222,9 @@ Set typed parameters using `--MDXXX-<parameter>=<value>`:
   final `1.` item whose only continuation has two leading spaces gets three.
   MD013 keeps a lone `=` in place when moving it could turn a paragraph
   into a Setext heading. Consult `perldoc Markdown::Tidy::Rule::MD013` for
-  unavailable wraps. New continuations for already
-  well-indented lists still use the MD007 fallback when no width is set.
+  unavailable wraps. A new continuation in an item without one uses the
+  width its siblings in the same list group agree on, when it fits the
+  item's marker, and otherwise the MD007 fallback.
 
 - `MD005` and `MD006` (list indentation). A blank line can precede a
   nested list. For a standard `1. Item` parent, indent a child bullet by

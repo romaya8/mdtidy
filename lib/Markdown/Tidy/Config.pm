@@ -491,7 +491,8 @@ code is ignored when C<ignore-code-blocks> is true or C<code-blocks> is false.
 Explicit C<code-blocks=false> produces a deprecation warning.
 C<reflow-list-items> is true: join soft lines within overlong items before
 wrapping. Set it to false to wrap long list lines independently. New continuation
-lines use existing item indentation, falling back to C<MD007-indent>.
+lines use existing item indentation, then the indentation its siblings agree on,
+falling back to C<MD007-indent>.
 
 =item MD024
 

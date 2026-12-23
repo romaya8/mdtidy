@@ -9,6 +9,9 @@ Unreleased
       as "([guide](guide.md)).", is treated as indivisible like a link with
       trailing punctuation: verbose mode explains it as info instead of a
       "Line length" error
+    - MD013: wrapping a list item without a continuation line uses the
+      continuation indentation its siblings agree on, instead of always
+      using MD007-indent, so one list no longer mixes two indentations
 
 0.001
     - initial release
