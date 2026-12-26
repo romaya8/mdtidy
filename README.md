@@ -38,6 +38,27 @@ The distribution ships an agent skill for checking and tidying Markdown with
 `mdtidy`; its [README](docs/mdtidy/skills/mdtidy/README.md) shows where it is
 installed.
 
+## See also
+
+Other tools that check or format Markdown:
+
+- [mdl](https://github.com/markdownlint/markdownlint): the Ruby linter whose
+  rules `mdtidy` follows
+- [markdownlint](https://github.com/DavidAnson/markdownlint): Node.js linter
+  library
+- [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2): command
+  line for the Node.js markdownlint, with `--fix`
+- [rumdl](https://github.com/rvben/rumdl): linter and formatter written in Rust
+- [mado](https://github.com/akiomik/mado): linter written in Rust
+- [PyMarkdown](https://github.com/jackdewinter/pymarkdown): Python linter with a
+  fix mode
+- [remark-lint](https://github.com/remarkjs/remark-lint): lint plugins for the
+  JavaScript Markdown processor remark
+- [mdformat](https://github.com/hukkin/mdformat): opinionated CommonMark
+  formatter written in Python
+- [Prettier](https://prettier.io/): opinionated code formatter that also formats
+  Markdown
+
 ## Author and license
 
 Written by Romaya. Contributors: Jozef Kutej (code, patches, bug reports,

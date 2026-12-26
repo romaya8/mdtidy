@@ -788,7 +788,47 @@ only within the same source revision; later byte edits invalidate that metadata.
 L<Markdown::Tidy::Result>, L<Markdown::Tidy::Config>, L<Markdown::Tidy::Document>,
 L<Markdown::Tidy::Rules>, L<Markdown::Tidy::Edits>, L<IO::Any>, L<JSON::Util>
 
-L<Ruby Markdownlint|https://github.com/markdownlint/markdownlint>
+Other tools that check or format Markdown:
+
+=over
+
+=item *
+
+L<mdl|https://github.com/markdownlint/markdownlint>: the Ruby linter whose rules C<mdtidy> follows
+
+=item *
+
+L<markdownlint|https://github.com/DavidAnson/markdownlint>: Node.js linter library
+
+=item *
+
+L<markdownlint-cli2|https://github.com/DavidAnson/markdownlint-cli2>: command line for the Node.js markdownlint, with C<--fix>
+
+=item *
+
+L<rumdl|https://github.com/rvben/rumdl>: linter and formatter written in Rust
+
+=item *
+
+L<mado|https://github.com/akiomik/mado>: linter written in Rust
+
+=item *
+
+L<PyMarkdown|https://github.com/jackdewinter/pymarkdown>: Python linter with a fix mode
+
+=item *
+
+L<remark-lint|https://github.com/remarkjs/remark-lint>: lint plugins for the JavaScript Markdown processor remark
+
+=item *
+
+L<mdformat|https://github.com/hukkin/mdformat>: opinionated CommonMark formatter written in Python
+
+=item *
+
+L<Prettier|https://prettier.io/>: opinionated code formatter that also formats Markdown
+
+=back
 
 =head1 AUTHOR
 
