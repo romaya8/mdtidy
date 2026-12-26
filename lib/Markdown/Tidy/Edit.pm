@@ -104,8 +104,11 @@ snapshots are not required.
 
 =head1 METHODS
 
-Constructor C<BUILD> validates the canonical ID, nonnegative revision and range,
-UTF-8 replacement bytes and nonempty reason. Bounds against a document are
+=head2 BUILD
+
+Moose calls this hook from C<new>; do not call it directly. It validates the
+canonical ID, nonnegative revision and range, UTF-8 replacement bytes and
+nonempty reason, and croaks if one is invalid. Bounds against a document are
 validated later during application.
 
 =head2 as_hash

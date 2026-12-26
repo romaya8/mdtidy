@@ -103,10 +103,24 @@ These are engine-owned invocations. Before a fix-rule C<tidy> call, the engine
 establishes the active authorization context on Document. A standalone rule
 call does not by itself authorize source edits.
 
+=head1 METHODS
+
+=head2 catalog
+
+Return a hash reference of all rules, keyed by canonical rule ID such as
+C<MD001>, with rule objects as values. The hash is a new copy on each call, so
+changing it does not affect the registry. The rule objects are shared. The first
+call discovers and loads the rules and croaks if one is invalid; see
+L</DISCOVERY>.
+
+=head2 ordered
+
+Return a new array reference of the same rule objects in the order the engine
+runs them; see L</EXECUTION ORDER>. It loads the catalog if needed.
+
 =head1 DISCOVERY
 
-The C<catalog> accessor returns a defensive hash reference keyed by rule ID,
-with rule objects as values. The registry discovers and loads classes in
+The registry discovers and loads classes in
 C<Markdown::Tidy::Rule> through L<Module::Loader> when first needed and retains
 its catalog for subsequent access. Constructing the registry alone does not
 perform discovery. Load failures and invalid or duplicate metadata are errors,
@@ -138,8 +152,7 @@ rule behavior. The runtime catalog has no separate hard-coded list of IDs.
 
 =head1 EXECUTION ORDER
 
-The C<ordered> accessor returns a defensive array in ascending numeric C<prio>,
-then lexical canonical rule ID.
+Rules are ordered by ascending numeric C<prio>, then by canonical rule ID.
 Concrete rules inherit the default priority of 100 from L<Markdown::Tidy::Rule>;
 subclasses may override it. Duplicate IDs are errors, so the ID provides a
 unique tie-breaker. Discovery order and hash iteration order do not determine

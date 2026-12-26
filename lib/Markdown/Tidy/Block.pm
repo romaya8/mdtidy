@@ -117,10 +117,8 @@ blank lines. Blocks do not promise recognized heading, list, or inline nodes.
 
 =head1 ATTRIBUTES AND BUILDERS
 
-Constructor C<BUILD> validates spans and physical-line context and snapshots
-the supplied fence metadata before any lazy accessor is used. Standalone
-C<new> construction validates the source and boundaries independently. The
-engine-only C<_from_analysis> constructor reuses Base's validated source and
+Standalone C<new> construction validates the source and boundaries
+independently; see L</BUILD>. The engine-only C<_from_analysis> constructor reuses Base's validated source and
 physical-line boundaries for that snapshot.
 
 All Blocks of one analysis share a single reference to the snapshot. Per-block
@@ -128,9 +126,7 @@ copies would make memory grow with the number of Blocks times the document
 size: Perl shares a string buffer by copy-on-write at most 255 times.
 
 C<source_bytes>, C<revision>, C<start_byte>, C<end_byte>, and C<first_line> are
-read-only constructor arguments and accessors. C<source_bytes> is a raw scalar
-byte string. The constructor copies it, so the Block never refers to
-caller-owned mutable storage; the accessor returns a copy of the snapshot.
+read-only constructor arguments and accessors.
 C<revision> is nonnegative, and the byte span lies within that immutable
 snapshot. C<first_line> is the one-based physical line number at the span
 start. Validate these constraints when constructing the view.
@@ -142,24 +138,44 @@ strings, each retaining its LF, CRLF, CR, or missing final terminator. There
 are no per-line objects or records and no implicit decoding or normalization.
 Concatenating C<lines> must equal C<bytes> exactly.
 
-The public C<lines> accessor returns a defensive array reference. Mutating
-that array or its strings cannot change cached lines, Block bytes, or Document
-source. Read-only attributes alone are insufficient protection for mutable
-array references. Returned scalar bytes likewise do not expose writable source
-storage.
+=head1 METHODS
 
-=head1 CONTEXT ACCESSORS
+=head2 BUILD
 
-C<is_separator> identifies a single empty physical line in the current
-grouping. Whitespace-only lines are content. An absorbed empty line in a
-logical content Block does not make that Block a separator.
+Moose calls this hook from C<new>; do not call it directly. It validates the
+span, the revision and the physical-line context, and croaks if they do not fit
+the source. It also copies the supplied fence metadata, so later changes by the
+caller have no effect.
 
-C<fences> returns defensive metadata entries for recognized fences whose
-openers lie in this Block. The fields, including explicit or implicit closure
+=head2 source_bytes
+
+Return the whole source snapshot as a byte string, not only the span of this
+Block; C<bytes> returns the span. The constructor copies its C<source_bytes>
+argument, so the Block never refers to caller-owned mutable storage. The
+accessor returns a copy of the snapshot.
+
+=head2 lines
+
+Return a new array reference of the raw physical lines in this Block, each with
+its line terminator. Mutating that array or its strings cannot change cached
+lines, Block bytes, or Document source.
+
+=head2 is_separator
+
+Return 1 if this Block is a single empty physical line, otherwise 0.
+Whitespace-only lines are content. An absorbed empty line in a logical content
+Block does not make that Block a separator.
+
+=head2 fences
+
+Return a defensive array reference of metadata entries for recognized fences
+whose openers lie in this Block. The fields, including explicit or implicit closure
 and safe insertion context, are defined in
 L<Markdown::Tidy::Role::Base/FENCE METADATA>. Metadata spans refer to the same
 snapshot and revision as this Block. This is shared boundary context, not a
 new fence/container object hierarchy.
+
+=head1 SOURCE POSITIONS
 
 Physical-line byte offsets are derived from C<start_byte> and the exact lengths
 of preceding line strings. Line numbers are derived from C<first_line> and

@@ -201,6 +201,12 @@ are operation-local read-only snapshots, never recursively tidied.
 
 =head1 METHODS
 
+=head2 BUILD
+
+Moose calls this hook from C<new>; do not call it directly. It keeps the
+original bytes and runs the initial Base analysis, so C<new> croaks if the bytes
+are not valid UTF-8.
+
 =head2 bytes, original_bytes, revision
 
 Return current bytes, immutable input bytes, and the current integer revision.
@@ -332,8 +338,7 @@ engine interfaces, not authorization grants for public formatter callers.
 
 C<_commit_edit($bytes, $edit)> refreshes analysis before publishing changed
 bytes, revision and history. C<_rollback> restores the original snapshot and
-views without rerunning a scanner that may have just failed. Constructor
-C<BUILD> captures the original bytes and validates initial analysis.
+views without rerunning a scanner that may have just failed.
 
 Edit and view spans are zero-based half-open byte ranges in their named
 revision. Span boundaries must fall at UTF-8 character boundaries; do not

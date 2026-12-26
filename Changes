@@ -16,6 +16,8 @@ Unreleased
       at the item's text column, so "- " items get two spaces instead of
       three; MD007-indent no longer affects MD013
     - README and Markdown::Tidy POD: "See also" lists similar projects
+    - POD: every public method of Block, Document, Edit, Edits, Rules and
+      Role::Base has its own entry
 
 0.001
     - initial release

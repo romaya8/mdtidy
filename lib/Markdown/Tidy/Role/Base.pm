@@ -318,14 +318,47 @@ the surrounding document. Marker matching and precedence are specified in
 L<Markdown::Tidy/PROTECTED REGIONS>; metadata fields are specified in
 L<Markdown::Tidy::Document/protected_ranges, protection_errors>.
 
-The internal C<ignore_protection> analysis argument supports anchor extraction
-inside one bounded region. It does not change the document's stored views or
+=head1 METHODS
+
+=head2 analyze(bytes => $bytes, revision => $revision)
+
+Analyze a snapshot of valid UTF-8 bytes and return its views as a hash reference
+of array references:
+
+=over 4
+
+=item blocks
+
+L<Markdown::Tidy::Block> objects that cover the snapshot in source order.
+
+=item fences
+
+Fence metadata; see L</FENCE METADATA>.
+
+=item inline_regions
+
+Half-open byte ranges for inline code scanning; see
+L</PHYSICAL LINES AND BLOCKS>.
+
+=item protected_ranges, protection_errors
+
+Protection metadata; see
+L<Markdown::Tidy::Document/protected_ranges, protection_errors>.
+
+=back
+
+The method analyzes the bytes it is given and changes neither the document nor
+its stored views. It croaks if the bytes are not valid UTF-8 or the revision is
+not a nonnegative integer. The views are not defensive copies. Rules read them
+through the L<Markdown::Tidy::Document> accessors instead of calling C<analyze>.
+
+The internal C<ignore_protection> argument treats protection markers as ordinary
+text. It supports anchor extraction inside one bounded region and does not
 disable the edit guard.
 
 =head1 PHYSICAL LINES AND BLOCKS
 
-C<analyze(bytes =E<gt> $bytes, revision =E<gt> $revision)> returns C<blocks> and
-C<fences> arrays for a validated snapshot. Internal helpers C<_expanded>,
+Internal helpers C<_expanded>,
 C<_continue>, and C<_open_containers> recognize indentation and continuation;
 C<_thematic_break>, C<_fence_opener> and C<_paragraph_text> distinguish paragraph
 continuation from new blocks. C<_open_containers> returns the remaining text

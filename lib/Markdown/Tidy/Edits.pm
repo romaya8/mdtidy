@@ -208,11 +208,27 @@ one edit at a time against the current document; there are no edit batches or
 overlap conflict resolver. A rule updates its document and obtains current
 positions as it proceeds.
 
+=head1 METHODS
+
+=head2 apply(document => $doc, edit => $edit)
+
+Validate one L<Markdown::Tidy::Edit> and apply it to the
+L<Markdown::Tidy::Document>. Return 1 if the document bytes changed and 0 if the
+replacement equals the current bytes.
+
+An invalid edit rolls the document back to its original bytes, which discards
+all edits applied before it, and then croaks. See
+L</VALIDATION AND APPLICATION> for the checks.
+
+=head2 diff(original => $bytes, output => $bytes)
+
+Return a unified diff of two UTF-8 byte strings as bytes, or an empty string if
+they are equal. It croaks if one of them is not valid UTF-8. The same input
+always gives the same diff; L<Markdown::Tidy::Result/Unified diff format>
+defines the format.
+
 =head1 VALIDATION AND APPLICATION
 
-C<apply(document =E<gt> $doc, edit =E<gt> $edit)> validates and applies one edit.
-C<diff(original =E<gt> $bytes, output =E<gt> $bytes)> returns deterministic unified
-diff bytes using the L<Markdown::Tidy::Result/Unified diff format> contract.
 The internal C<_range($before, $count)> formats a standard hunk range.
 
 Alignment uses linear retained memory in the input/output record counts;
