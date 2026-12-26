@@ -217,14 +217,15 @@ Set typed parameters using `--MDXXX-<parameter>=<value>`:
   pass its safety checks. When plain list prose is under-indented, run
   `mdtidy --inplace file.md` before editing the indentation yourself. MD013
   repairs the continuation during wrapping, using a valid width already in
-  the item, a compatible following sibling's width, or three spaces beyond
-  the marker's starting column with room for wider markers. For example, a
-  final `1.` item whose only continuation has two leading spaces gets three.
+  the item, a compatible following sibling's width, or the column where the
+  item's text starts. For example, a final `1.` item whose only continuation
+  has two leading spaces gets three.
   MD013 keeps a lone `=` in place when moving it could turn a paragraph
   into a Setext heading. Consult `perldoc Markdown::Tidy::Rule::MD013` for
   unavailable wraps. A new continuation in an item without one uses the
   width its siblings in the same list group agree on, when it fits the
-  item's marker, and otherwise the MD007 fallback.
+  item's marker, and otherwise aligns with the item's text: two spaces for
+  `- Text`, three for `1. Text`. `MD007-indent` does not affect it.
 
 - `MD005` and `MD006` (list indentation). A blank line can precede a
   nested list. For a standard `1. Item` parent, indent a child bullet by
@@ -256,9 +257,8 @@ Set typed parameters using `--MDXXX-<parameter>=<value>`:
   bullet continuation makes those corrections unavailable**. The cutoff
   applies to all later lists. After a fence, numeric prose can get an MD029
   finding because the scan has stopped. Only a numeric continuation has this
-  cutoff: plain prose up to three spaces past a bullet's content column, as
-  MD013 writes it with the default `MD007-indent`, keeps later corrections
-  available.
+  cutoff: plain prose up to three spaces past a bullet's content column keeps
+  later corrections available.
 
   To inspect MD029 findings and correction availability without editing,
   run `mdtidy --noprofile --all=off --MD029=fix file.md`.

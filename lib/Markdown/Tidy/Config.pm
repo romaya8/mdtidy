@@ -492,7 +492,7 @@ Explicit C<code-blocks=false> produces a deprecation warning.
 C<reflow-list-items> is true: join soft lines within overlong items before
 wrapping. Set it to false to wrap long list lines independently. New continuation
 lines use existing item indentation, then the indentation its siblings agree on,
-falling back to C<MD007-indent>.
+falling back to the column where the item's text starts.
 
 =item MD024
 

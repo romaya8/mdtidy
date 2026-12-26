@@ -81,7 +81,7 @@
    "result" : {
       "attempts" : 2,
       "changed" : true,
-      "diff" : "--- original\n+++ output\n@@ -1,11 +1,21 @@\n-- [ ] [UNKNOWN]: alpha beta gamma delta epsilon\n-- prefix [nested label](https://example.com/a_(b) \"a title\") suffix words here\n-- prefix `code with spaces` suffix words here\n+- [ ] [UNKNOWN]: alpha\n+   beta gamma delta\n+   epsilon\n+- prefix\n+   [nested label](https://example.com/a_(b) \"a title\")\n+   suffix words here\n+- prefix\n+   `code with spaces`\n+   suffix words here\n \n-- [a label][ref] trailing words to wrap here\n+- [a label][ref] trailing\n+   words to wrap here\n \n - [ref]: https://example.com/definition-must-stay\n \n-`first span` ordinary prose `last span` needs wrapping\n+`first span` ordinary\n+prose `last span` needs\n+wrapping\n \n-[first](a) ordinary prose [last](b) needs wrapping\n+[first](a) ordinary prose\n+[last](b) needs wrapping\n",
+      "diff" : "--- original\n+++ output\n@@ -1,11 +1,21 @@\n-- [ ] [UNKNOWN]: alpha beta gamma delta epsilon\n-- prefix [nested label](https://example.com/a_(b) \"a title\") suffix words here\n-- prefix `code with spaces` suffix words here\n+- [ ] [UNKNOWN]: alpha\n+  beta gamma delta\n+  epsilon\n+- prefix\n+  [nested label](https://example.com/a_(b) \"a title\")\n+  suffix words here\n+- prefix\n+  `code with spaces`\n+  suffix words here\n \n-- [a label][ref] trailing words to wrap here\n+- [a label][ref] trailing\n+  words to wrap here\n \n - [ref]: https://example.com/definition-must-stay\n \n-`first span` ordinary prose `last span` needs wrapping\n+`first span` ordinary\n+prose `last span` needs\n+wrapping\n \n-[first](a) ordinary prose [last](b) needs wrapping\n+[first](a) ordinary prose\n+[last](b) needs wrapping\n",
       "edit_log" : [
          {
             "end_byte" : 378,
@@ -102,7 +102,7 @@
          {
             "end_byte" : 219,
             "reason" : "Wrap paragraph lines.",
-            "replacement" : "- [a label][ref] trailing\n   words to wrap here\n",
+            "replacement" : "- [a label][ref] trailing\n  words to wrap here\n",
             "revision" : 2,
             "rule_id" : "MD013",
             "start_byte" : 174
@@ -110,7 +110,7 @@
          {
             "end_byte" : 173,
             "reason" : "Wrap paragraph lines.",
-            "replacement" : "- [ ] [UNKNOWN]: alpha\n   beta gamma delta\n   epsilon\n- prefix\n   [nested label](https://example.com/a_(b) \"a title\")\n   suffix words here\n- prefix\n   `code with spaces`\n   suffix words here\n",
+            "replacement" : "- [ ] [UNKNOWN]: alpha\n  beta gamma delta\n  epsilon\n- prefix\n  [nested label](https://example.com/a_(b) \"a title\")\n  suffix words here\n- prefix\n  `code with spaces`\n  suffix words here\n",
             "revision" : 3,
             "rule_id" : "MD013",
             "start_byte" : 0

@@ -37,12 +37,12 @@
    "result" : {
       "attempts" : 2,
       "changed" : true,
-      "diff" : "--- original\n+++ output\n@@ -1,6 +1,8 @@\n-Icon  paragraph words words words words words words words words words words.\n+Icon  paragraph words words words words\n+words words words words words words.\n \n-- Icon  item words words words words words words words words words words.\n+- Icon  item words words words words\n+   words words words words words words.\n \n Icon  with a `multiline\n span` and overlong prose that stays unchanged here.\n",
+      "diff" : "--- original\n+++ output\n@@ -1,6 +1,8 @@\n-Icon  paragraph words words words words words words words words words words.\n+Icon  paragraph words words words words\n+words words words words words words.\n \n-- Icon  item words words words words words words words words words words.\n+- Icon  item words words words words\n+  words words words words words words.\n \n Icon  with a `multiline\n span` and overlong prose that stays unchanged here.\n",
       "edit_log" : [
          {
             "end_byte" : 158,
             "reason" : "Wrap paragraph lines.",
-            "replacement" : "- Icon  item words words words words\n   words words words words words words.\n",
+            "replacement" : "- Icon  item words words words words\n  words words words words words words.\n",
             "revision" : 0,
             "rule_id" : "MD013",
             "start_byte" : 81

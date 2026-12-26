@@ -59,12 +59,12 @@
    "result" : {
       "attempts" : 2,
       "changed" : true,
-      "diff" : "--- original\n+++ output\n@@ -5,4 +5,5 @@\n - alpha beta gamma delta epsilon\n       literal code must remain unchanged\n \n-- alpha ``code with ` inside`` beta gamma delta\n+- alpha ``code with ` inside``\n+   beta gamma delta\n",
+      "diff" : "--- original\n+++ output\n@@ -5,4 +5,5 @@\n - alpha beta gamma delta epsilon\n       literal code must remain unchanged\n \n-- alpha ``code with ` inside`` beta gamma delta\n+- alpha ``code with ` inside``\n+  beta gamma delta\n",
       "edit_log" : [
          {
             "end_byte" : 248,
             "reason" : "Wrap paragraph lines.",
-            "replacement" : "- alpha ``code with ` inside``\n   beta gamma delta\n",
+            "replacement" : "- alpha ``code with ` inside``\n  beta gamma delta\n",
             "revision" : 0,
             "rule_id" : "MD013",
             "start_byte" : 200

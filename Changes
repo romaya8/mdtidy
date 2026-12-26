@@ -2,7 +2,7 @@ Revision history for Markdown-Tidy
 
 Unreleased
     - MD029: plain prose up to three spaces past a bullet's content column,
-      as MD013 wraps a "- " item by default, no longer makes later
+      as MD013 0.001 wraps a "- " item by default, no longer makes later
       ordered-list fixes unavailable, and numeric prose after such a
       continuation is no longer reported as a list item
     - MD013: a link or bare URL with opening punctuation glued to it, such
@@ -10,8 +10,11 @@ Unreleased
       trailing punctuation: verbose mode explains it as info instead of a
       "Line length" error
     - MD013: wrapping a list item without a continuation line uses the
-      continuation indentation its siblings agree on, instead of always
-      using MD007-indent, so one list no longer mixes two indentations
+      continuation indentation its siblings agree on, so one list no longer
+      mixes two indentations
+    - MD013: without such siblings, new and repaired continuation lines start
+      at the item's text column, so "- " items get two spaces instead of
+      three; MD007-indent no longer affects MD013
 
 0.001
     - initial release

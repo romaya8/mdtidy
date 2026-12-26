@@ -259,7 +259,7 @@
    "result" : {
       "attempts" : 2,
       "changed" : true,
-      "diff" : "--- original\n+++ output\n@@ -19,10 +19,17 @@\n \n     This long indented code line must stay unchanged.\n \n-- This long list item contains some prose.\n-This lazy continuation is part of the list item.\n+- This long list\n+   item contains\n+   some prose. This\n+   lazy continuation\n+   is part of the\n+   list item.\n \n-  This second paragraph in the list wraps as item content.\n+  This second\n+  paragraph in the\n+  list wraps as item\n+  content.\n \n > This long quoted line must stay unchanged.\n This lazy quote continuation must stay unchanged.\n@@ -33,9 +40,13 @@\n This paragraph has an explicit backslash break.\\\n This continuation must stay unchanged.\n \n-This paragraph has `inline code with spaces` and stays unchanged.\n+This paragraph has\n+`inline code with spaces`\n+and stays unchanged.\n \n-This paragraph has [a link with spaces](target.md) and wraps around it.\n+This paragraph has\n+[a link with spaces](target.md)\n+and wraps around it.\n \n <div>\n \n@@ -55,4 +66,6 @@\n \n Words before marker. * that would start a new list item.\n \n-Now this ordinary paragraph should wrap normally.\n+Now this ordinary\n+paragraph should\n+wrap normally.\n",
+      "diff" : "--- original\n+++ output\n@@ -19,10 +19,17 @@\n \n     This long indented code line must stay unchanged.\n \n-- This long list item contains some prose.\n-This lazy continuation is part of the list item.\n+- This long list\n+  item contains some\n+  prose. This lazy\n+  continuation is\n+  part of the list\n+  item.\n \n-  This second paragraph in the list wraps as item content.\n+  This second\n+  paragraph in the\n+  list wraps as item\n+  content.\n \n > This long quoted line must stay unchanged.\n This lazy quote continuation must stay unchanged.\n@@ -33,9 +40,13 @@\n This paragraph has an explicit backslash break.\\\n This continuation must stay unchanged.\n \n-This paragraph has `inline code with spaces` and stays unchanged.\n+This paragraph has\n+`inline code with spaces`\n+and stays unchanged.\n \n-This paragraph has [a link with spaces](target.md) and wraps around it.\n+This paragraph has\n+[a link with spaces](target.md)\n+and wraps around it.\n \n <div>\n \n@@ -55,4 +66,6 @@\n \n Words before marker. * that would start a new list item.\n \n-Now this ordinary paragraph should wrap normally.\n+Now this ordinary\n+paragraph should\n+wrap normally.\n",
       "edit_log" : [
          {
             "end_byte" : 1274,
@@ -296,7 +296,7 @@
          {
             "end_byte" : 504,
             "reason" : "Wrap paragraph lines.",
-            "replacement" : "- This long list\n   item contains\n   some prose. This\n   lazy continuation\n   is part of the\n   list item.\n",
+            "replacement" : "- This long list\n  item contains some\n  prose. This lazy\n  continuation is\n  part of the list\n  item.\n",
             "revision" : 4,
             "rule_id" : "MD013",
             "start_byte" : 412

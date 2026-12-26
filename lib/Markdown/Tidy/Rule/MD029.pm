@@ -208,7 +208,7 @@ sub _scan_context {
         if ($state eq 'BULLET' && !($blank && $text =~ $ORDERED_ITEM)) {
             # Plain prose up to three columns past the content column stays in
             # the item: four would start indented code after a blank line.
-            # MD013 wraps with the MD007 width, one column past a "- " item.
+            # MD013 of 0.001 wrapped one column past the text of a "- " item.
             my ($extra, $content) = $text =~ /\A {$bullet_indent}( {0,3})(\S.*)\z/;
             if (defined($content)
                 && $plain_prose->($content, $line_offset + $bullet_indent + length($extra), !$blank, 0)) {
@@ -421,7 +421,7 @@ marker type (C<->, C<+>, or C<*>) at column zero, with 1–4 ASCII spaces and
 nonempty plain text per item. In an ordered item, continuation prose must
 start exactly at the item's content column for verification to continue. In a
 bullet item, plain prose may start up to three spaces past the content column,
-before or after a blank line. This accepts the width MD013 uses when it wraps a
+before or after a blank line. This accepts the width MD013 of 0.001 used to wrap a
 C<- > item with the default C<MD007-indent> of 3. A nested list marker at that
 indentation still stops verification.
 

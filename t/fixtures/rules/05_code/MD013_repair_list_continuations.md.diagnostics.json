@@ -191,12 +191,12 @@
    "result" : {
       "attempts" : 2,
       "changed" : true,
-      "diff" : "--- original\n+++ output\n@@ -1,48 +1,61 @@\n-1. First item with several words\n+1. First item with\n+   several words\n 1. Short item\n-  continued\n+   continued\n \n-1. First item with several words\n-  under-indented continuation\n-1. Second item with several words\n-    established continuation\n+1. First item with\n+    several words\n+    under-indented\n+    continuation\n+1. Second item with\n+    several words\n+    established\n+    continuation\n \n-1. First item with several words\n-  lazy words\n-     already aligned\n+1. First item with\n+     several words lazy\n+     words already\n+     aligned\n 1. Short item\n     following width\n \n-100. A wide marker takes room\n- continuation text\n+100. A wide marker takes\n+     room continuation\n+     text\n \n - [ ] First task\n   explicit continuation\n-- [ ] A task with several words\n- lazy words\n+- [ ] A task with\n+    several words lazy\n+    words\n - [ ] Last task\n     matching width\n \n-- [ ] A task with several words\n- lazy words\n-      aligned already\n+- [ ] A task with\n+      several words lazy\n+      words aligned\n+      already\n \n-- Parent item has several words\n-lazy words\n+- Parent item has\n+   several words lazy\n+   words\n   - Nested child\n - Following sibling\n     wider continuation\n \n-1. First item with several words\n-  under-indented continuation\n-10. Next item\n-       valid for wider marker\n+1. First item with\n+   several words\n+   under-indented\n+   continuation\n+10. Next item valid for\n+       wider marker\n \n - Parent item.\n \n   Later paragraph.\n-- Next sibling has several words\n- lazy words\n+- Next sibling has\n+   several words lazy\n+   words\n \n - An item with several words\n =\n",
+      "diff" : "--- original\n+++ output\n@@ -1,48 +1,61 @@\n-1. First item with several words\n+1. First item with\n+   several words\n 1. Short item\n-  continued\n+   continued\n \n-1. First item with several words\n-  under-indented continuation\n-1. Second item with several words\n-    established continuation\n+1. First item with\n+    several words\n+    under-indented\n+    continuation\n+1. Second item with\n+    several words\n+    established\n+    continuation\n \n-1. First item with several words\n-  lazy words\n-     already aligned\n+1. First item with\n+     several words lazy\n+     words already\n+     aligned\n 1. Short item\n     following width\n \n-100. A wide marker takes room\n- continuation text\n+100. A wide marker takes\n+     room continuation\n+     text\n \n - [ ] First task\n   explicit continuation\n-- [ ] A task with several words\n- lazy words\n+- [ ] A task with\n+    several words lazy\n+    words\n - [ ] Last task\n     matching width\n \n-- [ ] A task with several words\n- lazy words\n-      aligned already\n+- [ ] A task with\n+      several words lazy\n+      words aligned\n+      already\n \n-- Parent item has several words\n-lazy words\n+- Parent item has\n+  several words lazy\n+  words\n   - Nested child\n - Following sibling\n     wider continuation\n \n-1. First item with several words\n-  under-indented continuation\n-10. Next item\n-       valid for wider marker\n+1. First item with\n+   several words\n+   under-indented\n+   continuation\n+10. Next item valid for\n+       wider marker\n \n - Parent item.\n \n   Later paragraph.\n-- Next sibling has several words\n- lazy words\n+- Next sibling has\n+  several words lazy\n+  words\n \n - An item with several words\n =\n",
       "edit_log" : [
          {
             "end_byte" : 819,
             "reason" : "Wrap paragraph lines.",
-            "replacement" : "  Later paragraph.\n- Next sibling has\n   several words lazy\n   words\n",
+            "replacement" : "  Later paragraph.\n- Next sibling has\n  several words lazy\n  words\n",
             "revision" : 0,
             "rule_id" : "MD013",
             "start_byte" : 755
@@ -212,7 +212,7 @@
          {
             "end_byte" : 630,
             "reason" : "Wrap paragraph lines.",
-            "replacement" : "- Parent item has\n   several words lazy\n   words\n  - Nested child\n- Following sibling\n    wider continuation\n",
+            "replacement" : "- Parent item has\n  several words lazy\n  words\n  - Nested child\n- Following sibling\n    wider continuation\n",
             "revision" : 2,
             "rule_id" : "MD013",
             "start_byte" : 527

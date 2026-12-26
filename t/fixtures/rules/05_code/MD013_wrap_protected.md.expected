@@ -20,11 +20,11 @@ This long fenced code line must stay unchanged.
     This long indented code line must stay unchanged.
 
 - This long list
-   item contains
-   some prose. This
-   lazy continuation
-   is part of the
-   list item.
+  item contains some
+  prose. This lazy
+  continuation is
+  part of the list
+  item.
 
   This second
   paragraph in the

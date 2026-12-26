@@ -517,9 +517,7 @@ sub _repair_list_indent {
         return $donor if defined($donor) && length($donor) >= $minimum
             && length($donor) <= $minimum + 3;
     }
-    my $fallback = length($item->{base}) + 3;
-    $fallback = $minimum if $fallback < $minimum;
-    return ' ' x $fallback;
+    return ' ' x $minimum;
 }
 
 # Give each item without a continuation the indentation its siblings agree on.
@@ -551,7 +549,7 @@ sub _adopt_sibling_indents {
 }
 
 sub _wrap_list {
-    my ($bytes, $limit, $step, $reflow, $start, $spans, $coverage, $keep_lazy) = @_;
+    my ($bytes, $limit, $reflow, $start, $spans, $coverage, $keep_lazy) = @_;
     $start //= 0;
     $spans //= [];
     my $offset = $start;
@@ -576,8 +574,6 @@ sub _wrap_list {
             # A checkbox alone can leave a following lazy row outside the item.
             my $has_paragraph = length($content) && $content !~ /\A\[[ xX]\]\z/
                 && length($marker) <= 10 && length($space) <= 4;
-            my $width = length($base) + $step;
-            $width = $minimum if $width < $minimum;
             push @items,
                 {
                     prefix        => $prefix,
@@ -586,7 +582,7 @@ sub _wrap_list {
                     delimiter     => substr($marker, -1),
                     has_paragraph => $has_paragraph,
                     task          => $task,
-                    indent        => ' ' x $width,
+                    indent        => ' ' x $minimum,
                     start         => $row_start,
                     lines         => [[$content, $ending, $prefix, $row_start]],
                 };
@@ -684,7 +680,7 @@ sub _wrap_list {
 }
 
 sub _wrap_continuation_list {
-    my ($bytes, $limit, $step, $reflow, $minimum, $start, $spans, $coverage) = @_;
+    my ($bytes, $limit, $reflow, $minimum, $start, $spans, $coverage) = @_;
     return unless defined $minimum;
     return unless $bytes =~ /\A( +)\S/ && length($1) == $minimum;
     my $lines = Markdown::Tidy::Util::Bytes::lines($bytes);
@@ -705,7 +701,7 @@ sub _wrap_continuation_list {
     return unless defined $paragraph;
     my $list_start = $start + length($original_paragraph);
     my $list_coverage;
-    my $list = _wrap_list(join('', @$lines[$split .. $#$lines]), $limit, $step, $reflow,
+    my $list = _wrap_list(join('', @$lines[$split .. $#$lines]), $limit, $reflow,
         $list_start, undef, \$list_coverage, scalar @$spans);
     return unless defined $list;
     if ($list_coverage) {
@@ -732,7 +728,6 @@ sub _corrections {
     my $doc       = $args{document};
     my $limit     = ($args{params} // {})->{'line-length'}       // 80;
     my $reflow    = ($args{params} // {})->{'reflow-list-items'} // 1;
-    my $indent    = $args{config} ? $args{config}->params_for('MD007')->{indent} : 3;
     my $findings  = $self->check(%args);
     # Indented code lines are reported too, but must never be rewrapped.
     my %continuations;
@@ -786,7 +781,7 @@ sub _corrections {
                 @spans = _spans_between($multiline_spans, \$span_index, $from, $to);
             }
             if ($bytes =~ /\A {0,3}(?:[-+*]|[0-9]+[.)]) +/) {
-                $replacement = _wrap_list($bytes, $limit, $indent, $reflow, $from, \@spans, \$coverage);
+                $replacement = _wrap_list($bytes, $limit, $reflow, $from, \@spans, \$coverage);
             }
             else {
                 $replacement = _wrap_paragraph($bytes, $limit, $from, \@spans);
@@ -796,7 +791,7 @@ sub _corrections {
             }
             if (!defined $replacement) {
                 $coverage    = undef;
-                $replacement = _wrap_continuation_list($bytes, $limit, $indent, $reflow,
+                $replacement = _wrap_continuation_list($bytes, $limit, $reflow,
                     $continuations{$block->first_line}, $from, \@spans, \$coverage);
             }
             next unless defined($replacement) && $replacement ne $bytes;
@@ -1014,18 +1009,15 @@ width of the item's list marker and following spaces, and it is less than four
 spaces beyond the item's prefix. Siblings share the leading indentation and
 the marker character or number delimiter; nested levels and lists under other
 parents are considered separately.
-Otherwise, add the configured C<MD007-indent> to the item's
-leading indentation, using at least the width of its list marker and following
-spaces. Checkbox width does not increase that minimum. The formatter supplies
-the configuration through the optional C<config> argument; direct rule calls
-without it use an indentation step of 3.
+Otherwise, align inserted lines with the item's text: two spaces for C<- Text>,
+three for C<1. Text>, plus the item's own indentation. A checkbox counts as
+text. C<MD007-indent> sets the nesting of lists and has no effect here.
 
 When a list group needs wrapping, align unindented or under-indented prose
 that continues an item paragraph. Use a valid continuation width already
 present in the item. Otherwise use the immediately following sibling's valid
-continuation width when it fits the item. If neither supplies a width, use
-three spaces beyond the marker's starting column, with enough room for the
-marker and its following spaces. This also repairs a short item's indentation
+continuation width when it fits the item. If neither supplies a width, align
+the line with the item's text. This also repairs a short item's indentation
 when it would otherwise block a sibling's wrap.
 
 =head1 CORRECTION LIMITS
@@ -1230,20 +1222,20 @@ of its masked spans.
 =head2 _repair_list_indent($item, $next)
 
 Return the indentation for a repaired continuation. Use the item's existing
-valid width, a compatible width from the following sibling, or the three-space
-fallback adjusted for the receiving marker.
+valid width, a compatible width from the following sibling, or the column where
+the item's text starts.
 
 =head2 _adopt_sibling_indents($items)
 
 Set the indentation for new lines of each item without a continuation line to
-the one its siblings agree on, when it fits the item. Items keep their fallback
-when siblings disagree or have no continuation line.
+the one its siblings agree on, when it fits the item. Items keep their text
+column when siblings disagree or have no continuation line.
 
-=head2 _wrap_list($bytes, $limit, $step, $reflow, $start, $spans, $coverage, $keep_lazy)
+=head2 _wrap_list($bytes, $limit, $reflow, $start, $spans, $coverage, $keep_lazy)
 
 Wrap a list content group using the continuation indentation of the item or its
-siblings, or the configured fallback step. Preserve physical line breaks unless reflow is
-enabled. Return UTF-8 bytes, or C<undef> for unsupported groups.
+siblings, or the item's text column. Preserve physical line breaks unless
+reflow is enabled. Return UTF-8 bytes, or C<undef> for unsupported groups.
 Supply the group's starting byte offset and the verified multiline span
 ranges that overlap it. A scalar reference receives an array reference of
 claimed ranges in the original document when the plan tracks individual
@@ -1257,7 +1249,7 @@ the spans retains the whole group. Otherwise return the replacement bytes,
 which are the original bytes when the item must be kept, and whether the
 correction may be claimed.
 
-=head2 _wrap_continuation_list($bytes, $limit, $step, $reflow, $minimum, $start, $spans, $coverage)
+=head2 _wrap_continuation_list($bytes, $limit, $reflow, $minimum, $start, $spans, $coverage)
 
 Wrap an established list continuation paragraph followed by a less-indented
 list item. Require the paragraph to start at the enclosing item's content

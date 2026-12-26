@@ -1,15 +1,15 @@
 - [ ] [UNKNOWN]: alpha
-   beta gamma delta
-   epsilon
+  beta gamma delta
+  epsilon
 - prefix
-   [nested label](https://example.com/a_(b) "a title")
-   suffix words here
+  [nested label](https://example.com/a_(b) "a title")
+  suffix words here
 - prefix
-   `code with spaces`
-   suffix words here
+  `code with spaces`
+  suffix words here
 
 - [a label][ref] trailing
-   words to wrap here
+  words to wrap here
 
 - [ref]: https://example.com/definition-must-stay
 

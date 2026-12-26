@@ -14,7 +14,7 @@ Siblings disagree:
 - short item
     continued
 - alpha beta gamma delta
-   epsilon zeta
+  epsilon zeta
 
 Nested levels:
 
@@ -27,7 +27,7 @@ Nested levels:
 - short item
   continued
   - alpha beta gamma
-     delta epsilon zeta
+    delta epsilon zeta
 
 Wider marker:
 
@@ -41,7 +41,7 @@ Another delimiter:
 - short item
   continued
 * alpha beta gamma delta
-   epsilon zeta
+  epsilon zeta
 
 Later task sibling:
 

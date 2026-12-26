@@ -424,7 +424,7 @@ subtest 'list wrapping respects physical boundaries when repairing indentation' 
     );
     for my $case (@cases) {
         my ($label, $input, $limit) = @$case;
-        $limit //= 16;
+        $limit //= 15;
         my ($status, $out) = cli(
             $input, '--noprofile', '--all=off', '--MD013=fix', "--MD013-line-length=$limit", '--output', '-',
         );
