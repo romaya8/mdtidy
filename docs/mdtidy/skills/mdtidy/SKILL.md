@@ -336,6 +336,8 @@ mdl -s all -i FILE
 the middle of a paragraph as a list without blank lines, `mdtidy` does not. Only
 a list starting with 1 can interrupt a paragraph, and adding the blank line
 would turn the sentence into a list.
+`mdl` also takes a thematic break written `* * *` or `- - -` for a list item.
+`mdtidy` does not: only a list directly before or after it is reported.
 
 ## Skill File (SKILL.md) Tip
 

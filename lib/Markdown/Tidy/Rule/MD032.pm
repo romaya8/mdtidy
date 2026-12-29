@@ -17,6 +17,12 @@ sub metadata {
     };
 }
 
+# "* * *" and "- - -" start like a bullet but are thematic breaks.
+sub _thematic_break {
+    my ($text) = @_;
+    return $text =~ /\A(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})\z/;
+}
+
 # Follow root paragraphs line by line. Returns 'paragraph' while one is open,
 # 'closed' where the next line can start one, and '' inside lists, quotes, HTML
 # and tables, where an unindented number may start a list.
@@ -24,7 +30,7 @@ sub _root_state {
     my ($state, $text) = @_;
     return 'closed' if $text =~ /\A\s*\z/;
     return 'closed' if $text =~ /\A {0,3}\#{1,6}(?:[ \t]|\z)/;
-    return 'closed' if $text =~ /\A {0,3}(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})\z/;
+    return 'closed' if $text =~ /\A {0,3}(\S.*)\z/ && _thematic_break($1);
     return 'closed' if $text =~ /\A {0,3}<!--.*-->\s*\z/;
     if ($state eq 'paragraph') {
         return 'closed' if $text =~ /\A {0,3}(?:=+|-+)[ \t]*\z/;
@@ -87,6 +93,7 @@ sub check {
 
         if (!$in_code && !$in_comment) {
             my $list_marker = ($stripped =~ /\A([*+-]|\d+\.)\s/);
+            $list_marker = 0 if _thematic_break($stripped);
             # Only an ordered list starting with 1 can interrupt a paragraph.
             $list_marker = 0 if $root eq 'paragraph' && $stripped =~ /\A(\d+)\./ && $1 != 1;
             if ($list_marker && !$in_list && $prev_line !~ /\A($|\s)/) {
@@ -181,6 +188,10 @@ when it continues an unindented paragraph: in CommonMark, only an ordered list
 starting with 1 can interrupt a paragraph. C<mdl> reports such a line. After a
 heading, quote, table, or list item, the line can start a list and is still
 reported. This also applies in an HTML block.
+
+A thematic break such as C<* * *> or C<- - -> is not a list item, although
+C<mdl> reports it as one. As with C<--->, only a list directly before or after it
+is reported.
 
 The check skips initial YAML front matter, fenced-code contents, multi-line HTML
 comments, and C<{:toc}> lines. Automatic separator insertion is unavailable.

@@ -631,6 +631,10 @@ t/fixtures/rules/03_lists/MD032_numeric_prose.md
 t/fixtures/rules/03_lists/MD032_numeric_prose.md.diagnostics.json
 t/fixtures/rules/03_lists/MD032_numeric_prose.md.expected
 t/fixtures/rules/03_lists/MD032_numeric_prose.md.options
+t/fixtures/rules/03_lists/MD032_thematic_break.md
+t/fixtures/rules/03_lists/MD032_thematic_break.md.diagnostics.json
+t/fixtures/rules/03_lists/MD032_thematic_break.md.expected
+t/fixtures/rules/03_lists/MD032_thematic_break.md.options
 t/fixtures/rules/04_links_spans/MD011_reversed_link.md
 t/fixtures/rules/04_links_spans/MD011_reversed_link.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD011_reversed_link.md.expected
