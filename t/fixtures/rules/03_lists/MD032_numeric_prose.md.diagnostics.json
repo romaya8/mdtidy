@@ -1,0 +1,282 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 13,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 19,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 21,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 23,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 27,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 32,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; surrounding lists with blank lines requires manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 9,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; surrounding lists with blank lines requires manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 13,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; surrounding lists with blank lines requires manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 16,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; surrounding lists with blank lines requires manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 19,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; surrounding lists with blank lines requires manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 21,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; surrounding lists with blank lines requires manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 23,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; surrounding lists with blank lines requires manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 27,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; surrounding lists with blank lines requires manual review.",
+            "status" : "unavailable"
+         },
+         "line" : 32,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 13,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 19,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 21,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 23,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 27,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 32,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "fix",
+         "rule" : "MD032"
+      }
+   ]
+}

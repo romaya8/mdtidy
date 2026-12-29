@@ -24,6 +24,9 @@ Unreleased
       item after it keeps its level
     - MD027: indentation inside an open list item is not reported or removed,
       also when it is wider than the item's text column
+    - MD032: a line starting with a number other than 1, such as
+      "2009. more text", in the middle of an unindented paragraph is no longer
+      reported as a list; mdl still reports it
     - README and Markdown::Tidy POD: "See also" lists similar projects
     - POD: every public method of Block, Document, Edit, Edits, Rules and
       Role::Base has its own entry

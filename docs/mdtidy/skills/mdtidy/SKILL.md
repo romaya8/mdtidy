@@ -332,6 +332,11 @@ mdl -s all FILE
 mdl -s all -i FILE
 ```
 
+`MD032` differs on purpose: `mdl` reports a line such as `2009. more text` in
+the middle of a paragraph as a list without blank lines, `mdtidy` does not. Only
+a list starting with 1 can interrupt a paragraph, and adding the blank line
+would turn the sentence into a list.
+
 ## Skill File (SKILL.md) Tip
 
 Rule `MD041` (`first-line-h1`) checks that the first line is an H1 heading or

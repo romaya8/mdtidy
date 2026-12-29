@@ -17,6 +17,26 @@ sub metadata {
     };
 }
 
+# Follow root paragraphs line by line. Returns 'paragraph' while one is open,
+# 'closed' where the next line can start one, and '' inside lists, quotes, HTML
+# and tables, where an unindented number may start a list.
+sub _root_state {
+    my ($state, $text) = @_;
+    return 'closed' if $text =~ /\A\s*\z/;
+    return 'closed' if $text =~ /\A {0,3}\#{1,6}(?:[ \t]|\z)/;
+    return 'closed' if $text =~ /\A {0,3}(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})\z/;
+    return 'closed' if $text =~ /\A {0,3}<!--.*-->\s*\z/;
+    if ($state eq 'paragraph') {
+        return 'closed' if $text =~ /\A {0,3}(?:=+|-+)[ \t]*\z/;
+        # A table's delimiter row.
+        return '' if $text =~ /\A[ \t]*[|:-][ \t|:-]*\z/;
+        return '' if $text =~ /\A\s*(?:[>|<]|[*+-]\s|0*1[.)]\s)/;
+        return 'paragraph';
+    }
+    return $state eq 'closed' && $text !~ /\A(?:[\s>|<]|[*+-](?:\s|\z)|[0-9]+[.)](?:\s|\z))/
+        ? 'paragraph' : '';
+}
+
 sub check {
     my ($self, %args) = @_;
     my $doc = $args{document};
@@ -31,12 +51,13 @@ sub check {
     my $in_comment = 0;
     my $fence = undef;
     my $prev_line = '';
+    my $root = 'closed';
     my $line_no = 0;
 
     for my $line (@$lines) {
         $line_no++;
         if ($doc->is_protected_line($line_no)) {
-            ($in_list, $in_code, $in_comment, $fence, $prev_line) = (0, 0, 0, undef, '');
+            ($in_list, $in_code, $in_comment, $fence, $prev_line, $root) = (0, 0, 0, undef, '', '');
             next;
         }
         (my $text = $line) =~ s/(?:\r\n|\r|\n)\z//;
@@ -60,11 +81,14 @@ sub check {
         elsif ($in_comment && $text =~ /-->/) {
             $in_comment = 0;
             $prev_line = '';
+            $root = 'closed';
             next;
         }
 
         if (!$in_code && !$in_comment) {
             my $list_marker = ($stripped =~ /\A([*+-]|\d+\.)\s/);
+            # Only an ordered list starting with 1 can interrupt a paragraph.
+            $list_marker = 0 if $root eq 'paragraph' && $stripped =~ /\A(\d+)\./ && $1 != 1;
             if ($list_marker && !$in_list && $prev_line !~ /\A($|\s)/) {
                 push @errors, $line_no;
             }
@@ -72,6 +96,7 @@ sub check {
                 push @errors, $line_no - 1;
             }
             $in_list = $list_marker ? 1 : 0;
+            $root = _root_state($root, $text);
         }
 
         if ($stripped =~ /\A(`{3,}|~{3,})/) {
@@ -85,6 +110,7 @@ sub check {
                 $fence = undef;
                 $in_code = 0;
                 $in_list = 0;
+                $root = 'closed';
             }
         }
 
@@ -148,9 +174,16 @@ Markdown::Tidy::Rule::MD032 - Lists should be surrounded by blank lines
 
 Checks blank-line separation before and after lists using line-based
 recognition of C<*>, C<+>, C<->, and numeric C<1.> markers followed by whitespace.
-Indented adjacent content is accepted without a separator. The check skips
-initial YAML front matter, fenced-code contents, multi-line HTML comments, and
-C<{:toc}> lines. Automatic separator insertion is unavailable.
+Indented adjacent content is accepted without a separator.
+
+A line starting with a number other than 1, such as C<2009. more text>, is prose
+when it continues an unindented paragraph: in CommonMark, only an ordered list
+starting with 1 can interrupt a paragraph. C<mdl> reports such a line. After a
+heading, quote, table, or list item, the line can start a list and is still
+reported. This also applies in an HTML block.
+
+The check skips initial YAML front matter, fenced-code contents, multi-line HTML
+comments, and C<{:toc}> lines. Automatic separator insertion is unavailable.
 
 =head1 SEE ALSO
 
