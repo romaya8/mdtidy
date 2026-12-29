@@ -123,9 +123,9 @@ sub scan_list_items {
             $prev_line_has_text = 0;
             $prev_blank_line = 0;
         }
-        elsif ($text =~ /\A((?:>[ ]*)*)([ ]*)\S/) {
-            my ($prefix, $indent) = ($1, $2);
-            if ($text =~ /\A(?:>[ ]*)*#/ || length($indent) == 0) {
+        # The possessive prefix keeps a quoted blank line from counting as text.
+        elsif ($text =~ /\A(?:[ ]{0,3}>[ ]?)*+([ ]*)\S/) {
+            if (length($1) == 0) {
                 @list_stack = ();
             }
             $prev_line_has_text = 1;
@@ -179,6 +179,9 @@ After a blank line, a change between ordered and unordered markers can start a
 new list at the same depth. The scanner first closes any deeper lists. If the
 item reaches the surviving list's minimum child indentation, it starts a
 sublist instead.
+
+In a blockquote, a line with only the quote markers is a blank line, and the
+indentation of text counts after the markers and one optional space each.
 
 =head1 FUNCTIONS
 

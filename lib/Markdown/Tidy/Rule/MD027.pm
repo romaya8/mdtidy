@@ -19,9 +19,10 @@ sub metadata {
 }
 
 # Find excess spaces after a blockquote marker. The quoted content is scanned
-# as a nested document: spaces that place a line inside an open list item are
-# structural. Content indented by four or more columns is an indented code
-# block or a paragraph continuation and is left alone.
+# as a nested document: the indentation of a line inside an open list item
+# belongs to the list, however wide it is. Content indented by four or more
+# columns is an indented code block or a paragraph continuation and is left
+# alone.
 sub _violations {
     my ($self, $doc) = @_;
     my $lines = Markdown::Tidy::Util::Bytes::lines($doc->bytes);
@@ -57,14 +58,13 @@ sub _violations {
         }
         # 4+ columns: indented code after a blank line, otherwise a paragraph
         # continuation whose text could start a block once the spaces go.
-        next if $rel <= 0 || $rel >= 4;
-        my $keep = 1 + $base;
+        next if $base || $rel <= 0 || $rel >= 4;
         push @violations, {
             line       => $line_no,
             column     => length($prefix =~ s/>.*//r) + 1,
             start_byte => $start + length($prefix),
             end_byte   => $start + length($prefix) + length($gap),
-            keep       => ' ' x $keep,
+            keep       => ' ',
         };
     }
     return \@violations;
@@ -128,15 +128,15 @@ Detects excess spaces after the final blockquote symbol before nonblank content,
 including nested blockquote prefixes. Recognized fenced-code lines are ignored.
 
 The quoted content is read as a nested document after the marker and its one
-optional space. Spaces that place a line inside an open list item, such as a
-nested item or continuation line aligned under C<< > - a >>, are structural and
-not reported. Content indented by four or more columns is an indented code
-block or a paragraph continuation whose text could start a new block if the
-spaces were removed; it is not reported. Lines whose whitespace contains a tab
-are not reported.
+optional space. The indentation of a line inside an open list item, such as a
+nested item or continuation line below C<< > - a >>, belongs to the list and is
+not reported, also when it is wider than the item's text column. Content
+indented by four or more columns is an indented code block or a paragraph
+continuation whose text could start a new block if the spaces were removed; it
+is not reported. Lines whose whitespace contains a tab are not reported.
 
-Under C<fix>, C<tidy> removes only the excess spaces, keeping one space plus the
-list-item indentation, and preserves the prefix and content.
+Under C<fix>, C<tidy> removes only the excess spaces, keeping one space, and
+preserves the prefix and content.
 
 =head1 SEE ALSO
 

@@ -351,6 +351,10 @@ t/fixtures/rules/03_lists/MD004_thematic_break_item.md
 t/fixtures/rules/03_lists/MD004_thematic_break_item.md.diagnostics.json
 t/fixtures/rules/03_lists/MD004_thematic_break_item.md.expected
 t/fixtures/rules/03_lists/MD004_thematic_break_item.md.options
+t/fixtures/rules/03_lists/MD005_blockquote_nested_list.md
+t/fixtures/rules/03_lists/MD005_blockquote_nested_list.md.diagnostics.json
+t/fixtures/rules/03_lists/MD005_blockquote_nested_list.md.expected
+t/fixtures/rules/03_lists/MD005_blockquote_nested_list.md.options
 t/fixtures/rules/03_lists/MD005_list_indent.md
 t/fixtures/rules/03_lists/MD005_list_indent.md.diagnostics.json
 t/fixtures/rules/03_lists/MD005_list_indent.md.expected
@@ -631,6 +635,10 @@ t/fixtures/rules/04_links_spans/MD027_list_in_blockquote.md
 t/fixtures/rules/04_links_spans/MD027_list_in_blockquote.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD027_list_in_blockquote.md.expected
 t/fixtures/rules/04_links_spans/MD027_list_in_blockquote.md.options
+t/fixtures/rules/04_links_spans/MD027_list_indent_in_blockquote.md
+t/fixtures/rules/04_links_spans/MD027_list_indent_in_blockquote.md.diagnostics.json
+t/fixtures/rules/04_links_spans/MD027_list_indent_in_blockquote.md.expected
+t/fixtures/rules/04_links_spans/MD027_list_indent_in_blockquote.md.options
 t/fixtures/rules/04_links_spans/MD027_multiple_space_blockquote.md
 t/fixtures/rules/04_links_spans/MD027_multiple_space_blockquote.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD027_multiple_space_blockquote.md.expected

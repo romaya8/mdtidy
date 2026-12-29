@@ -1,0 +1,48 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Multiple spaces after blockquote symbol",
+         "policy" : "fix",
+         "rule" : "MD027"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -8,4 +8,4 @@\n >\n > text\n >\n->  excess\n+> excess\n",
+      "edit_log" : [
+         {
+            "end_byte" : 80,
+            "reason" : "Multiple spaces after blockquote symbol",
+            "replacement" : " ",
+            "revision" : 0,
+            "rule_id" : "MD027",
+            "start_byte" : 78
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Multiple spaces after blockquote symbol",
+         "policy" : "fix",
+         "rule" : "MD027"
+      }
+   ]
+}

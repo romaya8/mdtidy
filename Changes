@@ -15,6 +15,11 @@ Unreleased
     - MD013: without such siblings, new and repaired continuation lines start
       at the item's text column, so "- " items get two spaces instead of
       three; MD007-indent no longer affects MD013
+    - MD004, MD005, MD006, MD007, MD029, MD030: a blank line or an indented
+      continuation line in a blockquote no longer ends the list, so a nested
+      item after it keeps its level
+    - MD027: indentation inside an open list item is not reported or removed,
+      also when it is wider than the item's text column
     - README and Markdown::Tidy POD: "See also" lists similar projects
     - POD: every public method of Block, Document, Edit, Edits, Rules and
       Role::Base has its own entry

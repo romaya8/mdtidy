@@ -227,10 +227,12 @@ Set typed parameters using `--MDXXX-<parameter>=<value>`:
   item's marker, and otherwise aligns with the item's text: two spaces for
   `- Text`, three for `1. Text`. `MD007-indent` does not affect it.
 
-- `MD005` and `MD006` (list indentation). A blank line can precede a
-  nested list. For a standard `1. Item` parent, indent a child bullet by
-  three spaces. For a `- Item` parent, indent a child ordered item by two
-  spaces. Both checks use the resulting nesting level.
+- `MD005` and `MD006` (list indentation). A blank line can precede a nested
+  list. For a standard `1. Item` parent, indent a child bullet by three spaces.
+  For a `- Item` parent, indent a child ordered item by two spaces. Both checks
+  use the resulting nesting level. The same applies inside a blockquote, counted
+  after the `>` and one space. `MD027` (spaces after `>`) ignores the
+  indentation of lines inside an open list item.
 
 - `MD029` (ordered list prefix):
 
