@@ -28,12 +28,26 @@ sub metadata {
     };
 }
 
+# In CommonMark, only an ordered list starting with 1 can interrupt a paragraph.
+sub _cannot_interrupt {
+    my ($text) = @_;
+    return $text =~ /\A *([0-9]+)[.)](?: |\z)/ && $1 != 1;
+}
+
+# Whether a row leaves a paragraph open for the next one.
+sub _is_prose {
+    my ($text) = @_;
+    return length($text) && !_block_start($text) && $text !~ /\A(?:=+|-+) *\z/;
+}
+
 sub _indented_lines {
     my ($doc, $lines, $continuations) = @_;
     my (%code,  @lists);
     my ($blank, $literal) = (1, 0);
     my $offset = 0;
     my $quote_depth = 0;
+    # Set while the innermost list item has an open paragraph.
+    my $paragraph = 0;
     for my $i (0 .. $#$lines) {
         my $fenced = $doc->is_fenced_byte($offset);
         $offset += length($lines->[$i]);
@@ -58,7 +72,10 @@ sub _indented_lines {
         if ($text =~ /\A *\z/) {$blank = 1; next}
         my ($indent) = $text =~ /\A( *)/;
         my $width = length $indent;
+        my $depth_before = @lists;
         pop @lists while @lists && $width < $lists[-1];
+        $paragraph = 0 if $blank || @lists < $depth_before;
+        my $numeric = $paragraph && _cannot_interrupt($text);
         $continuations->{$i + 1} = $lists[-1] if $continuations && @lists;
         my $needed = (@lists ? $lists[-1] : 0) + 4;
         if ($width >= $needed && ($blank || $literal)) {
@@ -67,12 +84,16 @@ sub _indented_lines {
         }
         else {
             $literal = 0;
-            if ($text =~ /\A *(?:[-+*]|[0-9]+[.)])( +)/ && $width < $needed) {
+            if (!$numeric && $text =~ /\A *(?:[-+*]|[0-9]+[.)])( +)/ && $width < $needed) {
                 my $padding = length($1) <= 4 ? length($1) : 1;
                 my $minimum = length($&) - length($1) + $padding;
                 push @lists, $minimum;
                 # Excess marker padding can begin literal code immediately.
                 $code{$i + 1} = $literal = 1 if length($1) >= 5;
+                $paragraph = !$literal && _is_prose(substr($text, $minimum));
+            }
+            elsif (!$numeric) {
+                $paragraph = @lists && ($blank || $paragraph) && _is_prose(substr($text, $width));
             }
         }
         $blank = 0;
@@ -403,9 +424,10 @@ sub _has_overlong_prose {
 
 # Fill rows greedily. A word may contain the line breaks of a multiline code
 # span; the row then continues after the span's last break, whose original
-# row prefix is part of the word.
+# row prefix is part of the word. Words in $row_starts may start a row although
+# they look like a list marker.
 sub _fill {
-    my ($words, $prefix, $indent, $limit, $ending) = @_;
+    my ($words, $prefix, $indent, $limit, $ending, $row_starts) = @_;
     my (@wrapped, $body);
     $body = '';
     my $width = length $prefix;
@@ -416,7 +438,7 @@ sub _fill {
             push @wrapped, $prefix . $body;
             ($prefix, $body, $width) = ($indent, '', length $indent);
             # A moved word, including an expanded code span, starts the row.
-            return if _block_start($word);
+            return if _block_start($word) && !($row_starts && $row_starts->{$word});
         }
         $width += length($body) ? length($gap . $word) : length($word);
         $width = length($1) if $word =~ /[\r\n]([^\r\n]*)\z/;
@@ -427,11 +449,11 @@ sub _fill {
 }
 
 sub _wrap_list_text {
-    my ($text, $prefix, $indent, $limit, $ending, $span_texts) = @_;
+    my ($text, $prefix, $indent, $limit, $ending, $span_texts, $row_starts) = @_;
     my $words = _list_words($text, 1) or return;
     my @pending = @{$span_texts // []};
     $_->[0] = _unmask($_->[0], \@pending) for @$words;
-    return _fill($words, $prefix, $indent, $limit, $ending);
+    return _fill($words, $prefix, $indent, $limit, $ending, $row_starts);
 }
 
 sub _wrap_list_item {
@@ -442,7 +464,7 @@ sub _wrap_list_item {
         return if grep {$_->[0] =~ / {2,}\z/} @$rows;
         my $wrapped = _wrap_list_text(join(' ', map {$_->[0]} @$rows),
             $item->{prefix}, $item->{indent}, $limit, $ending,
-            [map {@{$_->[4] // []}} @$rows]);
+            [map {@{$_->[4] // []}} @$rows], $item->{row_starts});
         return unless defined $wrapped;
         return $wrapped . $rows->[-1][1];
     }
@@ -452,7 +474,8 @@ sub _wrap_list_item {
         my ($content, $end, $prefix, undef, $span_texts) = @$row;
         my $line = _unmask($prefix . $content, [@{$span_texts // []}]);
         if (_overlong($line, $limit)) {
-            $line = _wrap_list_text($content, $prefix, $item->{indent}, $limit, $ending, $span_texts);
+            $line = _wrap_list_text($content, $prefix, $item->{indent}, $limit, $ending,
+                $span_texts, $item->{row_starts});
             return unless defined $line;
         }
         push @wrapped, $line . $end;
@@ -548,6 +571,15 @@ sub _adopt_sibling_indents {
     return;
 }
 
+# Whether a row that looks like an ordered item continues the item's paragraph.
+sub _is_continuation {
+    my ($item, $body) = @_;
+    return 0 unless _cannot_interrupt($body);
+    my ($indent) = $body =~ /\A( *)/;
+    return length($indent) >= $item->{minimum}
+        && $item->{lines}[-1][0] !~ /\A(?:=+|-+)[ \t]*\z/;
+}
+
 sub _wrap_list {
     my ($bytes, $limit, $reflow, $start, $spans, $coverage, $keep_lazy) = @_;
     $start //= 0;
@@ -561,7 +593,8 @@ sub _wrap_list {
         my ($body, $ending) = $line =~ /\A(.*?)(\r\n|\r|\n)?\z/s;
         $ending //= '';
         $endings{$ending}++ if length $ending;
-        if ($body =~ /\A( *)([-+*]|[0-9]+[.)])( +)(.*)\z/) {
+        my $numeric = @items && $items[-1]{has_paragraph} && _is_continuation($items[-1], $body);
+        if (!$numeric && $body =~ /\A( *)([-+*]|[0-9]+[.)])( +)(.*)\z/) {
             my ($base, $marker, $space, $content) = ($1, $2, $3, $4);
             return if !@items && length($base) > 3;
             return if $body =~ /\A *(?:[-*] *){3,}\z/;
@@ -591,7 +624,9 @@ sub _wrap_list {
             return unless @items && $body =~ /\A( *)(\S.*)\z/;
             my ($indent, $content) = ($1, $2);
             my $item = $items[-1];
-            return if _block_start($content);
+            return if !$numeric && _block_start($content);
+            # The number already starts a row here, so it may do so again.
+            $item->{row_starts}{$1} = 1 if $numeric && $content =~ /\A(\S+)/;
             $has_setext ||= $content =~ /\A(?:=+|-+)[ \t]*\z/;
             my $row = [$content, $ending, $indent, $row_start];
             if (length($indent) < $item->{minimum}) {
@@ -1013,6 +1048,12 @@ Otherwise, align inserted lines with the item's text: two spaces for C<- Text>,
 three for C<1. Text>, plus the item's own indentation. A checkbox counts as
 text. C<MD007-indent> sets the nesting of lists and has no effect here.
 
+A continuation line at or past the item's content column that starts with a
+number other than 1 and C<.> or C<)>, such as C<2009. more text>, is prose: in
+CommonMark, only an ordered list starting with 1 can interrupt a paragraph. It
+is joined and wrapped with the rest of the item. A less-indented marker still
+starts a sibling item, and C<1.> starts a nested list.
+
 When a list group needs wrapping, align unindented or under-indented prose
 that continues an item paragraph. Use a valid continuation width already
 present in the item. Otherwise use the immediately following sibling's valid
@@ -1088,7 +1129,9 @@ Preserve initial front matter and fenced code. HTML comments, processing
 instructions, declarations, CDATA sections, and paired HTML tags protect
 following groups through their closing marker; unmatched openers leave
 following source protected. Decline a wrap if a new line would begin with
-Markdown block syntax, such as a list marker or heading marker.
+Markdown block syntax, such as a list marker or heading marker. The exception
+is a number other than 1 that already starts a continuation line of the same
+list item; it may start a line again.
 
 Findings that remain after these exclusions have C<unavailable> correction
 status with an explanation. Code, table, and heading applicability parameters

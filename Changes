@@ -15,6 +15,10 @@ Unreleased
     - MD013: without such siblings, new and repaired continuation lines start
       at the item's text column, so "- " items get two spaces instead of
       three; MD007-indent no longer affects MD013
+    - MD013: a continuation line starting with a number other than 1, such as
+      "2009. more text", is wrapped as prose of its list item instead of
+      becoming an item of its own; indented code after such a line is no longer
+      wrapped
     - MD004, MD005, MD006, MD007, MD029, MD030: a blank line or an indented
       continuation line in a blockquote no longer ends the list, so a nested
       item after it keeps its level

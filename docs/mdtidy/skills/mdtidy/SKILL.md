@@ -206,7 +206,7 @@ Set typed parameters using `--MDXXX-<parameter>=<value>`:
   lines break only outside it. A row that is overlong inside the span stays
   unavailable: shortening or rebreaking the code text is an author decision.
   MD013 leaves a list group intact if a span crosses a parsed item boundary,
-  for example at a continuation beginning with an apparent list marker, or
+  for example at a continuation beginning with a bullet or `1.` marker, or
   if unsupported syntax such as a bare pipe occurs outside the span. A pipe
   inside a multiline span also keeps its paragraph or item, because GitHub
   Flavored Markdown may read the rows as a table. Use report-only output to
@@ -226,6 +226,11 @@ Set typed parameters using `--MDXXX-<parameter>=<value>`:
   width its siblings in the same list group agree on, when it fits the
   item's marker, and otherwise aligns with the item's text: two spaces for
   `- Text`, three for `1. Text`. `MD007-indent` does not affect it.
+
+  Inside a list item, MD013 wraps a continuation line such as `2009. more text`
+  as prose, because only a list starting with 1 can interrupt a paragraph. The
+  line must be indented at least to the item's text. A line starting with `1.`
+  is a nested list.
 
 - `MD005` and `MD006` (list indentation). A blank line can precede a nested
   list. For a standard `1. Item` parent, indent a child bullet by three spaces.

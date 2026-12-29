@@ -383,6 +383,10 @@ t/fixtures/rules/03_lists/MD013_MD029_wrapped_bullet.md
 t/fixtures/rules/03_lists/MD013_MD029_wrapped_bullet.md.diagnostics.json
 t/fixtures/rules/03_lists/MD013_MD029_wrapped_bullet.md.expected
 t/fixtures/rules/03_lists/MD013_MD029_wrapped_bullet.md.options
+t/fixtures/rules/03_lists/MD013_numeric_continuation.md
+t/fixtures/rules/03_lists/MD013_numeric_continuation.md.diagnostics.json
+t/fixtures/rules/03_lists/MD013_numeric_continuation.md.expected
+t/fixtures/rules/03_lists/MD013_numeric_continuation.md.options
 t/fixtures/rules/03_lists/MD029_after_bullets_heading.md
 t/fixtures/rules/03_lists/MD029_after_bullets_heading.md.diagnostics.json
 t/fixtures/rules/03_lists/MD029_after_bullets_heading.md.expected

@@ -1,0 +1,353 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 12,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 19,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 20,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 21,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 25,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 30,
+         "message" : "Line length: Indented code cannot be wrapped safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 33,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 34,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -1,28 +1,34 @@\n # T\n \n-1. The first line of this item is too long\n-   2009. The year stands here\n-   and more text.\n+1. The first line of this item is too\n+   long 2009. The year stands here and\n+   more text.\n \n-- The bullet item has a line that is too long\n-  2) and the count stands here\n-  and more text.\n+- The bullet item has a line that is too\n+  long 2) and the count stands here and\n+  more text.\n \n-* Short first line\n-  2009. The long line comes after the number here\n-  and more text.\n+* Short first line 2009. The long line\n+  comes after the number here and more\n+  text.\n \n 1. This item keeps its number at the row\n-   2009. start after the wrap because it was there before\n+   2009. start after the wrap because it\n+   was there before\n \n-1. The parent item has a line that is too long\n-   1. The nested list stays a list when wrapped\n-   2. Its sibling stays an item when wrapped too\n-2. The sibling of the parent stays an item too\n+1. The parent item has a line that is\n+   too long\n+   1. The nested list stays a list when\n+      wrapped\n+   2. Its sibling stays an item when\n+      wrapped too\n+2. The sibling of the parent stays an\n+   item too\n \n - Title\n   =\n-  2009. After a heading this is a list item\n+  2009. After a heading this is a list\n+        item\n \n - Short item\n   2009. The year stands here\n@@ -30,5 +36,7 @@\n           indented code stays as it is, long or not\n \n - Text with `code starting here\n-  2. and closing here` and more prose after it\n-- The next item is wrapped as well as the first\n+  2. and closing here` and more prose\n+  after it\n+- The next item is wrapped as well as\n+  the first\n",
+      "edit_log" : [
+         {
+            "end_byte" : 851,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- Text with `code starting here\n  2. and closing here` and more prose\n  after it\n- The next item is wrapped as well as\n  the first\n",
+            "revision" : 0,
+            "rule_id" : "MD013",
+            "start_byte" : 724
+         },
+         {
+            "end_byte" : 627,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- Title\n  =\n  2009. After a heading this is a list\n        item\n",
+            "revision" : 1,
+            "rule_id" : "MD013",
+            "start_byte" : 571
+         },
+         {
+            "end_byte" : 570,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "1. The parent item has a line that is\n   too long\n   1. The nested list stays a list when\n      wrapped\n   2. Its sibling stays an item when\n      wrapped too\n2. The sibling of the parent stays an\n   item too\n",
+            "revision" : 2,
+            "rule_id" : "MD013",
+            "start_byte" : 379
+         },
+         {
+            "end_byte" : 378,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "1. This item keeps its number at the row\n   2009. start after the wrap because it\n   was there before\n",
+            "revision" : 3,
+            "rule_id" : "MD013",
+            "start_byte" : 279
+         },
+         {
+            "end_byte" : 278,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "* Short first line 2009. The long line\n  comes after the number here and more\n  text.\n",
+            "revision" : 4,
+            "rule_id" : "MD013",
+            "start_byte" : 192
+         },
+         {
+            "end_byte" : 191,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "- The bullet item has a line that is too\n  long 2) and the count stands here and\n  more text.\n",
+            "revision" : 5,
+            "rule_id" : "MD013",
+            "start_byte" : 97
+         },
+         {
+            "end_byte" : 96,
+            "reason" : "Wrap paragraph lines.",
+            "replacement" : "1. The first line of this item is too\n   long 2009. The year stands here and\n   more text.\n",
+            "revision" : 6,
+            "rule_id" : "MD013",
+            "start_byte" : 5
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : true
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 36,
+         "message" : "Line length: Indented code cannot be wrapped safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 3,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 12,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 19,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 20,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 21,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 25,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "informational" : true,
+         "line" : 30,
+         "message" : "Line length: Indented code cannot be wrapped safely",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 33,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 34,
+         "message" : "Line length",
+         "policy" : "fix",
+         "rule" : "MD013"
+      }
+   ]
+}
