@@ -2,6 +2,7 @@ package Markdown::Tidy::Rule::MD037;
 use Moose;
 use namespace::autoclean;
 use Markdown::Tidy::Util::Heading;
+use Markdown::Tidy::Util::List;
 use Markdown::Tidy::Util::Span;
 extends 'Markdown::Tidy::Rule';
 
@@ -39,14 +40,21 @@ sub check {
             next;
         }
 
+        # "**  **" is a thematic break, not emphasis around spaces.
+        next if $str =~ /\A\s*(.*)\z/s && Markdown::Tidy::Util::List::is_thematic_break($1);
+
+        # The star of a list item is not an opening marker; keep the columns.
+        my $prefix = Markdown::Tidy::Util::List::container_prefix_length($str);
+        my $text = (' ' x $prefix) . substr($str, $prefix);
+
         my $has_violation = 0;
         my $col = 1;
 
-        if ($str =~ /(?:^|\s)(\*\*?|__?)\s[^\n*_]+?\1/) {
+        if ($text =~ /(?:^|\s)(\*\*?|__?)\s[^\n*_]+?\1/) {
             $has_violation = 1;
             $col = $-[1] + 1;
         }
-        elsif ($str =~ /(?:\A|\s)(\*\*?|__?)[^\n*_]+?\s\1(?:\s|\z|[.,;:!?])/) {
+        elsif ($text =~ /(?:\A|\s)(\*\*?|__?)[^\n*_]+?\s\1(?:\s|\z|[.,;:!?])/) {
             $has_violation = 1;
             $col = $-[1] + 1;
         }
@@ -105,8 +113,11 @@ Markdown::Tidy::Rule::MD037 - Spaces inside emphasis markers
 =head1 DESCRIPTION
 
 Detects whitespace immediately inside matched emphasis markers such as
-C<* text *> or C<** text **>. Initial YAML front matter and recognized fences
-are excluded. The check masks recognized inline code spans across all the
+C<* text *> or C<** text **> in a sentence. A star that starts a list item is
+not an emphasis marker, but the text of the item is checked. A thematic break
+such as C<**  **> is not reported.
+
+Initial YAML front matter and recognized fences are excluded. The check masks recognized inline code spans across all the
 lines they cover, along with opaque constructs such as inline HTML tags
 and link destinations. It checks the whitespace in surrounding prose.
 An escaped asterisk or underscore in the prose causes the line to be

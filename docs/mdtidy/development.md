@@ -88,6 +88,10 @@ directory diffs for mismatches. Run the release gate explicitly with:
 prove -lv xt/release/rule-coverage.t
 ```
 
+`xt/author/emphasis-pandoc.t` generates lines of emphasis and list markers and
+checks that MD036 and MD037 do not report a line that `pandoc` reads as a list
+item or a thematic break. It is skipped without `pandoc`.
+
 The distribution version comes from `lib/Markdown/Tidy.pm`. Runtime dependency
 minimums include IO::Any 0.09, Moose 2.4000, and
 Module::Loader 0.05. No Perl minimum is declared directly; dependencies may

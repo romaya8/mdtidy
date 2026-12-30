@@ -687,6 +687,10 @@ t/fixtures/rules/04_links_spans/MD034_multiline_list_link.md
 t/fixtures/rules/04_links_spans/MD034_multiline_list_link.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD034_multiline_list_link.md.expected
 t/fixtures/rules/04_links_spans/MD034_multiline_list_link.md.options
+t/fixtures/rules/04_links_spans/MD036_MD037_list_item.md
+t/fixtures/rules/04_links_spans/MD036_MD037_list_item.md.diagnostics.json
+t/fixtures/rules/04_links_spans/MD036_MD037_list_item.md.expected
+t/fixtures/rules/04_links_spans/MD036_MD037_list_item.md.options
 t/fixtures/rules/04_links_spans/MD036_emphasis_header.md
 t/fixtures/rules/04_links_spans/MD036_emphasis_header.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD036_emphasis_header.md.expected
@@ -1045,6 +1049,7 @@ t/fixtures/rules/10_protection/MD308_nested.md.expected
 t/fixtures/rules/10_protection/MD308_nested.md.options
 t/lib/Markdown/Tidy/Test/Rules.pm
 xt/author/distmeta.t
+xt/author/emphasis-pandoc.t
 xt/author/pod-coverage.t
 xt/author/pod-syntax.t
 xt/author/staged-install.t

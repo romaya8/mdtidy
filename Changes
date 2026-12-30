@@ -32,6 +32,9 @@ Unreleased
       reported; mdl still reports the line itself
     - MD036: a thematic break such as "***", "* * *" or "___" is no longer
       reported as emphasis used instead of a header
+    - MD036, MD037: a list item such as "* text *" is no longer taken for
+      emphasis because of its bullet; MD037 still checks the text of the item
+    - MD037: a thematic break such as "**  **" is no longer reported
     - MD303, MD305: an escaped bracket, as in "\[ab](cde)", is no longer read
       as part of a link; a link with escaped brackets in its label, such as
       "[a\]b](cde)", is now checked

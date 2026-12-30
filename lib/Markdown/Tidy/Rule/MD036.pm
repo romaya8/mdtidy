@@ -4,6 +4,7 @@ use namespace::autoclean;
 use Encode qw(decode FB_CROAK);
 use Markdown::Tidy::Util::Bytes;
 use Markdown::Tidy::Util::Heading;
+use Markdown::Tidy::Util::List;
 use Markdown::Tidy::Util::Span;
 extends 'Markdown::Tidy::Rule';
 
@@ -64,7 +65,10 @@ sub check {
         $trimmed =~ s/\s+\z//;
 
         # "***" and "_ _ _" are thematic breaks, not emphasis around a marker.
-        next if $trimmed =~ /\A(?:(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})\z/;
+        next if Markdown::Tidy::Util::List::is_thematic_break($trimmed);
+
+        # "* b *" is a list item: a space follows its first star.
+        next if Markdown::Tidy::Util::List::container_prefix_length($trimmed);
 
         if ($trimmed =~ /\A(\*{1,2}|_{1,2})(.*?)\1\z/) {
             my ($marker, $inner) = ($1, $2);
@@ -131,6 +135,7 @@ matter and recognized fenced-code lines are excluded, as are emphasized text
 containing inline links or angle-bracket content.
 
 A thematic break such as C<***> or C<_ _ _> is not emphasis and is not reported.
+Neither is a list item such as C<* text *>.
 
 C<punctuation> (string; default C<.,;:!?>) lists terminal characters that exempt
 a paragraph. An empty string removes that exemption. Automatic conversion to a

@@ -5,6 +5,19 @@ use utf8;
 use Markdown::Tidy::Util::Bytes;
 use Markdown::Tidy::Util::Heading;
 
+# "* * *" and "- - -" start like a bullet but are thematic breaks.
+sub is_thematic_break {
+    my ($text) = @_;
+    return $text =~ /\A(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})\z/;
+}
+
+# Works on one line, so it cannot tell a list item from indented code.
+sub container_prefix_length {
+    my ($text) = @_;
+    $text =~ /\A(?:[ \t]*(?:>|(?:[-+*]|[0-9]{1,9}[.)])(?=[ \t]|\z)))*/;
+    return $+[0];
+}
+
 sub scan_list_items {
     my ($doc, $paragraph_lines) = @_;
     $paragraph_lines //= {};
@@ -184,6 +197,18 @@ In a blockquote, a line with only the quote markers is a blank line, and the
 indentation of text counts after the markers and one optional space each.
 
 =head1 FUNCTIONS
+
+=head2 container_prefix_length($text)
+
+Returns the length of the blockquote and list markers at the start of a line,
+including the indentation before each of them, or 0 without such a marker. In
+C<* b *> only the first star is a list marker, so the result is 1; in C<*b*> it
+is 0.
+
+=head2 is_thematic_break($text)
+
+Returns true if a line without its indentation is a thematic break, such as
+C<***> or C<- - ->.
 
 =head2 scan_list_items($document, $paragraph_lines)
 

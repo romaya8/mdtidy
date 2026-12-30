@@ -3,6 +3,7 @@ use Moose;
 use namespace::autoclean;
 use Markdown::Tidy::Util::Bytes;
 use Markdown::Tidy::Util::Heading;
+use Markdown::Tidy::Util::List;
 extends 'Markdown::Tidy::Rule';
 
 sub metadata {
@@ -17,12 +18,6 @@ sub metadata {
     };
 }
 
-# "* * *" and "- - -" start like a bullet but are thematic breaks.
-sub _thematic_break {
-    my ($text) = @_;
-    return $text =~ /\A(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})\z/;
-}
-
 # Follow root paragraphs line by line. Returns 'paragraph' while one is open,
 # 'closed' where the next line can start one, and '' inside lists, quotes, HTML
 # and tables, where an unindented number may start a list.
@@ -30,7 +25,7 @@ sub _root_state {
     my ($state, $text) = @_;
     return 'closed' if $text =~ /\A\s*\z/;
     return 'closed' if $text =~ /\A {0,3}\#{1,6}(?:[ \t]|\z)/;
-    return 'closed' if $text =~ /\A {0,3}(\S.*)\z/ && _thematic_break($1);
+    return 'closed' if $text =~ /\A {0,3}(\S.*)\z/ && Markdown::Tidy::Util::List::is_thematic_break($1);
     return 'closed' if $text =~ /\A {0,3}<!--.*-->\s*\z/;
     if ($state eq 'paragraph') {
         return 'closed' if $text =~ /\A {0,3}(?:=+|-+)[ \t]*\z/;
@@ -93,7 +88,7 @@ sub check {
 
         if (!$in_code && !$in_comment) {
             my $list_marker = ($stripped =~ /\A([*+-]|\d+\.)\s/);
-            $list_marker = 0 if _thematic_break($stripped);
+            $list_marker = 0 if Markdown::Tidy::Util::List::is_thematic_break($stripped);
             # Only an ordered list starting with 1 can interrupt a paragraph.
             $list_marker = 0 if $root eq 'paragraph' && $stripped =~ /\A(\d+)\./ && $1 != 1;
             if ($list_marker && !$in_list && $prev_line !~ /\A($|\s)/) {

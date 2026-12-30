@@ -21,7 +21,7 @@ style
 This is a deliberately overlong paragraph with enough words to trigger wrapping inside the protected region.
 http://example.invalid/bare
 (reversed)[link]
-* bad emphasis *
+Some * bad emphasis * here
 **entire paragraph**
 [ spaced ](missing.md#missing)
 <span>HTML</span>

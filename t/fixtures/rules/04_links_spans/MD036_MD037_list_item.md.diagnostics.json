@@ -1,0 +1,117 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 19,
+         "message" : "Emphasis used instead of a header",
+         "policy" : "fix",
+         "rule" : "MD036"
+      },
+      {
+         "column" : 12,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 21,
+         "message" : "Spaces inside emphasis markers",
+         "policy" : "fix",
+         "rule" : "MD037"
+      },
+      {
+         "column" : 13,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 23,
+         "message" : "Spaces inside emphasis markers",
+         "policy" : "fix",
+         "rule" : "MD037"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; emphasis used instead of a header requires editorial review.",
+            "status" : "unavailable"
+         },
+         "line" : 19,
+         "message" : "Emphasis used instead of a header",
+         "policy" : "fix",
+         "rule" : "MD036"
+      },
+      {
+         "column" : 12,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; spaces inside emphasis require editorial review.",
+            "status" : "unavailable"
+         },
+         "line" : 21,
+         "message" : "Spaces inside emphasis markers",
+         "policy" : "fix",
+         "rule" : "MD037"
+      },
+      {
+         "column" : 13,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; spaces inside emphasis require editorial review.",
+            "status" : "unavailable"
+         },
+         "line" : 23,
+         "message" : "Spaces inside emphasis markers",
+         "policy" : "fix",
+         "rule" : "MD037"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 19,
+         "message" : "Emphasis used instead of a header",
+         "policy" : "fix",
+         "rule" : "MD036"
+      },
+      {
+         "column" : 12,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 21,
+         "message" : "Spaces inside emphasis markers",
+         "policy" : "fix",
+         "rule" : "MD037"
+      },
+      {
+         "column" : 13,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 23,
+         "message" : "Spaces inside emphasis markers",
+         "policy" : "fix",
+         "rule" : "MD037"
+      }
+   ]
+}
