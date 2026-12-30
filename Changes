@@ -56,6 +56,14 @@ Unreleased
     - MD033: "<b" before a code span with ">" in it is no longer taken for a tag
     - MD038: the space on both sides that code needs when it starts or ends with
       a backtick, as in "`` $` ``", is no longer reported
+    - MD005, MD007, MD029, MD030: a paragraph line starting with a number other
+      than 1, such as "1970. more text", is no longer taken for a list item,
+      also in nested lists and quotes and after a code block; mdl still
+      reports it
+    - MD027, MD046: excess spaces after ">" and indented code are now found
+      after such a line too; this can bring new findings
+    - A line such as "2. text" directly after a quote, without ">", starts a
+      list instead of continuing the quote
     - README and Markdown::Tidy POD: "See also" lists similar projects
     - POD: every public method of Block, Document, Edit, Edits, Rules and
       Role::Base has its own entry

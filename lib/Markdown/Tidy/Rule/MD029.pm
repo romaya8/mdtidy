@@ -20,13 +20,13 @@ sub metadata {
 }
 
 sub _violations {
-    my ($self, $paragraph_lines, %args) = @_;
+    my ($self, %args) = @_;
     my $doc    = $args{document};
     my $policy = $args{policy} // $self->default_policy;
     my $params = $args{params} // {};
     my $style  = $params->{style} // 'one';
 
-    my $items = Markdown::Tidy::Util::List::scan_list_items($doc, $paragraph_lines);
+    my $items = Markdown::Tidy::Util::List::scan_list_items($doc);
     my @diagnostics;
     my %level_counters;
     my $prev_level = 0;
@@ -86,8 +86,7 @@ sub _violations {
 
 sub check {
     my ($self, %args) = @_;
-    my (undef, $paragraph_lines) = _scan_context($args{document});
-    return [map {$_->{diagnostic}} @{$self->_violations($paragraph_lines, %args)}];
+    return [map {$_->{diagnostic}} @{$self->_violations(%args)}];
 }
 
 my $THEMATIC_BREAK = qr/\A(?:(?:\* *){3,}|(?:- *){3,}|(?:_ *){3,})\z/;
@@ -105,9 +104,8 @@ sub _plain_text {
 
 sub _scan_context {
     my ($doc) = @_;
-    my (%verified, %paragraph_lines, @run);
+    my (%verified, @run);
     my ($state, $blank, $line_no, $offset) = ('ROOT', 0, 0, 0);
-    my $verify_edits = 1;
     my ($bullet_marker, $bullet_indent);
     my ($code_spans, $span_index);
     my $link_opener;
@@ -138,12 +136,10 @@ sub _scan_context {
         return 1;
     };
     my $finish = sub {
-        if ($verify_edits) {
-            for my $i (0 .. $#run) {
-                $verified{$run[$i]{line}} = {
-                    index => $i + 1, first => $i == 0, start => $run[0]{number},
-                };
-            }
+        for my $i (0 .. $#run) {
+            $verified{$run[$i]{line}} = {
+                index => $i + 1, first => $i == 0, start => $run[0]{number},
+            };
         }
         @run = ();
     };
@@ -175,14 +171,9 @@ sub _scan_context {
             if ($text !~ /[\t<\\]/
                 && $text =~ /\A( {$indent,$max_indent})([0-9]{1,9})[.)] {1,4}\S/
                 && 0 + $2 != 1) {
-                $paragraph_lines{$line_no} = 1;
                 if (length($1) != $indent) {
-                    if ($state ne 'BULLET') {
-                        $state = 'STOP';
-                        last;
-                    }
-                    # Keep scanning for prose without verifying later edits.
-                    $verify_edits = 0;
+                    $state = 'STOP';
+                    last;
                 }
                 $remember_link_opener->($text, $line_offset);
                 next;
@@ -254,14 +245,14 @@ sub _scan_context {
     # Publish a run only after its end is proven; an unsupported later child
     # invalidates all of its pending candidates. STOP never resumes.
     $finish->() if $state eq 'RUN';
-    return (\%verified, \%paragraph_lines);
+    return \%verified;
 }
 
 sub _correction_plan {
     my ($self, %args) = @_;
-    my ($verified, $paragraph_lines) = _scan_context($args{document});
+    my $verified = _scan_context($args{document});
     my $style = ($args{params} // {})->{style} // 'one';
-    my $violations = $self->_violations($paragraph_lines, %args);
+    my $violations = $self->_violations(%args);
     for my $v (@$violations) {
         my $it = $v->{item};
         my $context = $verified->{$it->{line_no}};
@@ -344,15 +335,10 @@ The default policy is C<fix>. Checking remains read-only; tidying attempts the
 supported corrections below. Explicit C<error> or C<warn> policies report
 without changing prefixes.
 
-In the supported document prefix, a marker with numeric value other than 1
-continues an open paragraph when it would otherwise start a new ordered list.
-This applies to C<.> and C<)> in column-zero root prose and in plain flat list
-items. MD029 excludes these lines from list numbering. Recognition can
-continue past an extra-indented numeric continuation in a plain bullet item
-and into a blank-separated root paragraph. A same-level sibling or a child
-list starting after a blank line can still use another number. After the
-scanner stops at unsupported syntax, lexical diagnostics may still report
-number-like prose.
+A line starting with a number other than 1, such as C<1970. more text>, is prose
+when it continues a paragraph, and MD029 does not report it. This applies to C<.>
+and C<)>, also in nested lists and blockquotes. A same-level sibling or a child
+list starting after a blank line can still use another number and is reported.
 
 =head1 RULE METADATA
 
@@ -425,10 +411,9 @@ before or after a blank line. This accepts the width MD013 of 0.001 used to wrap
 C<- > item with the default C<MD007-indent> of 3. A nested list marker at that
 indentation still stops verification.
 
-The checker can recognize a numeric continuation without less-than signs and
-with up to three extra spaces inside a supported list item. Such extra
-indentation ends edit verification for the rest of the document. In a plain
-bullet item it also allows diagnostic scanning to continue. Blank lines may
+A numeric continuation inside a supported list item must start exactly at the
+content column and contain no less-than sign. Extra indentation ends edit
+verification for the rest of the document. Blank lines may
 separate items or aligned paragraphs. Scanning continues past a supported
 bullet block at a spaced column-zero ATX heading, at plain column-zero prose
 following a blank line, or at a column-zero ordered item following a blank
@@ -456,12 +441,10 @@ otherwise-correctable items. Earlier completed runs can still be corrected.
 Unavailable findings include those outside the verified prefix, those in a run
 starting at a number other than 1, and corrections that would change digit
 width or disagree with the verified run's numbering.
-The existing lexical checker may report number-like text in unsupported
-contexts; those diagnostics alone never authorize a correction.
 
 =head1 INTERNAL HELPERS
 
-=head2 _violations($paragraph_lines, %args)
+=head2 _violations(%args)
 
 Return diagnostic data together with source items and expected numbers for the
 current snapshot. Share numbering semantics across check and correction paths.
@@ -475,12 +458,8 @@ potential link delimiters.
 
 =head2 _scan_context($document)
 
-Return two maps keyed by physical line number. The first gives verified run
-indexes, first-item flags, and numeric start values. The second identifies
-numeric paragraph continuations. The second map can extend past the edit
-verification cutoff for a supported bullet continuation. Unsupported context
-otherwise invalidates the pending run for edits and retains paragraph
-continuations already identified.
+Return a map from physical line number to the verified run index, first-item
+flag, and numeric start value. Unsupported context invalidates the pending run.
 
 =head2 _correction_plan(%args)
 

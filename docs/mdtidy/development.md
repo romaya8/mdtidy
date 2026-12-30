@@ -94,7 +94,9 @@ item or a thematic break. It also checks which lines directly before the
 emphasis, such as a heading, make MD036 report it.
 `xt/author/headings-pandoc.t` compares the headings found after every
 combination of two lines, such as a list item and an HTML tag, with `pandoc`.
-Both are skipped without `pandoc`.
+`xt/author/numbers-pandoc.t` does the same for lines that start with a number,
+such as `1970. text`: `pandoc` decides whether they are list items or prose. All
+three are skipped without `pandoc`.
 
 `Markdown::Tidy::Document::line_kind` tells what a line is: paragraph text, a
 heading, indented code, raw HTML and so on. Use it, or `is_literal_line`, in

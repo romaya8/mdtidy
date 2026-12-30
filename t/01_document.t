@@ -237,7 +237,7 @@ subtest 'sibling list items and rejected paragraph markers' => sub {
         [], 'invalid backtick opener remains paragraph text');
     my $quoted = doc("> foo\n2. bar\n> ```\n> x\nout\n")->fences->[0];
     is_deeply($quoted->{container_context}[0]{opening_span},
-        [0, 6], 'noninterrupting ordered text can continue a quoted paragraph lazily');
+        [13, 19], 'an ordered item with any number outside a quote ends the quote');
 };
 subtest 'ordinary text and contextual Setext underlines' => sub {
     for my $text ('=', '==', '--', '=-', '<nothtml') {

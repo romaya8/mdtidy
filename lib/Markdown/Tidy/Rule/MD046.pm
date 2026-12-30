@@ -2,6 +2,7 @@ package Markdown::Tidy::Rule::MD046;
 use Moose;
 use namespace::autoclean;
 use Markdown::Tidy::Util::Bytes;
+use Markdown::Tidy::Util::List;
 extends 'Markdown::Tidy::Rule';
 
 sub metadata {
@@ -70,6 +71,7 @@ sub check {
             # List item check
             if ( $expanded =~
                 /\A((?:[ ]{0,3}>[ ]?)*)([ ]*)([*+-]|\d+[.)])(?:([ \t]+)(.*)|\z)/
+                && !Markdown::Tidy::Util::List::is_numeric_prose($doc, $line_no, "$3")
               )
             {
                 my ( $prefix, $indent, $marker, $spaces_after, $content ) =

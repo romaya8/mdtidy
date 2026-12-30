@@ -240,11 +240,11 @@ sub analyze {
         my $interrupts = !$html && defined _html_block_end($continued, 1);
         # Only a paragraph can continue lazily across missing container
         # prefixes. Literal fenced content always requires full continuation.
-        my $sibling_item =
+        # Outside its container, a line with any list marker starts an item.
+        my $new_item =
                $matched < @stack
-            && $stack[$matched]{kind} eq 'list'
             && $continued =~ /\A {0,3}(?:[-+*]|[0-9]{1,9}[.)])(?: |\z)/;
-        if ($matched < @stack && $paragraph && !$sibling_item && !$interrupts
+        if ($matched < @stack && $paragraph && !$new_item && !$interrupts
             && !($kind && !$matched && $i + 1 > $fm_end) && _paragraph_text($continued, 'lazy')) {
             $line_kinds[$i] //= 'continuation';
             ($html, $paragraph) = (undef, 0) if $html_ends;

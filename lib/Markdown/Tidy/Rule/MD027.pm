@@ -3,6 +3,7 @@ use Moose;
 use namespace::autoclean;
 use Markdown::Tidy::Edit;
 use Markdown::Tidy::Util::Bytes;
+use Markdown::Tidy::Util::List;
 use Markdown::Tidy::Util::Span;
 extends 'Markdown::Tidy::Rule';
 
@@ -52,7 +53,8 @@ sub _violations {
         pop @items while @items && $cols < $items[-1];
         my $base = @items ? $items[-1] : 0;
         my $rel  = $cols - $base;
-        if ($rel < 4 && $rest =~ /\A([*+-]|[0-9]{1,9}[.)])( +|\z)/) {
+        if ($rel < 4 && $rest =~ /\A([*+-]|[0-9]{1,9}[.)])( +|\z)/
+            && !Markdown::Tidy::Util::List::is_numeric_prose($doc, $line_no, "$1")) {
             my $marker_gap = length($2);
             $marker_gap = 1 if $marker_gap < 1 || $marker_gap > 4;
             push @items, $base + length($1) + $marker_gap;

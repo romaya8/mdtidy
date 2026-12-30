@@ -18,9 +18,15 @@ sub container_prefix_length {
     return $+[0];
 }
 
+# Only an ordered list starting with 1 can interrupt a paragraph.
+sub is_numeric_prose {
+    my ($doc, $line_no, $marker) = @_;
+    return $marker =~ /\A([0-9]+)[.)]\z/ && $1 != 1
+        && ($doc->line_kind($line_no) // '') eq 'continuation' ? 1 : 0;
+}
+
 sub scan_list_items {
-    my ($doc, $paragraph_lines) = @_;
-    $paragraph_lines //= {};
+    my ($doc) = @_;
     my $raw_lines = Markdown::Tidy::Util::Bytes::lines($doc->bytes);
 
     # Identify front-matter line range if present
@@ -72,8 +78,8 @@ sub scan_list_items {
         }
 
         # List item check: optional blockquote prefixes, optional indentation, marker (*+- or digits followed by . or )), whitespace or end of line
-        if (!$paragraph_lines->{$line_no}
-            && $text =~ /\A((?:[ ]{0,3}>[ ]?)*)([ ]*)([*+-]|\d+[.)])(?:([ \t]+)(.*)|\z)/) {
+        if ($text =~ /\A((?:[ ]{0,3}>[ ]?)*)([ ]*)([*+-]|\d+[.)])(?:([ \t]+)(.*)|\z)/
+            && !is_numeric_prose($doc, $line_no, "$3")) {
             my ($prefix, $indent, $marker, $spaces_after, $content) = ($1, $2, $3, $4 // '', $5 // '');
             if ($prefix ne $prev_prefix) {
                 @list_stack = ();
@@ -210,12 +216,18 @@ is 0.
 Returns true if a line without its indentation is a thematic break, such as
 C<***> or C<- - ->.
 
-=head2 scan_list_items($document, $paragraph_lines)
+=head2 is_numeric_prose($document, $line, $marker)
+
+Returns 1 if a line that starts with the ordered-list marker C<$marker>, such as
+C<1970.>, continues a paragraph, otherwise 0. In CommonMark, only an ordered list
+starting with 1 can interrupt a paragraph. A line starting with C<1.> always
+gives 0, also when it is indented so far that CommonMark reads it as prose: it is
+likely meant as a nested list.
+
+=head2 scan_list_items($document)
 
 Analyzes the document bytes and returns an array reference of list item hashrefs.
-The optional hash reference C<$paragraph_lines> identifies line numbers that
-the caller has established as paragraph text. The scanner treats those lines
-as ordinary text when tracking list structure.
+Lines for which C<is_numeric_prose> returns 1 are ordinary text.
 
 Each item contains:
 

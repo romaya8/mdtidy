@@ -1,0 +1,84 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Multiple spaces after blockquote symbol",
+         "policy" : "error",
+         "rule" : "MD027"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 14,
+         "message" : "Code block style",
+         "policy" : "error",
+         "rule" : "MD046"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 9,
+         "message" : "Multiple spaces after blockquote symbol",
+         "policy" : "error",
+         "rule" : "MD027"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 14,
+         "message" : "Code block style",
+         "policy" : "error",
+         "rule" : "MD046"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Multiple spaces after blockquote symbol",
+         "policy" : "error",
+         "rule" : "MD027"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 14,
+         "message" : "Code block style",
+         "policy" : "error",
+         "rule" : "MD046"
+      }
+   ]
+}

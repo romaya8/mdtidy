@@ -379,6 +379,10 @@ t/fixtures/rules/03_lists/MD005_MD006_loose_bullet_child.md
 t/fixtures/rules/03_lists/MD005_MD006_loose_bullet_child.md.diagnostics.json
 t/fixtures/rules/03_lists/MD005_MD006_loose_bullet_child.md.expected
 t/fixtures/rules/03_lists/MD005_MD006_loose_bullet_child.md.options
+t/fixtures/rules/03_lists/MD005_MD007_MD030_numeric_prose.md
+t/fixtures/rules/03_lists/MD005_MD007_MD030_numeric_prose.md.diagnostics.json
+t/fixtures/rules/03_lists/MD005_MD007_MD030_numeric_prose.md.expected
+t/fixtures/rules/03_lists/MD005_MD007_MD030_numeric_prose.md.options
 t/fixtures/rules/03_lists/MD006_bullet_start.md
 t/fixtures/rules/03_lists/MD006_bullet_start.md.diagnostics.json
 t/fixtures/rules/03_lists/MD006_bullet_start.md.expected
@@ -399,6 +403,10 @@ t/fixtures/rules/03_lists/MD013_numeric_continuation.md
 t/fixtures/rules/03_lists/MD013_numeric_continuation.md.diagnostics.json
 t/fixtures/rules/03_lists/MD013_numeric_continuation.md.expected
 t/fixtures/rules/03_lists/MD013_numeric_continuation.md.options
+t/fixtures/rules/03_lists/MD027_MD046_numeric_prose.md
+t/fixtures/rules/03_lists/MD027_MD046_numeric_prose.md.diagnostics.json
+t/fixtures/rules/03_lists/MD027_MD046_numeric_prose.md.expected
+t/fixtures/rules/03_lists/MD027_MD046_numeric_prose.md.options
 t/fixtures/rules/03_lists/MD029_after_bullets_heading.md
 t/fixtures/rules/03_lists/MD029_after_bullets_heading.md.diagnostics.json
 t/fixtures/rules/03_lists/MD029_after_bullets_heading.md.expected
@@ -471,6 +479,10 @@ t/fixtures/rules/03_lists/MD029_loose_sibling_sublists.md
 t/fixtures/rules/03_lists/MD029_loose_sibling_sublists.md.diagnostics.json
 t/fixtures/rules/03_lists/MD029_loose_sibling_sublists.md.expected
 t/fixtures/rules/03_lists/MD029_loose_sibling_sublists.md.options
+t/fixtures/rules/03_lists/MD029_nested_numeric_prose.md
+t/fixtures/rules/03_lists/MD029_nested_numeric_prose.md.diagnostics.json
+t/fixtures/rules/03_lists/MD029_nested_numeric_prose.md.expected
+t/fixtures/rules/03_lists/MD029_nested_numeric_prose.md.options
 t/fixtures/rules/03_lists/MD029_ol_prefix.md
 t/fixtures/rules/03_lists/MD029_ol_prefix.md.diagnostics.json
 t/fixtures/rules/03_lists/MD029_ol_prefix.md.expected
@@ -1087,6 +1099,7 @@ t/lib/Markdown/Tidy/Test/Rules.pm
 xt/author/distmeta.t
 xt/author/emphasis-pandoc.t
 xt/author/headings-pandoc.t
+xt/author/numbers-pandoc.t
 xt/author/pod-coverage.t
 xt/author/pod-syntax.t
 xt/author/staged-install.t

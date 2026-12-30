@@ -253,19 +253,12 @@ Set typed parameters using `--MDXXX-<parameter>=<value>`:
   expecting a repair. A list starting at another number keeps every marker
   and still reports mismatches.
 
-  MD029 skips proven paragraph continuations beginning with a number other
-  than 1 and either `.` or `)`. A plain `- Text` bullet has a two-space
-  content indent. A continuation starting with three spaces and
-  `1978) more text` has one extra space, and MD029 treats it as prose in
-  the supported document prefix. MD029 can still recognize numeric prose
-  in a following blank-separated root paragraph. A `1)` marker can then
-  interrupt that paragraph and start an ordered list. MD029 reports genuine
-  numbering violations in that list, and **the extra space in the earlier
-  bullet continuation makes those corrections unavailable**. The cutoff
-  applies to all later lists. After a fence, numeric prose can get an MD029
-  finding because the scan has stopped. Only a numeric continuation has this
-  cutoff: plain prose up to three spaces past a bullet's content column keeps
-  later corrections available.
+  A paragraph line that starts with a number other than 1 and `.` or `)`,
+  such as `1978) more text`, is prose, also in nested lists and quotes. No
+  list rule reports it, although `mdl` does. When such a line in a list item
+  is indented past the item's text, **corrections in all later lists are
+  unavailable**. For a `- Text` bullet, the text starts at two spaces. Other
+  prose may be up to three spaces deeper without this effect.
 
   To inspect MD029 findings and correction availability without editing,
   run `mdtidy --noprofile --all=off --MD029=fix file.md`.
