@@ -102,6 +102,10 @@ three are skipped without `pandoc`.
 heading, indented code, raw HTML and so on. Use it, or `is_literal_line`, in
 rules instead of guessing from the line before.
 
+When a rule misreads a construct, look for the same error in all rules: put
+every kind of Markdown syntax inside the construct, run `mdtidy --noprofile`
+with the rules that are off by default enabled, and judge each finding.
+
 Match a link or tag pattern on the lines of
 `Markdown::Tidy::Util::Span::masked_code_lines`, which keep all columns. Asking
 `is_in_code_span` for the start of a match misses code that begins after it.

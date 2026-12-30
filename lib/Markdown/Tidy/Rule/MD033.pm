@@ -29,13 +29,22 @@ sub check {
     my $lines = Markdown::Tidy::Util::Span::masked_code_lines($doc, "\0");
     my @diagnostics;
     my $line_no = 0;
+    my $in_comment = 0;
 
     for my $str (@$lines) {
         $line_no++;
-        next if $doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no);
+        my $kind = $doc->line_kind($line_no) // '';
+        $in_comment = 0 if $kind ne 'html';
+        next if $doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no) || $kind eq 'code';
 
-        # Mask HTML comments <!-- ... -->
+        # Mask HTML comments <!-- ... -->. In an HTML block, a comment can span
+        # lines and its text is no HTML.
+        if ($in_comment) {
+            next unless $str =~ s/\A.*?-->/' ' x length($&) /e;
+            $in_comment = 0;
+        }
         $str =~ s/<!--.*?-->/' ' x length($&) /ge;
+        $in_comment = 1 if $kind eq 'html' && $str =~ s/<!--.*//s;
 
         while ($str =~ /(<\/?([a-zA-Z][a-zA-Z0-9-]*)(?:\s+[^>\0]*?)?\/?>)/g) {
             my $tag_match = $1;
@@ -110,8 +119,10 @@ See L<Markdown::Tidy::Rules> for the result and policy contract.
 =head1 CHECK
 
 Report opening and closing HTML tags except allowed elements, ignoring
-fenced code, recognized inline code spans, and comments that open and close on
-the same physical line. Element names are compared case-insensitively.
+fenced and indented code, recognized inline code spans, and comments. A comment
+over several lines is recognized only in an HTML block, for example when it
+starts its first line, not in the middle of a paragraph. Element names are
+compared case-insensitively.
 
 =head1 RULE METADATA
 

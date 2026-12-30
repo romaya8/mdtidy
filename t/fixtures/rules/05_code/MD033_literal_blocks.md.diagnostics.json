@@ -1,0 +1,282 @@
+{
+   "check" : [
+      {
+         "column" : 20,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 14,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 31,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 14,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 5,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 19,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 16,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 19,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 20,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 12,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 20,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 14,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 31,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 14,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 16,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 5,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 19,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 16,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 19,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 20,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 22,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 12,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 22,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 20,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 14,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 31,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 14,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 16,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 5,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 19,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 16,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 19,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 20,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 12,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      }
+   ]
+}

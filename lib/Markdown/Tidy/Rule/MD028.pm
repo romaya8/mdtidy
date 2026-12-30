@@ -2,7 +2,6 @@ package Markdown::Tidy::Rule::MD028;
 use Moose;
 use namespace::autoclean;
 use Markdown::Tidy::Util::Bytes;
-use Markdown::Tidy::Util::Span;
 extends 'Markdown::Tidy::Rule';
 
 sub metadata {
@@ -30,7 +29,8 @@ sub check {
 
     for my $line (@$lines) {
         $line_no++;
-        if (($doc->is_protected_line($line_no) || Markdown::Tidy::Util::Span::is_fenced_line($doc, $line_no))) {
+        if ($doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no)
+            || $doc->is_literal_line($line_no)) {
             $in_blockquote = 0;
             $blank_count = 0;
             next;
@@ -105,9 +105,9 @@ Markdown::Tidy::Rule::MD028 - Blank line inside blockquote
 =head1 DESCRIPTION
 
 Detects runs of unmarked blank lines between adjacent blockquote lines
-outside recognized fences. One finding marks the last blank line of each run.
-Automatic correction is unavailable because joining or separating blockquotes
-requires editorial review.
+outside recognized fences and HTML blocks, including comments. One finding marks
+the last blank line of each run. Automatic correction is unavailable because
+joining or separating blockquotes requires editorial review.
 
 =head1 SEE ALSO
 

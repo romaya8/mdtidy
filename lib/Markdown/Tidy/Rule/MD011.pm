@@ -27,7 +27,8 @@ sub check {
 
     for my $str (@$lines) {
         $line_no++;
-        next if $doc->is_protected_line($line_no) || Markdown::Tidy::Util::Span::is_fenced_line($doc, $line_no);
+        next if $doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no)
+            || $doc->is_literal_line($line_no);
 
         while ($str =~ /\([^)\n]+\)\[[^\]\^\n]+\]/g) {
             push @diagnostics, {
@@ -83,10 +84,11 @@ Markdown::Tidy::Rule::MD011 - Reversed link syntax
 =head1 DESCRIPTION
 
 Detects likely reversed links written as C<(text)[destination]>, including
-C<(https://example.com)[example]>. Recognized fenced-code lines are ignored, and
-so are parentheses and brackets inside recognized code spans: C<(`(c d)[3]`)> is
-no link, C<(`text`)[destination]> is a reversed one. Automatic correction is
-unavailable because the intended text and destination require review.
+C<(https://example.com)[example]>. Fenced code, indented code and HTML blocks,
+including comments, are ignored, and so are parentheses and brackets inside
+recognized code spans: C<(`(c d)[3]`)> is no link, C<(`text`)[destination]> is a
+reversed one. Automatic correction is unavailable because the intended text and
+destination require review.
 
 =head1 SEE ALSO
 

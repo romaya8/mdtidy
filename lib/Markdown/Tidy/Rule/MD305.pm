@@ -50,7 +50,7 @@ sub check {
     for (my $i = 0; $i < @$lines; $i++) {
         my $cur_line_no = $i + 1;
         my $raw_line = $lines->[$i];
-        next if $doc->is_fenced_line($cur_line_no);
+        next if $doc->is_fenced_line($cur_line_no) || $doc->is_literal_line($cur_line_no);
 
         my ($raw) = ($raw_line =~ /\A(.*?)(\r\n|\r|\n)?\z/s);
         my $str = eval { my $c = $raw; decode('UTF-8', $c, FB_CROAK) } // $raw;
@@ -211,7 +211,7 @@ sub check {
         my $cur_line_no = $i + 1;
         next if $doc->is_protected_line($cur_line_no);
         my $raw_line = $lines->[$i];
-        next if $doc->is_fenced_line($cur_line_no);
+        next if $doc->is_fenced_line($cur_line_no) || $doc->is_literal_line($cur_line_no);
 
         my ($raw) = ($raw_line =~ /\A(.*?)(\r\n|\r|\n)?\z/s);
         my $copy = $raw;
@@ -345,10 +345,10 @@ is absent from the target's ID set. The message does not include the target or
 requested anchor. A used reference definition is checked once; undefined labels
 and unused definitions produce no finding.
 
-Recognized fenced-code lines are skipped. A backslash-escaped square bracket
-does not delimit a link. Inline code spans, indented code, and front matter are
-not separately masked during link scanning.
-Image destinations and raw HTML attributes are outside scope.
+Fenced code, indented code and HTML blocks, including comments, are skipped, and
+so are links and references inside code spans. A backslash-escaped square bracket
+does not delimit a link. Front matter is not separately masked during link
+scanning. Image destinations and raw HTML attributes are outside scope.
 
 =head2 tidy(document => $document, params => $params)
 

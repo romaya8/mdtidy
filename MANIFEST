@@ -663,6 +663,10 @@ t/fixtures/rules/04_links_spans/MD011_code_spans.md
 t/fixtures/rules/04_links_spans/MD011_code_spans.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD011_code_spans.md.expected
 t/fixtures/rules/04_links_spans/MD011_code_spans.md.options
+t/fixtures/rules/04_links_spans/MD011_literal_blocks.md
+t/fixtures/rules/04_links_spans/MD011_literal_blocks.md.diagnostics.json
+t/fixtures/rules/04_links_spans/MD011_literal_blocks.md.expected
+t/fixtures/rules/04_links_spans/MD011_literal_blocks.md.options
 t/fixtures/rules/04_links_spans/MD011_reversed_link.md
 t/fixtures/rules/04_links_spans/MD011_reversed_link.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD011_reversed_link.md.expected
@@ -691,6 +695,10 @@ t/fixtures/rules/04_links_spans/MD028_blank_blockquote.md
 t/fixtures/rules/04_links_spans/MD028_blank_blockquote.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD028_blank_blockquote.md.expected
 t/fixtures/rules/04_links_spans/MD028_blank_blockquote.md.options
+t/fixtures/rules/04_links_spans/MD028_literal_blocks.md
+t/fixtures/rules/04_links_spans/MD028_literal_blocks.md.diagnostics.json
+t/fixtures/rules/04_links_spans/MD028_literal_blocks.md.expected
+t/fixtures/rules/04_links_spans/MD028_literal_blocks.md.options
 t/fixtures/rules/04_links_spans/MD031_backtick_span_line_start.md
 t/fixtures/rules/04_links_spans/MD031_backtick_span_line_start.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD031_backtick_span_line_start.md.expected
@@ -943,6 +951,10 @@ t/fixtures/rules/05_code/MD033_inline_html.md
 t/fixtures/rules/05_code/MD033_inline_html.md.diagnostics.json
 t/fixtures/rules/05_code/MD033_inline_html.md.expected
 t/fixtures/rules/05_code/MD033_inline_html.md.options
+t/fixtures/rules/05_code/MD033_literal_blocks.md
+t/fixtures/rules/05_code/MD033_literal_blocks.md.diagnostics.json
+t/fixtures/rules/05_code/MD033_literal_blocks.md.expected
+t/fixtures/rules/05_code/MD033_literal_blocks.md.options
 t/fixtures/rules/05_code/MD035_hr_style.md
 t/fixtures/rules/05_code/MD035_hr_style.md.diagnostics.json
 t/fixtures/rules/05_code/MD035_hr_style.md.expected
@@ -1007,6 +1019,10 @@ t/fixtures/rules/06_projects/MD303_MD305_escaped_brackets.md
 t/fixtures/rules/06_projects/MD303_MD305_escaped_brackets.md.diagnostics.json
 t/fixtures/rules/06_projects/MD303_MD305_escaped_brackets.md.expected
 t/fixtures/rules/06_projects/MD303_MD305_escaped_brackets.md.options
+t/fixtures/rules/06_projects/MD303_MD305_literal_blocks.md
+t/fixtures/rules/06_projects/MD303_MD305_literal_blocks.md.diagnostics.json
+t/fixtures/rules/06_projects/MD303_MD305_literal_blocks.md.expected
+t/fixtures/rules/06_projects/MD303_MD305_literal_blocks.md.options
 t/fixtures/rules/06_projects/MD303_missing_file.md
 t/fixtures/rules/06_projects/MD303_missing_file.md.diagnostics.json
 t/fixtures/rules/06_projects/MD303_missing_file.md.expected

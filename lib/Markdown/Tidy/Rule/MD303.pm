@@ -36,7 +36,7 @@ sub check {
     for (my $i = 0; $i < @$lines; $i++) {
         my $cur_line_no = $i + 1;
         my $raw_line = $lines->[$i];
-        if ($doc->is_fenced_line($cur_line_no)) {
+        if ($doc->is_fenced_line($cur_line_no) || $doc->is_literal_line($cur_line_no)) {
             next;
         }
         my ($raw) = ($raw_line =~ /\A(.*?)(\r\n|\r|\n)?\z/s);
@@ -67,7 +67,8 @@ sub check {
 
     for (my $i = 0; $i < @$lines; $i++) {
         my $line_no = $i + 1;
-        next if $doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no);
+        next if $doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no)
+            || $doc->is_literal_line($line_no);
 
         my ($raw) = ($lines->[$i] =~ /\A(.*?)(\r\n|\r|\n)?\z/s);
         my $str = eval { decode('UTF-8', $raw, FB_CROAK) } // $raw;
@@ -205,12 +206,12 @@ test produces a missing-target finding, including when access restrictions
 prevent the target from being found. The rule does not read target contents
 or check fragments; MD305 handles heading anchors separately.
 
-Recognized fenced-code lines are skipped, and inline-link destinations inside
-recognized code spans are ignored. Reference collection is line-based and
-does not exclude inline code spans. A backslash-escaped square bracket does
-not delimit a link. There is no separate exclusion for indented code or front
-matter in this rule. No network requests are made, and target files are never
-changed.
+Fenced code, indented code and HTML blocks, including comments, are skipped:
+they contain no links, references or reference definitions. Links and references
+inside recognized code spans are ignored. Reference collection is line-based. A
+backslash-escaped square bracket does not delimit a link. There is no separate
+exclusion for front matter in this rule. No network requests are made, and
+target files are never changed.
 
 =head1 METHODS
 
