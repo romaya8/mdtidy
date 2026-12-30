@@ -1,8 +1,6 @@
 package Markdown::Tidy::Rule::MD033;
 use Moose;
 use namespace::autoclean;
-use Encode qw(decode encode FB_CROAK);
-use Markdown::Tidy::Util::Bytes;
 use Markdown::Tidy::Util::Span;
 extends 'Markdown::Tidy::Rule';
 
@@ -26,27 +24,20 @@ sub check {
     my @allowed_list = ref($allowed_param) eq 'ARRAY' ? @$allowed_param : split(/\s*,\s*/, $allowed_param);
     my %allowed = map { lc($_) => 1 } @allowed_list;
 
-    my $lines = Markdown::Tidy::Util::Bytes::lines($doc->bytes);
+    # A tag takes its backticks before code does, so no tag contains a code span.
+    # Fill code with a character that the tag pattern excludes.
+    my $lines = Markdown::Tidy::Util::Span::masked_code_lines($doc, "\0");
     my @diagnostics;
     my $line_no = 0;
-    my $line_start_byte = 0;
 
-    for my $raw_line (@$lines) {
+    for my $str (@$lines) {
         $line_no++;
-        my $line_len = length($raw_line);
-
-        if (($doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no))) {
-            $line_start_byte += $line_len;
-            next;
-        }
-
-        my ($raw) = ($raw_line =~ /\A(.*?)(\r\n|\r|\n)?\z/s);
-        my $str = eval { decode('UTF-8', $raw, FB_CROAK) } // $raw;
+        next if $doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no);
 
         # Mask HTML comments <!-- ... -->
         $str =~ s/<!--.*?-->/' ' x length($&) /ge;
 
-        while ($str =~ /(<\/?([a-zA-Z][a-zA-Z0-9-]*)(?:\s+[^>]*?)?\/?>)/g) {
+        while ($str =~ /(<\/?([a-zA-Z][a-zA-Z0-9-]*)(?:\s+[^>\0]*?)?\/?>)/g) {
             my $tag_match = $1;
             my $tag_name = lc($2);
             my $char_col = $-[0];
@@ -60,25 +51,18 @@ sub check {
                 next;
             }
 
-            my $match_prefix_bytes = length(encode('UTF-8', substr($str, 0, $char_col)));
-            my $match_byte = $line_start_byte + $match_prefix_bytes;
-
-            if (!Markdown::Tidy::Util::Span::is_in_code_span($doc, $match_byte)) {
-                push @diagnostics, {
-                    rule       => 'MD033',
-                    line       => $line_no,
-                    column     => $char_col + 1,
-                    policy     => $self->default_policy,
-                    message    => 'Inline HTML',
-                    correction => {
-                        status  => 'not-requested',
-                        message => undef,
-                    },
-                };
-            }
+            push @diagnostics, {
+                rule       => 'MD033',
+                line       => $line_no,
+                column     => $char_col + 1,
+                policy     => $self->default_policy,
+                message    => 'Inline HTML',
+                correction => {
+                    status  => 'not-requested',
+                    message => undef,
+                },
+            };
         }
-
-        $line_start_byte += $line_len;
     }
 
     return \@diagnostics;

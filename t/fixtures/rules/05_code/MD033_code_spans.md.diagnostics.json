@@ -1,0 +1,150 @@
+{
+   "check" : [
+      {
+         "column" : 14,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 21,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 23,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 42,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 14,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 5,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 21,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 5,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 23,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 7,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 42,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 7,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 14,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 21,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 5,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 23,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      },
+      {
+         "column" : 42,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Inline HTML",
+         "policy" : "error",
+         "rule" : "MD033"
+      }
+   ]
+}

@@ -34,7 +34,13 @@ sub check {
         my $inner_bytes = substr($raw, $opener_len, length($raw) - 2 * $opener_len);
         my $inner = eval { decode('UTF-8', $inner_bytes, FB_CROAK) } // $inner_bytes;
 
-        if ($inner =~ /(^\s[^`]|[^`]\s$)/) {
+        # Code that starts or ends with a backtick needs one space on each side;
+        # CommonMark removes this pair, so only further spaces are wrong.
+        my $has_spaces = $inner =~ /\A (?:`.*|.*`) \z/s
+            ? $inner =~ /\A \s|\s \z/
+            : $inner =~ /\A\s[^`]|[^`]\s\z/;
+
+        if ($has_spaces) {
             push @diagnostics, {
                 rule       => 'MD038',
                 line       => $cs->{line},
@@ -88,8 +94,10 @@ Markdown::Tidy::Rule::MD038 - Spaces inside code span elements
 =head1 DESCRIPTION
 
 Detects leading or trailing whitespace inside a recognized code span when
-the adjacent inner character is not a backtick. Spans containing LF are skipped,
-as are indented code and HTML blocks.
+the adjacent inner character is not a backtick. Code that starts or ends with a
+backtick needs a space on both sides, as in C<`` $` ``>; this pair is accepted,
+further spaces are reported. Spans containing LF are skipped, as are indented
+code and HTML blocks.
 Automatic correction is unavailable because whitespace may be code content.
 
 =head1 SEE ALSO

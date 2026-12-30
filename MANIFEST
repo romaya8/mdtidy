@@ -647,6 +647,10 @@ t/fixtures/rules/03_lists/MD032_thematic_break.md
 t/fixtures/rules/03_lists/MD032_thematic_break.md.diagnostics.json
 t/fixtures/rules/03_lists/MD032_thematic_break.md.expected
 t/fixtures/rules/03_lists/MD032_thematic_break.md.options
+t/fixtures/rules/04_links_spans/MD011_code_spans.md
+t/fixtures/rules/04_links_spans/MD011_code_spans.md.diagnostics.json
+t/fixtures/rules/04_links_spans/MD011_code_spans.md.expected
+t/fixtures/rules/04_links_spans/MD011_code_spans.md.options
 t/fixtures/rules/04_links_spans/MD011_reversed_link.md
 t/fixtures/rules/04_links_spans/MD011_reversed_link.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD011_reversed_link.md.expected
@@ -731,6 +735,10 @@ t/fixtures/rules/04_links_spans/MD037_spaces_in_emphasis.md
 t/fixtures/rules/04_links_spans/MD037_spaces_in_emphasis.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD037_spaces_in_emphasis.md.expected
 t/fixtures/rules/04_links_spans/MD037_spaces_in_emphasis.md.options
+t/fixtures/rules/04_links_spans/MD038_backtick_padding.md
+t/fixtures/rules/04_links_spans/MD038_backtick_padding.md.diagnostics.json
+t/fixtures/rules/04_links_spans/MD038_backtick_padding.md.expected
+t/fixtures/rules/04_links_spans/MD038_backtick_padding.md.options
 t/fixtures/rules/04_links_spans/MD038_cr_line_endings.md
 t/fixtures/rules/04_links_spans/MD038_cr_line_endings.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD038_cr_line_endings.md.expected
@@ -915,6 +923,10 @@ t/fixtures/rules/05_code/MD033_allowed.md
 t/fixtures/rules/05_code/MD033_allowed.md.diagnostics.json
 t/fixtures/rules/05_code/MD033_allowed.md.expected
 t/fixtures/rules/05_code/MD033_allowed.md.options
+t/fixtures/rules/05_code/MD033_code_spans.md
+t/fixtures/rules/05_code/MD033_code_spans.md.diagnostics.json
+t/fixtures/rules/05_code/MD033_code_spans.md.expected
+t/fixtures/rules/05_code/MD033_code_spans.md.options
 t/fixtures/rules/05_code/MD033_inline_html.md
 t/fixtures/rules/05_code/MD033_inline_html.md.diagnostics.json
 t/fixtures/rules/05_code/MD033_inline_html.md.expected
@@ -975,6 +987,10 @@ t/fixtures/rules/06_projects/MD302_warn.md
 t/fixtures/rules/06_projects/MD302_warn.md.diagnostics.json
 t/fixtures/rules/06_projects/MD302_warn.md.expected
 t/fixtures/rules/06_projects/MD302_warn.md.options
+t/fixtures/rules/06_projects/MD303_MD305_code_spans.md
+t/fixtures/rules/06_projects/MD303_MD305_code_spans.md.diagnostics.json
+t/fixtures/rules/06_projects/MD303_MD305_code_spans.md.expected
+t/fixtures/rules/06_projects/MD303_MD305_code_spans.md.options
 t/fixtures/rules/06_projects/MD303_MD305_escaped_brackets.md
 t/fixtures/rules/06_projects/MD303_MD305_escaped_brackets.md.diagnostics.json
 t/fixtures/rules/06_projects/MD303_MD305_escaped_brackets.md.expected

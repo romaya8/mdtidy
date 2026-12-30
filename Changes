@@ -50,6 +50,12 @@ Unreleased
       "[a\]b](cde)", is now checked
     - MD305: with the same destination twice on a line, each finding has its
       own column
+    - MD011, MD303, MD305: brackets inside a code span, as in "(`(c d)[3]`)" or
+      "`a[` or b](c)", are no longer read as part of a link; a link with a
+      bracket in the code of its label, such as "[`a]b`](cde)", is now checked
+    - MD033: "<b" before a code span with ">" in it is no longer taken for a tag
+    - MD038: the space on both sides that code needs when it starts or ends with
+      a backtick, as in "`` $` ``", is no longer reported
     - README and Markdown::Tidy POD: "See also" lists similar projects
     - POD: every public method of Block, Document, Edit, Edits, Rules and
       Role::Base has its own entry

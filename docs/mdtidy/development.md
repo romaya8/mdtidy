@@ -100,6 +100,10 @@ Both are skipped without `pandoc`.
 heading, indented code, raw HTML and so on. Use it, or `is_literal_line`, in
 rules instead of guessing from the line before.
 
+Match a link or tag pattern on the lines of
+`Markdown::Tidy::Util::Span::masked_code_lines`, which keep all columns. Asking
+`is_in_code_span` for the start of a match misses code that begins after it.
+
 The distribution version comes from `lib/Markdown/Tidy.pm`. Runtime dependency
 minimums include IO::Any 0.09, Moose 2.4000, and
 Module::Loader 0.05. No Perl minimum is declared directly; dependencies may

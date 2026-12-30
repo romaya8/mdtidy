@@ -1,7 +1,7 @@
 package Markdown::Tidy::Rule::MD303;
 use Moose;
 use namespace::autoclean;
-use Encode qw(decode encode FB_CROAK);
+use Encode qw(decode FB_CROAK);
 use Path::Tiny qw(path);
 use URI::Escape qw(uri_unescape);
 use Markdown::Tidy::Util::Bytes;
@@ -27,9 +27,8 @@ sub check {
     my $base_dir = path($doc->source_dir);
 
     my $lines = Markdown::Tidy::Util::Bytes::lines($doc->bytes);
+    my $code_masked = Markdown::Tidy::Util::Span::masked_code_lines($doc, 'x', $lines);
     my @diagnostics;
-    my $line_no = 0;
-    my $line_start_byte = 0;
 
     my %ref_defs;
     my %used_refs;
@@ -55,7 +54,7 @@ sub check {
         }
 
         next if $doc->is_protected_line($cur_line_no);
-        my $links = Markdown::Tidy::Util::Span::mask_escaped_brackets($str);
+        my $links = Markdown::Tidy::Util::Span::mask_escaped_brackets($code_masked->[$i]);
         while ($links =~ /!?\[(?:[^\]]*)\]\[([^\]]*)\]/g) {
             my $label = substr($str, $-[1], $+[1] - $-[1]);
             $used_refs{lc($label)} = 1 if length($label);
@@ -67,43 +66,31 @@ sub check {
     }
 
     for (my $i = 0; $i < @$lines; $i++) {
-        $line_no = $i + 1;
-        my $raw_line = $lines->[$i];
-        my $line_len = length($raw_line);
+        my $line_no = $i + 1;
+        next if $doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no);
 
-        if (($doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no))) {
-            $line_start_byte += $line_len;
-            next;
-        }
-
-        my ($raw) = ($raw_line =~ /\A(.*?)(\r\n|\r|\n)?\z/s);
+        my ($raw) = ($lines->[$i] =~ /\A(.*?)(\r\n|\r|\n)?\z/s);
         my $str = eval { decode('UTF-8', $raw, FB_CROAK) } // $raw;
 
-        my $links = Markdown::Tidy::Util::Span::mask_escaped_brackets($str);
+        my $links = Markdown::Tidy::Util::Span::mask_escaped_brackets($code_masked->[$i]);
         while ($links =~ /!?\[(?:[^\]]*)\]\(([^)\s]+)(?:\s+[^)]*)?\)/g) {
             my $dest = substr($str, $-[1], $+[1] - $-[1]);
             my $dest_char_col = $-[1];
-            my $match_prefix_bytes = length(encode('UTF-8', substr($str, 0, $dest_char_col)));
-            my $match_byte = $line_start_byte + $match_prefix_bytes;
 
-            if (!Markdown::Tidy::Util::Span::is_in_code_span($doc, $match_byte)) {
-                if ($self->_is_missing_target($dest, $base_dir)) {
-                    push @diagnostics, {
-                        rule       => 'MD303',
-                        line       => $line_no,
-                        column     => $dest_char_col + 1,
-                        policy     => $self->default_policy,
-                        message    => 'Missing referenced file',
-                        correction => {
-                            status  => 'not-requested',
-                            message => undef,
-                        },
-                    };
-                }
+            if ($self->_is_missing_target($dest, $base_dir)) {
+                push @diagnostics, {
+                    rule       => 'MD303',
+                    line       => $line_no,
+                    column     => $dest_char_col + 1,
+                    policy     => $self->default_policy,
+                    message    => 'Missing referenced file',
+                    correction => {
+                        status  => 'not-requested',
+                        message => undef,
+                    },
+                };
             }
         }
-
-        $line_start_byte += $line_len;
     }
 
     for my $label (sort keys %used_refs) {
@@ -189,7 +176,8 @@ Check local destinations in Markdown inline links, images, and used
 reference definitions. The default policy is C<error>. A missing target produces
 a diagnostic at its destination. Used reference labels are compared
 case-insensitively, and each used definition is checked once. Undefined labels
-and unused definitions produce no finding.
+and unused definitions produce no finding. Brackets inside code spans are not
+read as links.
 
 Relative destinations use the document's stable source directory, regardless
 of the output location. If no source directory is known, the entire check is

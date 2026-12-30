@@ -37,6 +37,7 @@ sub check {
     my $doc = $args{document};
 
     my $lines = Markdown::Tidy::Util::Bytes::lines($doc->bytes);
+    my $code_masked = Markdown::Tidy::Util::Span::masked_code_lines($doc, 'x', $lines);
     my @diagnostics;
 
     my $current_anchors = $self->_document_anchors($doc);
@@ -67,7 +68,7 @@ sub check {
 
         # Track used reference links (excluding images ![...])
         next if $doc->is_protected_line($cur_line_no);
-        my $links = Markdown::Tidy::Util::Span::mask_escaped_brackets($str);
+        my $links = Markdown::Tidy::Util::Span::mask_escaped_brackets($code_masked->[$i]);
         while ($links =~ /(?<!\!)\[(?:[^\]]*)\]\[([^\]]*)\]/g) {
             my $label = substr($str, $-[1], $+[1] - $-[1]);
             $used_refs{lc($label)} = 1 if length($label);
@@ -217,7 +218,7 @@ sub check {
         my $str = eval { decode('UTF-8', $copy, FB_CROAK) } // $raw;
 
         # Match inline links: [text](dest) not preceded by !
-        my $links = Markdown::Tidy::Util::Span::mask_escaped_brackets($str);
+        my $links = Markdown::Tidy::Util::Span::mask_escaped_brackets($code_masked->[$i]);
         while ($links =~ /(?<!\!)\[(?:[^\]]*)\]\(([^)]+)\)/g) {
             my $raw_dest = substr($str, $-[1], $+[1] - $-[1]);
             my $col = $-[1] + 1;
@@ -283,7 +284,7 @@ source pathname:
 Check nonempty fragments in Markdown inline and reference-style links to
 local heading anchors. The default policy is C<off>; enabling the rule selects
 the heading-ID convention below. Renderer-specific IDs may differ. The rule
-has no parameters.
+has no parameters. Brackets inside code spans are not read as links.
 
 Fragment-only links use the current document revision, including for stdin or
 scalar content. Links with a target pathname require a known source directory;

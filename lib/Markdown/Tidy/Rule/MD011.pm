@@ -1,8 +1,6 @@
 package Markdown::Tidy::Rule::MD011;
 use Moose;
 use namespace::autoclean;
-use Encode qw(decode encode FB_CROAK);
-use Markdown::Tidy::Util::Bytes;
 use Markdown::Tidy::Util::Span;
 extends 'Markdown::Tidy::Rule';
 
@@ -21,45 +19,29 @@ sub metadata {
 sub check {
     my ($self, %args) = @_;
     my $doc = $args{document};
-    my $lines = Markdown::Tidy::Util::Bytes::lines($doc->bytes);
+    # A link bracket is never inside code, but its text or destination can be.
+    my $lines = Markdown::Tidy::Util::Span::masked_code_lines($doc, 'x');
 
     my @diagnostics;
     my $line_no = 0;
-    my $line_start_byte = 0;
 
-    for my $line (@$lines) {
+    for my $str (@$lines) {
         $line_no++;
-        my $line_len = length($line);
-
-        if (($doc->is_protected_line($line_no) || Markdown::Tidy::Util::Span::is_fenced_line($doc, $line_no))) {
-            $line_start_byte += $line_len;
-            next;
-        }
-
-        my ($raw) = ($line =~ /\A(.*?)(\r\n|\r|\n)?\z/s);
-        my $str = eval { decode('UTF-8', $raw, FB_CROAK) } // $raw;
+        next if $doc->is_protected_line($line_no) || Markdown::Tidy::Util::Span::is_fenced_line($doc, $line_no);
 
         while ($str =~ /\([^)\n]+\)\[[^\]\^\n]+\]/g) {
-            my $char_col = $-[0];
-            my $match_prefix_bytes = length(encode('UTF-8', substr($str, 0, $char_col)));
-            my $match_byte = $line_start_byte + $match_prefix_bytes;
-
-            if (!Markdown::Tidy::Util::Span::is_in_code_span($doc, $match_byte)) {
-                push @diagnostics, {
-                    rule       => 'MD011',
-                    line       => $line_no,
-                    column     => $char_col + 1,
-                    policy     => $self->default_policy,
-                    message    => 'Reversed link syntax',
-                    correction => {
-                        status  => 'not-requested',
-                        message => undef,
-                    },
-                };
-            }
+            push @diagnostics, {
+                rule       => 'MD011',
+                line       => $line_no,
+                column     => $-[0] + 1,
+                policy     => $self->default_policy,
+                message    => 'Reversed link syntax',
+                correction => {
+                    status  => 'not-requested',
+                    message => undef,
+                },
+            };
         }
-
-        $line_start_byte += $line_len;
     }
 
     return \@diagnostics;
@@ -101,8 +83,9 @@ Markdown::Tidy::Rule::MD011 - Reversed link syntax
 =head1 DESCRIPTION
 
 Detects likely reversed links written as C<(text)[destination]>, including
-C<(https://example.com)[example]>. Recognized fenced-code lines and matches
-starting inside recognized code spans are ignored. Automatic correction is
+C<(https://example.com)[example]>. Recognized fenced-code lines are ignored, and
+so are parentheses and brackets inside recognized code spans: C<(`(c d)[3]`)> is
+no link, C<(`text`)[destination]> is a reversed one. Automatic correction is
 unavailable because the intended text and destination require review.
 
 =head1 SEE ALSO

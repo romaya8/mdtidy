@@ -1,0 +1,183 @@
+{
+   "check" : [
+      {
+         "column" : 16,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Reversed link syntax",
+         "policy" : "error",
+         "rule" : "MD011"
+      },
+      {
+         "column" : 21,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Reversed link syntax",
+         "policy" : "error",
+         "rule" : "MD011"
+      },
+      {
+         "column" : 39,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Reversed link syntax",
+         "policy" : "error",
+         "rule" : "MD011"
+      },
+      {
+         "column" : 57,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Reversed link syntax",
+         "policy" : "error",
+         "rule" : "MD011"
+      },
+      {
+         "column" : 10,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Reversed link syntax",
+         "policy" : "error",
+         "rule" : "MD011"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 16,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 7,
+         "message" : "Reversed link syntax",
+         "policy" : "error",
+         "rule" : "MD011"
+      },
+      {
+         "column" : 21,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 9,
+         "message" : "Reversed link syntax",
+         "policy" : "error",
+         "rule" : "MD011"
+      },
+      {
+         "column" : 39,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 9,
+         "message" : "Reversed link syntax",
+         "policy" : "error",
+         "rule" : "MD011"
+      },
+      {
+         "column" : 57,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 9,
+         "message" : "Reversed link syntax",
+         "policy" : "error",
+         "rule" : "MD011"
+      },
+      {
+         "column" : 10,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 11,
+         "message" : "Reversed link syntax",
+         "policy" : "error",
+         "rule" : "MD011"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 16,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Reversed link syntax",
+         "policy" : "error",
+         "rule" : "MD011"
+      },
+      {
+         "column" : 21,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Reversed link syntax",
+         "policy" : "error",
+         "rule" : "MD011"
+      },
+      {
+         "column" : 39,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Reversed link syntax",
+         "policy" : "error",
+         "rule" : "MD011"
+      },
+      {
+         "column" : 57,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Reversed link syntax",
+         "policy" : "error",
+         "rule" : "MD011"
+      },
+      {
+         "column" : 10,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Reversed link syntax",
+         "policy" : "error",
+         "rule" : "MD011"
+      }
+   ]
+}
