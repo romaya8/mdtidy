@@ -6,28 +6,6 @@
             "message" : null,
             "status" : "not-requested"
          },
-         "line" : 4,
-         "message" : "Ordered list item prefix (expected 1., got 2.)",
-         "policy" : "fix",
-         "rule" : "MD029"
-      },
-      {
-         "column" : 1,
-         "correction" : {
-            "message" : null,
-            "status" : "not-requested"
-         },
-         "line" : 10,
-         "message" : "Ordered list item prefix (expected 1., got 2.)",
-         "policy" : "fix",
-         "rule" : "MD029"
-      },
-      {
-         "column" : 1,
-         "correction" : {
-            "message" : null,
-            "status" : "not-requested"
-         },
          "line" : 16,
          "message" : "Ordered list item prefix (expected 1., got 2.)",
          "policy" : "fix",
@@ -51,28 +29,6 @@
             "message" : "List context is outside the supported plain flat-list prefix.",
             "status" : "unavailable"
          },
-         "line" : 4,
-         "message" : "Ordered list item prefix (expected 1., got 2.)",
-         "policy" : "fix",
-         "rule" : "MD029"
-      },
-      {
-         "column" : 1,
-         "correction" : {
-            "message" : "List context is outside the supported plain flat-list prefix.",
-            "status" : "unavailable"
-         },
-         "line" : 10,
-         "message" : "Ordered list item prefix (expected 1., got 2.)",
-         "policy" : "fix",
-         "rule" : "MD029"
-      },
-      {
-         "column" : 1,
-         "correction" : {
-            "message" : "List context is outside the supported plain flat-list prefix.",
-            "status" : "unavailable"
-         },
          "line" : 16,
          "message" : "Ordered list item prefix (expected 1., got 2.)",
          "policy" : "fix",
@@ -80,28 +36,6 @@
       }
    ],
    "tidy_before" : [
-      {
-         "column" : 1,
-         "correction" : {
-            "message" : null,
-            "status" : "not-requested"
-         },
-         "line" : 4,
-         "message" : "Ordered list item prefix (expected 1., got 2.)",
-         "policy" : "fix",
-         "rule" : "MD029"
-      },
-      {
-         "column" : 1,
-         "correction" : {
-            "message" : null,
-            "status" : "not-requested"
-         },
-         "line" : 10,
-         "message" : "Ordered list item prefix (expected 1., got 2.)",
-         "policy" : "fix",
-         "rule" : "MD029"
-      },
       {
          "column" : 1,
          "correction" : {

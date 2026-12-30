@@ -67,6 +67,12 @@ sub _protected_index {
         }
     );
 }
+sub line_kind {
+    my ($self, $line) = @_;
+    return if $line < 1;
+    return $self->_views->{line_kinds}[$line - 1];
+}
+sub is_literal_line {(($_[0]->line_kind($_[1]) // '') =~ /\A(?:html|code)\z/) ? 1 : 0}
 sub can_edit {
     my ($self, $edit) = @_;
     return $self->can_replace($edit->start_byte, $edit->end_byte, $edit->replacement);
@@ -279,6 +285,41 @@ asking for every line stays cheap.
 
 Return 1 if a nonempty half-open byte span overlaps protected bytes, otherwise
 0.
+
+=head2 line_kind($line)
+
+Return what a physical line is inside its lists and blockquotes, or C<undef>
+for a line that does not exist:
+
+=over 4
+
+=item C<paragraph>, C<continuation>
+
+The first or a further line of a paragraph. Tables and link reference
+definitions count as paragraphs.
+
+=item C<heading>, C<underline>
+
+An ATX heading, or the underline of a Setext heading. The text of a Setext
+heading has the kind C<paragraph> or C<continuation>.
+
+=item C<html>, C<code>
+
+A line of an HTML block or of indented code.
+
+=item C<break>, C<blank>, C<fence>, C<protected>
+
+A thematic break, a blank line or an empty list item, a line of a fenced code
+block including its fences, or a line of a protected region.
+
+=back
+
+Lines of front matter have a kind too, but it means nothing.
+
+=head2 is_literal_line($line)
+
+Return 1 for a line of an HTML block or of indented code, otherwise 0. Its text
+is not Markdown, so a rule must not report or change Markdown syntax in it.
 
 =head2 can_edit($edit), can_replace($start, $end, $replacement)
 

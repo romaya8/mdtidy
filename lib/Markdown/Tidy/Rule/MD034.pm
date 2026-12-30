@@ -36,7 +36,8 @@ sub check {
 
     for my $str (@$lines) {
         $line_no++;
-        if ($line_no <= $fm_end_line || ($doc->is_protected_line($line_no) || Markdown::Tidy::Util::Span::is_fenced_line($doc, $line_no))) {
+        if ($line_no <= $fm_end_line || ($doc->is_protected_line($line_no) || Markdown::Tidy::Util::Span::is_fenced_line($doc, $line_no))
+            || $doc->is_literal_line($line_no)) {
             next;
         }
 
@@ -117,8 +118,8 @@ Markdown::Tidy::Rule::MD034 - Bare URL used
 
 =head1 DESCRIPTION
 
-Detects bare C<http://> and C<https://> URLs outside recognized fences
-and initial YAML front matter. The check skips URLs inside recognized
+Detects bare C<http://> and C<https://> URLs outside recognized fences,
+indented code, HTML blocks, and initial YAML front matter. The check skips URLs inside recognized
 inline code spans, including spans that continue across physical lines in
 a paragraph. It also skips recognized Markdown links with single-line labels,
 reference definitions, autolinks, and HTML tags. For recognized links with

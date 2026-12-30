@@ -26,7 +26,8 @@ sub check {
     my $line_no = 0;
     for my $line (@$lines) {
         $line_no++;
-        next if ($doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no));
+        next if $doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no)
+            || $doc->is_literal_line($line_no);
 
         (my $text = $line) =~ s/(?:\r\n|\r|\n)\z//;
         if ($text =~ /\A( {0,3})(#{1,6})(?!#)([ \t]*)(.*?)([ \t]*)((?<![\\#])#+)([ \t]*)\z/) {
@@ -61,7 +62,8 @@ sub tidy {
     for my $line (@$lines) {
         $line_no++;
         my $len = length($line);
-        if (($doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no))) {
+        if ($doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no)
+            || $doc->is_literal_line($line_no)) {
             $offset += $len;
             next;
         }
@@ -136,7 +138,7 @@ Report closed ATX headings that lack whitespace after their opening hash
 sequence, such as C<#Heading#>. Only lines with zero to three leading spaces, one
 to six opening hash characters, heading text, and one or more closing hash
 characters optionally followed by whitespace are checked. Lines inside fenced
-code blocks are ignored.
+code blocks and HTML blocks are ignored.
 
 When the opening hashes are followed by whitespace, the line is already a
 CommonMark heading, and trailing hashes without a preceding space belong to the

@@ -46,7 +46,7 @@ sub _find_violations {
         $offset += length($line);
     }
 
-    my (@violations, @items, $html, $prev);
+    my (@violations, @items, $prev);
     for my $i (0 .. $#$raw_lines) {
         my $line_no = $i + 1;
         if (   $line_no <= $fm_end_line
@@ -58,12 +58,11 @@ sub _find_violations {
         }
         (my $text = $raw_lines->[$i]) =~ s/(?:\r\n|\r|\n)\z//;
         if ($text =~ /\A[ \t]*\z/) {
-            undef $html if $html && $html ne '-->';
             $prev = {blank => 1};
             next;
         }
-        if ($html) {
-            undef $html if $html eq '-->' && index($text, '-->') >= 0;
+        my $kind = $doc->line_kind($line_no);
+        if ($kind eq 'html') {
             $prev = undef;
             next;
         }
@@ -84,20 +83,12 @@ sub _find_violations {
             $prev = undef;
             next;
         }
-        if ($rel < 4 && $rest =~ /\A<(!--|[A-Za-z\/!?])/) {
-            # Comments end at -->, even on the opening line; other blocks at a blank line.
-            if ($1 ne '!--') {$html = 'blank'}
-            elsif (index($rest, '-->') < 0) {$html = '-->'}
-            $prev = undef;
-            next;
-        }
-
         if ($rest =~ /\A#{1,6}(?:[ \t]|\z)/) {
             $self->_violation(\@violations, $current, \@line_offsets) if $rel > 0 && $rel < 4;
             $prev = undef;
             next;
         }
-        if ($prev && !$prev->{blank} && $rest =~ /\A(?:=+|-+)[ \t]*\z/ && $rel < 4) {
+        if ($prev && !$prev->{blank} && $kind eq 'underline' && $rest =~ /\A(?:=+|-+)[ \t]*\z/ && $rel < 4) {
             $self->_violation(\@violations, $prev, \@line_offsets) if $prev->{rel} > 0;
             $self->_violation(\@violations, $current, \@line_offsets) if $rel > 0;
             $prev = undef;
@@ -210,7 +201,7 @@ Indentation is measured relative to the enclosing list item, so a heading
 aligned with its item's content is correctly placed. Tabs advance to the next
 multiple of four columns. Four or more relative columns make an indented code
 block or a paragraph continuation, not a heading, and are not reported. HTML
-blocks end at a blank line; HTML comments end at C<< --> >>.
+blocks are recognized by L<Markdown::Tidy::Document/line_kind($line)>.
 
 =head1 RULE METADATA
 

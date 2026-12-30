@@ -1,0 +1,82 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Multiple spaces after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD019"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Multiple top level headers in the same document.",
+         "policy" : "error",
+         "rule" : "MD025"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -15,6 +15,6 @@\n #  raw\n </div>\n \n-#  Fixed heading\n+# Fixed heading\n \n     #  indented code\n",
+      "edit_log" : [
+         {
+            "end_byte" : 126,
+            "reason" : "multiple spaces after hash on atx style header",
+            "replacement" : " ",
+            "revision" : 0,
+            "rule_id" : "MD019",
+            "start_byte" : 124
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 18,
+         "message" : "Multiple top level headers in the same document.",
+         "policy" : "error",
+         "rule" : "MD025"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Multiple spaces after hash on atx style header.",
+         "policy" : "fix",
+         "rule" : "MD019"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Multiple top level headers in the same document.",
+         "policy" : "error",
+         "rule" : "MD025"
+      }
+   ]
+}

@@ -44,7 +44,7 @@ sub scan_list_items {
             next;
         }
 
-        if ($line_no <= $fm_end_line || $doc->is_fenced_line($line_no)) {
+        if ($line_no <= $fm_end_line || $doc->is_fenced_line($line_no) || $doc->is_literal_line($line_no)) {
             $offset += $len;
             $prev_line_has_text = 0;
             $prev_blank_line = 0;
@@ -184,8 +184,8 @@ Markdown::Tidy::Util::List - List item scanner and nesting level analyzer
 =head1 DESCRIPTION
 
 C<Markdown::Tidy::Util::List> scans a L<Markdown::Tidy::Document> for ordered and
-unordered list items. It skips front matter, fenced code blocks, thematic
-breaks, and Setext heading underlines, and tracks list nesting levels and
+unordered list items. It skips front matter, fenced and indented code,
+HTML blocks, thematic breaks, and Setext heading underlines, and tracks list nesting levels and
 blockquote prefixes.
 
 After a blank line, a change between ordered and unordered markers can start a

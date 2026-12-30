@@ -91,8 +91,14 @@ prove -lv xt/release/rule-coverage.t
 `xt/author/emphasis-pandoc.t` generates lines of emphasis and list markers and
 checks that MD036 and MD037 do not report a line that `pandoc` reads as a list
 item or a thematic break. It also checks which lines directly before the
-emphasis, such as a heading, make MD036 report it. It is skipped without
-`pandoc`.
+emphasis, such as a heading, make MD036 report it.
+`xt/author/headings-pandoc.t` compares the headings found after every
+combination of two lines, such as a list item and an HTML tag, with `pandoc`.
+Both are skipped without `pandoc`.
+
+`Markdown::Tidy::Document::line_kind` tells what a line is: paragraph text, a
+heading, indented code, raw HTML and so on. Use it, or `is_literal_line`, in
+rules instead of guessing from the line before.
 
 The distribution version comes from `lib/Markdown/Tidy.pm`. Runtime dependency
 minimums include IO::Any 0.09, Moose 2.4000, and

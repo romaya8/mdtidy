@@ -92,11 +92,51 @@ sub _fence_opener {
     return ($run, $info);
 }
 
+# How the HTML block that starts at this line ends: 'blank' for a blank line,
+# otherwise a pattern found in its last line. These are the seven kinds of
+# CommonMark; the last one cannot interrupt a paragraph.
+my $HTML_BLOCK_TAG = join '|', qw(address article aside base basefont blockquote body caption
+    center col colgroup dd details dialog dir div dl dt fieldset figcaption figure footer form
+    frame frameset h1 h2 h3 h4 h5 h6 head header hr html iframe legend li link main menu menuitem
+    nav noframes ol optgroup option p param search section summary table tbody td tfoot th thead
+    title tr track ul);
+my $HTML_ATTRIBUTE = qr/ +[A-Za-z_:][A-Za-z0-9_.:-]*(?: *= *(?:[^ "'=<>`]+|'[^']*'|"[^"]*"))?/;
+
+sub _html_block_end {
+    my ($text, $paragraph) = @_;
+    return unless $text =~ s/\A {0,3}(?=<)//;
+    return qr{</(?:pre|script|style|textarea)>}i
+        if $text =~ /\A<(?:pre|script|style|textarea)(?:[ >]|\z)/i;
+    return qr/-->/    if $text =~ /\A<!--/;
+    return qr/\?>/    if $text =~ /\A<\?/;
+    return qr/\]\]>/  if $text =~ /\A<!\[CDATA\[/;
+    return qr/>/      if $text =~ /\A<![A-Za-z]/;
+    return 'blank'    if $text =~ m{\A</?(?:$HTML_BLOCK_TAG)(?: |/?>|\z)}i;
+    return 'blank'    if !$paragraph
+        && $text =~ m{\A<(?:[A-Za-z][A-Za-z0-9-]*$HTML_ATTRIBUTE* */?|/[A-Za-z][A-Za-z0-9-]* *)> *\z};
+    return;
+}
+
+# Kind of a line outside fences and HTML blocks, from its text inside the
+# containers and whether it continues a paragraph.
+sub _line_kind {
+    my ($text, $prior_paragraph, $paragraph) = @_;
+    return 'blank'     if $text !~ /\S/;
+    return 'underline' if $prior_paragraph && $text =~ /\A {0,3}(?:=+|-+) *\z/;
+    return 'break'     if _thematic_break($text);
+    return 'heading'   if $text =~ /\A {0,3}\#{1,6}(?: |\z)/;
+    return 'code'      if !$prior_paragraph && $text =~ /\A {4}/;
+    return $prior_paragraph && $paragraph ? 'continuation' : 'paragraph';
+}
+
+# $continuation is 'lazy' for a line without the prefixes of its containers,
+# which cannot be a heading underline.
 sub _paragraph_text {
     my ($text, $continuation) = @_;
     return 0 if !$continuation && $text =~ /\A {4}/;
     if ($continuation) {
-        return 0 if $text =~ /\A {0,3}(?:=+|-+) *\z/;
+        return $continuation eq 'lazy' && !_thematic_break($text) ? 1 : 0
+            if $text =~ /\A {0,3}(?:=+|-+) *\z/;
         return 1 if $text =~ /\A {0,3}(?:[+*]|[0-9]{1,9}[.)]) *\z/;
         return 1 if $text =~ /\A {0,3}([0-9]{1,9})[.)] +\S/ && 0 + $1 != 1;
     }
@@ -141,7 +181,14 @@ sub analyze {
     # continuations. Standalone eligible lines get their own ranges.
     my (@offsets, @fences, @inline_regions, @stack, %empty_items);
     my ($offset, $active, $paragraph) = (0, undef, 0);
+    # $html is the open HTML block: how it ends and its number of containers.
+    my (@line_kinds, $html);
     for my $i (0 .. $#$lines) {
+        # Front matter opens neither a container nor a paragraph of the body.
+        if ($fm_end && $i == $fm_end && !$active) {
+            (@stack, %empty_items) = ();
+            ($paragraph, $html) = (0, undef);
+        }
         push @offsets, $offset;
         my $end = $offset + length($lines->[$i]);
         (my $raw = $lines->[$i]) =~ s/(?:\r\n|\r|\n)\z//;
@@ -149,6 +196,7 @@ sub analyze {
             : $raw =~ /\A {0,3}\Q$finish\E[ \t]*\z/ ? 'end' : '';
         $kind = '' if $args{ignore_protection};
         if ($region) {
+            $line_kinds[$i] = 'protected';
             if ($kind eq 'start') {
                 ++$depth;
                 push @protection_errors, {kind => 'nested-start', line => $i + 1};
@@ -165,6 +213,7 @@ sub analyze {
         my ($continued, $matched) = _continue($text, \@stack, \%empty_items);
         if ($active) {
             if ($matched == @stack) {
+                $line_kinds[$i] = 'fence';
                 my $marker = $active->{marker};
                 my $min    = $active->{minimum_closing_length};
                 if ($continued =~ /\A {0,3}\Q$marker\E{$min,}[ ]*\z/) {
@@ -181,14 +230,24 @@ sub analyze {
             _finish_fence($active, $offset, $lines->[$i - 1]);
             $active = undef;
         }
+        my $html_ends;
+        undef $html if $html && ($matched < $html->{depth}
+            || $html->{end} eq 'blank' && $continued !~ /\S/);
+        if ($html) {
+            $line_kinds[$i] = 'html';
+            $html_ends = $html->{end} ne 'blank' && $continued =~ $html->{end};
+        }
+        my $interrupts = !$html && defined _html_block_end($continued, 1);
         # Only a paragraph can continue lazily across missing container
         # prefixes. Literal fenced content always requires full continuation.
         my $sibling_item =
                $matched < @stack
             && $stack[$matched]{kind} eq 'list'
             && $continued =~ /\A {0,3}(?:[-+*]|[0-9]{1,9}[.)])(?: |\z)/;
-        if ($matched < @stack && $paragraph && !$sibling_item
-            && !($kind && !$matched && $i + 1 > $fm_end) && _paragraph_text($continued, 1)) {
+        if ($matched < @stack && $paragraph && !$sibling_item && !$interrupts
+            && !($kind && !$matched && $i + 1 > $fm_end) && _paragraph_text($continued, 'lazy')) {
+            $line_kinds[$i] //= 'continuation';
+            ($html, $paragraph) = (undef, 0) if $html_ends;
             if ($i + 1 > $fm_end) {
                 if (@inline_regions && $inline_regions[-1][1] == $offset) {
                     $inline_regions[-1][1] = $end;
@@ -204,6 +263,8 @@ sub analyze {
             my $span = {start_byte => $offset, end_byte => $end,
                 first_line => $i + 1, last_line => $i + 1, unterminated => 0};
             push @protected, $span;
+            $line_kinds[$i] = 'protected';
+            undef $html;
             if ($kind eq 'start') { $region = $span; $depth = 1 }
             else {push @protection_errors, {kind => 'stray-end', line => $i + 1}}
             $paragraph = 0;
@@ -219,6 +280,8 @@ sub analyze {
         $paragraph = _paragraph_text($text, $prior_paragraph) ? 1 : 0;
         my ($run, $info) = _fence_opener($text);
         if (defined $run) {
+            $line_kinds[$i] = 'fence';
+            undef $html if $html && $html->{end} eq 'blank';
             $active = {
                 revision               => 0 + $revision,
                 opener_span            => [$offset, $end],
@@ -236,6 +299,14 @@ sub analyze {
             }
             else {push @inline_regions, [$offset, $end]}
         }
+        if (!$html && !defined($run)
+            && defined(my $html_end = _html_block_end($text, $prior_paragraph))) {
+            $html = {end => $html_end, depth => scalar @stack};
+            $line_kinds[$i] = 'html';
+            $html_ends = $html_end ne 'blank' && $text =~ $html_end;
+        }
+        $line_kinds[$i] //= _line_kind($text, $prior_paragraph, $paragraph);
+        ($html, $paragraph) = (undef, 0) if $html_ends;
         $offset = $end;
     }
     push @offsets, $offset;
@@ -288,6 +359,7 @@ sub analyze {
     croak 'Internal Base coverage inconsistency; analysis aborted'
         unless join('', map {$_->bytes} @blocks) eq $bytes;
     return {blocks => \@blocks, fences => \@fences, inline_regions => \@inline_regions,
+        line_kinds => \@line_kinds,
         protected_ranges => \@protected, protection_errors => \@protection_errors};
 }
 1;
@@ -340,6 +412,10 @@ Fence metadata; see L</FENCE METADATA>.
 Half-open byte ranges for inline code scanning; see
 L</PHYSICAL LINES AND BLOCKS>.
 
+=item line_kinds
+
+One kind per physical line; see L<Markdown::Tidy::Document/line_kind($line)>.
+
 =item protected_ranges, protection_errors
 
 Protection metadata; see
@@ -364,6 +440,9 @@ C<_thematic_break>, C<_fence_opener> and C<_paragraph_text> distinguish paragrap
 continuation from new blocks. C<_open_containers> returns the remaining text
 and whether the prior paragraph continues in the same container context.
 C<_finish_fence> records implicit closure and insertion context.
+C<_html_block_end> recognizes the start of an HTML block, and C<_line_kind>
+names the kind of any other line. Neither changes which fences are recognized:
+a fence inside an HTML block is still a fence.
 These helpers never change the original source bytes.
 
 The internal C<inline_regions> view records half-open byte ranges for

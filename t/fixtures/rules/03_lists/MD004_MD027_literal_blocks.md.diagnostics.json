@@ -1,0 +1,82 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 28,
+         "message" : "Multiple spaces after blockquote symbol",
+         "policy" : "fix",
+         "rule" : "MD027"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "error",
+         "rule" : "MD032"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : true,
+      "diff" : "--- original\n+++ output\n@@ -25,4 +25,4 @@\n </div>\n +  item\n \n->  quoted\n+> quoted\n",
+      "edit_log" : [
+         {
+            "end_byte" : 130,
+            "reason" : "Multiple spaces after blockquote symbol",
+            "replacement" : " ",
+            "revision" : 0,
+            "rule_id" : "MD027",
+            "start_byte" : 128
+         }
+      ],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 22,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "error",
+         "rule" : "MD032"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 28,
+         "message" : "Multiple spaces after blockquote symbol",
+         "policy" : "fix",
+         "rule" : "MD027"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "Lists should be surrounded by blank lines",
+         "policy" : "error",
+         "rule" : "MD032"
+      }
+   ]
+}

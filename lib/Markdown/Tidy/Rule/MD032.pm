@@ -89,6 +89,7 @@ sub check {
         if (!$in_code && !$in_comment) {
             my $list_marker = ($stripped =~ /\A([*+-]|\d+\.)\s/);
             $list_marker = 0 if Markdown::Tidy::Util::List::is_thematic_break($stripped);
+            $list_marker = 0 if $doc->is_literal_line($line_no);
             # Only an ordered list starting with 1 can interrupt a paragraph.
             $list_marker = 0 if $root eq 'paragraph' && $stripped =~ /\A(\d+)\./ && $1 != 1;
             if ($list_marker && !$in_list && $prev_line !~ /\A($|\s)/) {

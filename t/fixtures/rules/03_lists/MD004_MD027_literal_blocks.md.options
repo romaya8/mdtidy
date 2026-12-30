@@ -1,0 +1,10 @@
+--config-version=1
+--all=off
+--MD004=fix
+--MD005=error
+--MD006=error
+--MD007=error
+--MD027=fix
+--MD029=error
+--MD030=error
+--MD032=error

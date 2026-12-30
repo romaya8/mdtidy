@@ -26,6 +26,7 @@ sub check {
 
     for my $cs (@$spans) {
         my $raw = $cs->{raw};
+        next if $doc->is_literal_line($cs->{line});
         # Exclude multiline code spans
         next if $raw =~ /\n/;
 
@@ -87,7 +88,8 @@ Markdown::Tidy::Rule::MD038 - Spaces inside code span elements
 =head1 DESCRIPTION
 
 Detects leading or trailing whitespace inside a recognized code span when
-the adjacent inner character is not a backtick. Spans containing LF are skipped.
+the adjacent inner character is not a backtick. Spans containing LF are skipped,
+as are indented code and HTML blocks.
 Automatic correction is unavailable because whitespace may be code content.
 
 =head1 SEE ALSO

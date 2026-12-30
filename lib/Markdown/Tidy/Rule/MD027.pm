@@ -36,7 +36,8 @@ sub _violations {
         my ($prefix, $gap, $rest) = $text =~ /\A( {0,3}(?:>[ ]?)*>)([ \t]*)(.*)\z/;
         if (   !defined($prefix)
             || $doc->is_protected_line($line_no)
-            || Markdown::Tidy::Util::Span::is_fenced_line($doc, $line_no))
+            || Markdown::Tidy::Util::Span::is_fenced_line($doc, $line_no)
+            || $doc->is_literal_line($line_no))
         {
             ($prefix_seen, @items) = ('');
             next;

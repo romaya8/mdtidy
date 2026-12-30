@@ -311,10 +311,10 @@ External targets are never modified, and the rule makes no network requests.
 =head1 HEADING IDS
 
 L<Markdown::Tidy::Util::Heading/find_headings> supplies ATX and Setext
-headings, excluding recognized fences and initial front matter. The helper
+headings, excluding recognized fences, HTML blocks, indented code, and initial
+front matter. The helper
 uses source heading text rather than rendered visible text. Formatting marks,
-link destinations, HTML text, escapes, and entities can therefore affect IDs;
-there is no separate raw-HTML or indented-code block parser for heading IDs.
+link destinations, HTML text, escapes, and entities can therefore affect IDs.
 
 Each heading's text is lowercased. Characters other than Unicode letters,
 numbers, whitespace, underscores, and hyphens are removed. Surrounding

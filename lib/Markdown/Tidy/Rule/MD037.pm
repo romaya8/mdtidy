@@ -31,7 +31,8 @@ sub check {
 
     for my $str (@$lines) {
         $line_no++;
-        if ($line_no <= $fm_end_line || ($doc->is_protected_line($line_no) || Markdown::Tidy::Util::Span::is_fenced_line($doc, $line_no))) {
+        if ($line_no <= $fm_end_line || ($doc->is_protected_line($line_no) || Markdown::Tidy::Util::Span::is_fenced_line($doc, $line_no))
+            || $doc->is_literal_line($line_no)) {
             next;
         }
 
@@ -117,7 +118,8 @@ C<* text *> or C<** text **> in a sentence. A star that starts a list item is
 not an emphasis marker, but the text of the item is checked. A thematic break
 such as C<**  **> is not reported.
 
-Initial YAML front matter and recognized fences are excluded. The check masks recognized inline code spans across all the
+Initial YAML front matter, recognized fences, indented code, and HTML blocks are
+excluded. The check masks recognized inline code spans across all the
 lines they cover, along with opaque constructs such as inline HTML tags
 and link destinations. It checks the whitespace in surrounding prose.
 An escaped asterisk or underscore in the prose causes the line to be

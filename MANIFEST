@@ -171,6 +171,10 @@ t/fixtures/rules/02_headings/MD001_headers.md
 t/fixtures/rules/02_headings/MD001_headers.md.diagnostics.json
 t/fixtures/rules/02_headings/MD001_headers.md.expected
 t/fixtures/rules/02_headings/MD001_headers.md.options
+t/fixtures/rules/02_headings/MD001_setext_underline_context.md
+t/fixtures/rules/02_headings/MD001_setext_underline_context.md.diagnostics.json
+t/fixtures/rules/02_headings/MD001_setext_underline_context.md.expected
+t/fixtures/rules/02_headings/MD001_setext_underline_context.md.options
 t/fixtures/rules/02_headings/MD001_thematic_break_after_blank.md
 t/fixtures/rules/02_headings/MD001_thematic_break_after_blank.md.diagnostics.json
 t/fixtures/rules/02_headings/MD001_thematic_break_after_blank.md.expected
@@ -215,6 +219,10 @@ t/fixtures/rules/02_headings/MD018_no_space_atx.md
 t/fixtures/rules/02_headings/MD018_no_space_atx.md.diagnostics.json
 t/fixtures/rules/02_headings/MD018_no_space_atx.md.expected
 t/fixtures/rules/02_headings/MD018_no_space_atx.md.options
+t/fixtures/rules/02_headings/MD019_literal_blocks.md
+t/fixtures/rules/02_headings/MD019_literal_blocks.md.diagnostics.json
+t/fixtures/rules/02_headings/MD019_literal_blocks.md.expected
+t/fixtures/rules/02_headings/MD019_literal_blocks.md.options
 t/fixtures/rules/02_headings/MD019_multiple_spaces_atx.md
 t/fixtures/rules/02_headings/MD019_multiple_spaces_atx.md.diagnostics.json
 t/fixtures/rules/02_headings/MD019_multiple_spaces_atx.md.expected
@@ -315,6 +323,10 @@ t/fixtures/rules/02_headings/MD041_front_matter_unterminated.md
 t/fixtures/rules/02_headings/MD041_front_matter_unterminated.md.diagnostics.json
 t/fixtures/rules/02_headings/MD041_front_matter_unterminated.md.expected
 t/fixtures/rules/02_headings/MD041_front_matter_unterminated.md.options
+t/fixtures/rules/03_lists/MD004_MD027_literal_blocks.md
+t/fixtures/rules/03_lists/MD004_MD027_literal_blocks.md.diagnostics.json
+t/fixtures/rules/03_lists/MD004_MD027_literal_blocks.md.expected
+t/fixtures/rules/03_lists/MD004_MD027_literal_blocks.md.options
 t/fixtures/rules/03_lists/MD004_adjacent_lists.md
 t/fixtures/rules/03_lists/MD004_adjacent_lists.md.diagnostics.json
 t/fixtures/rules/03_lists/MD004_adjacent_lists.md.expected
@@ -691,6 +703,10 @@ t/fixtures/rules/04_links_spans/MD036_MD037_list_item.md
 t/fixtures/rules/04_links_spans/MD036_MD037_list_item.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD036_MD037_list_item.md.expected
 t/fixtures/rules/04_links_spans/MD036_MD037_list_item.md.options
+t/fixtures/rules/04_links_spans/MD036_MD037_literal_blocks.md
+t/fixtures/rules/04_links_spans/MD036_MD037_literal_blocks.md.diagnostics.json
+t/fixtures/rules/04_links_spans/MD036_MD037_literal_blocks.md.expected
+t/fixtures/rules/04_links_spans/MD036_MD037_literal_blocks.md.options
 t/fixtures/rules/04_links_spans/MD036_after_heading.md
 t/fixtures/rules/04_links_spans/MD036_after_heading.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD036_after_heading.md.expected
@@ -1054,6 +1070,7 @@ t/fixtures/rules/10_protection/MD308_nested.md.options
 t/lib/Markdown/Tidy/Test/Rules.pm
 xt/author/distmeta.t
 xt/author/emphasis-pandoc.t
+xt/author/headings-pandoc.t
 xt/author/pod-coverage.t
 xt/author/pod-syntax.t
 xt/author/staged-install.t

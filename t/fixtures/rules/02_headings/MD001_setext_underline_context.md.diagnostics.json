@@ -1,0 +1,117 @@
+{
+   "check" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "Header levels should only increment by one level at a time.",
+         "policy" : "error",
+         "rule" : "MD001"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Header style.",
+         "policy" : "error",
+         "rule" : "MD003"
+      },
+      {
+         "column" : 3,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 17,
+         "message" : "Multiple top level headers in the same document.",
+         "policy" : "error",
+         "rule" : "MD025"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 22,
+         "message" : "Header levels should only increment by one level at a time.",
+         "policy" : "error",
+         "rule" : "MD001"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 1,
+         "message" : "Header style.",
+         "policy" : "error",
+         "rule" : "MD003"
+      },
+      {
+         "column" : 3,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 17,
+         "message" : "Multiple top level headers in the same document.",
+         "policy" : "error",
+         "rule" : "MD025"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 22,
+         "message" : "Header levels should only increment by one level at a time.",
+         "policy" : "error",
+         "rule" : "MD001"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 1,
+         "message" : "Header style.",
+         "policy" : "error",
+         "rule" : "MD003"
+      },
+      {
+         "column" : 3,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 17,
+         "message" : "Multiple top level headers in the same document.",
+         "policy" : "error",
+         "rule" : "MD025"
+      }
+   ]
+}

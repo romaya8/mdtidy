@@ -1,0 +1,6 @@
+--config-version=1
+--all=off
+--MD001=error
+--MD003=error
+--MD003-style=setext-with-atx
+--MD025=error

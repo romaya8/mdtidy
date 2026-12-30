@@ -26,7 +26,8 @@ sub check {
     my $line_no = 0;
     for my $line (@$lines) {
         $line_no++;
-        next if ($doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no));
+        next if $doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no)
+            || $doc->is_literal_line($line_no);
 
         (my $text = $line) =~ s/(?:\r\n|\r|\n)\z//;
         if ($text =~ /\A( {0,3})(#{1,6})(?!#)([ \t]{2,})([^ \t].*)\z/) {
@@ -58,7 +59,8 @@ sub tidy {
     for my $line (@$lines) {
         $line_no++;
         my $len = length($line);
-        if (($doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no))) {
+        if ($doc->is_protected_line($line_no) || $doc->is_fenced_line($line_no)
+            || $doc->is_literal_line($line_no)) {
             $offset += $len;
             next;
         }
@@ -127,7 +129,8 @@ See L<Markdown::Tidy::Rules> for the result and policy contract.
 Report ATX headings with two or more spaces or tabs separating the opening
 hash sequence from heading text. Only lines with zero to three leading spaces
 and one to six hash characters followed by two or more spaces or tabs before
-non-whitespace content are checked. Lines inside fenced code blocks are ignored.
+non-whitespace content are checked. Lines inside fenced code blocks
+and HTML blocks are ignored.
 
 =head1 RULE METADATA
 

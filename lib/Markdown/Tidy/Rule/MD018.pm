@@ -47,6 +47,7 @@ sub _candidates {
             :                                                   'text';
         if (   !$doc->is_protected_line($line_no)
             && !$doc->is_fenced_line($line_no)
+            && !$doc->is_literal_line($line_no)
             && $text =~ /\A( {0,3})(#{1,6})(?!#)[^ \t#]/)
         {
             my ($indent, $hashes) = ($1, $2);
@@ -144,7 +145,7 @@ See L<Markdown::Tidy::Rules> for the result and policy contract.
 Report ATX headings that lack whitespace after their opening hash sequence.
 Only lines with zero to three leading spaces and one to six hash characters
 immediately followed by non-whitespace content are checked. Lines inside
-fenced code blocks are ignored.
+fenced code blocks and HTML blocks are ignored.
 
 Two or more hashes (C<##text>) are always treated as a heading. A single hash
 may also start a tag such as C<#hashtag>, so its position decides intent: on the

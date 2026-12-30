@@ -37,7 +37,6 @@ sub check {
 
     my @diagnostics;
     my $num_lines = scalar(@$lines);
-    my $block_end;
 
     for my $i (0 .. $#$lines) {
         my $line_no = $i + 1;
@@ -45,14 +44,9 @@ sub check {
             next;
         }
 
-        # Single-line paragraph check: a blank line, a document boundary, a heading or a
-        # thematic break must come before, a blank line or a document boundary after
-        if ($i > $fm_end_line && $lines->[$i - 1] !~ /\A\s*\z/) {
-            # Four spaces make it indented code here.
-            next if $lines->[$i] !~ /\A {0,3}[*_]/;
-            $block_end //= _block_end_lines($doc, $lines);
-            next if !$block_end->{$i};
-        }
+        # A paragraph of one line: it starts here, and a blank line or a document
+        # boundary comes after it.
+        next if $doc->line_kind($line_no) ne 'paragraph';
         if ($i < $#$lines) {
             (my $next = $lines->[$i + 1]) =~ s/(?:\r\n|\r|\n)\z//;
             next if $next !~ /\A\s*\z/;
@@ -67,9 +61,6 @@ sub check {
         }
         (my $trimmed = $str) =~ s/\A\s+//;
         $trimmed =~ s/\s+\z//;
-
-        # "***" and "_ _ _" are thematic breaks, not emphasis around a marker.
-        next if Markdown::Tidy::Util::List::is_thematic_break($trimmed);
 
         # "* b *" is a list item: a space follows its first star.
         next if Markdown::Tidy::Util::List::container_prefix_length($trimmed);
@@ -96,25 +87,6 @@ sub check {
     }
 
     return \@diagnostics;
-}
-
-# Numbers of the lines that end a heading or are a thematic break.
-sub _block_end_lines {
-    my ($doc, $lines) = @_;
-    my %end;
-    for my $i (0 .. $#$lines) {
-        $end{$i + 1} = 1
-            if $lines->[$i] =~ /\A {0,3}([^\r\n]*)/ && Markdown::Tidy::Util::List::is_thematic_break($1);
-    }
-    for my $heading (@{Markdown::Tidy::Util::Heading::find_headings($doc)}) {
-        my ($line, $underline) = @$heading{qw(line underline_line)};
-        # "===" and "--" are plain text after a quote, a list item, a thematic
-        # break or another underline.
-        next if $underline && ($end{$line}
-            || Markdown::Tidy::Util::List::container_prefix_length($lines->[$line - 1]));
-        $end{$underline // $line} = 1;
-    }
-    return \%end;
 }
 
 sub tidy {
@@ -153,11 +125,11 @@ Markdown::Tidy::Rule::MD036 - Emphasis used instead of a header
 =head1 DESCRIPTION
 
 Detects single-line paragraphs consisting entirely of emphasis or strong
-emphasis. A blank line, the start of the document, a heading or a thematic break
-must come directly before the line, and a blank line or the end of the document
-directly after it. Initial YAML front matter and recognized fenced-code lines
-are excluded, as are emphasized text containing inline links or angle-bracket
-content.
+emphasis. The paragraph must start at this line, for example after a blank line,
+a heading, a thematic break or a closing code fence, and a blank line or the end
+of the document must follow directly. Initial YAML front matter, fenced and
+indented code, and HTML blocks are excluded, as are emphasized text containing
+inline links or angle-bracket content.
 
 A thematic break such as C<***> or C<_ _ _> is not emphasis and is not reported.
 Neither is a list item such as C<* text *>.

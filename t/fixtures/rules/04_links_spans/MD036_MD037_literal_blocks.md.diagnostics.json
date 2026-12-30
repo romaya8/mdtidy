@@ -1,0 +1,216 @@
+{
+   "check" : [
+      {
+         "column" : 29,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 30,
+         "message" : "Bare URL used",
+         "policy" : "error",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 24,
+         "message" : "Emphasis used instead of a header",
+         "policy" : "error",
+         "rule" : "MD036"
+      },
+      {
+         "column" : 5,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 28,
+         "message" : "Emphasis used instead of a header",
+         "policy" : "error",
+         "rule" : "MD036"
+      },
+      {
+         "column" : 6,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 30,
+         "message" : "Spaces inside emphasis markers",
+         "policy" : "error",
+         "rule" : "MD037"
+      },
+      {
+         "column" : 14,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 30,
+         "message" : "Spaces inside code span elements",
+         "policy" : "error",
+         "rule" : "MD038"
+      },
+      {
+         "column" : 20,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 30,
+         "message" : "Spaces inside link text",
+         "policy" : "error",
+         "rule" : "MD039"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 29,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 30,
+         "message" : "Bare URL used",
+         "policy" : "error",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 24,
+         "message" : "Emphasis used instead of a header",
+         "policy" : "error",
+         "rule" : "MD036"
+      },
+      {
+         "column" : 5,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 28,
+         "message" : "Emphasis used instead of a header",
+         "policy" : "error",
+         "rule" : "MD036"
+      },
+      {
+         "column" : 6,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 30,
+         "message" : "Spaces inside emphasis markers",
+         "policy" : "error",
+         "rule" : "MD037"
+      },
+      {
+         "column" : 14,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 30,
+         "message" : "Spaces inside code span elements",
+         "policy" : "error",
+         "rule" : "MD038"
+      },
+      {
+         "column" : 20,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 30,
+         "message" : "Spaces inside link text",
+         "policy" : "error",
+         "rule" : "MD039"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 29,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 30,
+         "message" : "Bare URL used",
+         "policy" : "error",
+         "rule" : "MD034"
+      },
+      {
+         "column" : 1,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 24,
+         "message" : "Emphasis used instead of a header",
+         "policy" : "error",
+         "rule" : "MD036"
+      },
+      {
+         "column" : 5,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 28,
+         "message" : "Emphasis used instead of a header",
+         "policy" : "error",
+         "rule" : "MD036"
+      },
+      {
+         "column" : 6,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 30,
+         "message" : "Spaces inside emphasis markers",
+         "policy" : "error",
+         "rule" : "MD037"
+      },
+      {
+         "column" : 14,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 30,
+         "message" : "Spaces inside code span elements",
+         "policy" : "error",
+         "rule" : "MD038"
+      },
+      {
+         "column" : 20,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 30,
+         "message" : "Spaces inside link text",
+         "policy" : "error",
+         "rule" : "MD039"
+      }
+   ]
+}
