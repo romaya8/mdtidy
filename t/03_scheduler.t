@@ -236,7 +236,7 @@ subtest 'non-fixing rules return valid continue action under fix policy' => sub 
         MD034 => "See https://example.com here.\n",
         MD036 => "**Not a header**\n\nParagraph.\n",
         MD037 => "Some * bold * here.\n",
-        MD038 => "Some ` code ` here.\n",
+        MD038 => "Some ` code` here.\n",
         MD039 => "Some [ link ](https://example.com) here.\n",
     );
     for my $id (sort keys %inputs) {

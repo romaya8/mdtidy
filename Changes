@@ -54,8 +54,8 @@ Unreleased
       "`a[` or b](c)", are no longer read as part of a link; a link with a
       bracket in the code of its label, such as "[`a]b`](cde)", is now checked
     - MD033: "<b" before a code span with ">" in it is no longer taken for a tag
-    - MD038: the space on both sides that code needs when it starts or ends with
-      a backtick, as in "`` $` ``", is no longer reported
+    - MD038: one space on both sides of the code, as in "` x `" or "`` $` ``",
+      is no longer reported, because it is not part of the rendered code
     - MD005, MD007, MD029, MD030: a paragraph line starting with a number other
       than 1, such as "1970. more text", is no longer taken for a list item,
       also in nested lists and quotes and after a code block; mdl still

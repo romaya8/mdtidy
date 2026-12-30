@@ -2,7 +2,7 @@
 
     **code**
 
-    a * b * c ` d ` [ e ](f) http://example.com/
+    a * b * c `  d` [ e ](f) http://example.com/
 
 <div>
 # H
@@ -12,7 +12,7 @@
 
 <!--
 
-** raw ** ` raw ` [ raw ](x) http://example.com/
+** raw ** `  raw` [ raw ](x) http://example.com/
 
 **raw**
 
@@ -27,4 +27,4 @@ fence
 
     **In an item**
 
-text ** b ** ` c ` [ d ](e) http://example.com/
+text ** b ** `  c` [ d ](e) http://example.com/

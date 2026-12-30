@@ -1,12 +1,56 @@
 {
    "check" : [
       {
-         "column" : 9,
+         "column" : 14,
          "correction" : {
             "message" : null,
             "status" : "not-requested"
          },
-         "line" : 3,
+         "line" : 5,
+         "message" : "Spaces inside code span elements",
+         "policy" : "fix",
+         "rule" : "MD038"
+      },
+      {
+         "column" : 13,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Spaces inside code span elements",
+         "policy" : "fix",
+         "rule" : "MD038"
+      },
+      {
+         "column" : 13,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Spaces inside code span elements",
+         "policy" : "fix",
+         "rule" : "MD038"
+      },
+      {
+         "column" : 12,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Spaces inside code span elements",
+         "policy" : "fix",
+         "rule" : "MD038"
+      },
+      {
+         "column" : 20,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 13,
          "message" : "Spaces inside code span elements",
          "policy" : "fix",
          "rule" : "MD038"
@@ -24,12 +68,56 @@
    },
    "tidy_after" : [
       {
-         "column" : 9,
+         "column" : 14,
          "correction" : {
             "message" : "Automatic repair is unavailable; spaces inside code spans require editorial review.",
             "status" : "unavailable"
          },
-         "line" : 3,
+         "line" : 5,
+         "message" : "Spaces inside code span elements",
+         "policy" : "fix",
+         "rule" : "MD038"
+      },
+      {
+         "column" : 13,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; spaces inside code spans require editorial review.",
+            "status" : "unavailable"
+         },
+         "line" : 7,
+         "message" : "Spaces inside code span elements",
+         "policy" : "fix",
+         "rule" : "MD038"
+      },
+      {
+         "column" : 13,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; spaces inside code spans require editorial review.",
+            "status" : "unavailable"
+         },
+         "line" : 9,
+         "message" : "Spaces inside code span elements",
+         "policy" : "fix",
+         "rule" : "MD038"
+      },
+      {
+         "column" : 12,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; spaces inside code spans require editorial review.",
+            "status" : "unavailable"
+         },
+         "line" : 11,
+         "message" : "Spaces inside code span elements",
+         "policy" : "fix",
+         "rule" : "MD038"
+      },
+      {
+         "column" : 20,
+         "correction" : {
+            "message" : "Automatic repair is unavailable; spaces inside code spans require editorial review.",
+            "status" : "unavailable"
+         },
+         "line" : 13,
          "message" : "Spaces inside code span elements",
          "policy" : "fix",
          "rule" : "MD038"
@@ -37,12 +125,56 @@
    ],
    "tidy_before" : [
       {
-         "column" : 9,
+         "column" : 14,
          "correction" : {
             "message" : null,
             "status" : "not-requested"
          },
-         "line" : 3,
+         "line" : 5,
+         "message" : "Spaces inside code span elements",
+         "policy" : "fix",
+         "rule" : "MD038"
+      },
+      {
+         "column" : 13,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 7,
+         "message" : "Spaces inside code span elements",
+         "policy" : "fix",
+         "rule" : "MD038"
+      },
+      {
+         "column" : 13,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Spaces inside code span elements",
+         "policy" : "fix",
+         "rule" : "MD038"
+      },
+      {
+         "column" : 12,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Spaces inside code span elements",
+         "policy" : "fix",
+         "rule" : "MD038"
+      },
+      {
+         "column" : 20,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 13,
          "message" : "Spaces inside code span elements",
          "policy" : "fix",
          "rule" : "MD038"

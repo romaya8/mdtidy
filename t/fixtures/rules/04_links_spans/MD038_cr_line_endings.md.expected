@@ -1,1 +1,1 @@
-# Code SpansHere is ` code ` with spaces inside.
+# Code SpansHere is ` code` with a space inside.
