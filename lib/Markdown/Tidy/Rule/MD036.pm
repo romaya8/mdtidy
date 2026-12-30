@@ -63,6 +63,9 @@ sub check {
         (my $trimmed = $str) =~ s/\A\s+//;
         $trimmed =~ s/\s+\z//;
 
+        # "***" and "_ _ _" are thematic breaks, not emphasis around a marker.
+        next if $trimmed =~ /\A(?:(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})\z/;
+
         if ($trimmed =~ /\A(\*{1,2}|_{1,2})(.*?)\1\z/) {
             my ($marker, $inner) = ($1, $2);
             # Exclude empty inner text or links or html tags
@@ -126,6 +129,8 @@ Detects single-line paragraphs consisting entirely of emphasis or strong
 emphasis, surrounded by blank lines or document boundaries. Initial YAML front
 matter and recognized fenced-code lines are excluded, as are emphasized text
 containing inline links or angle-bracket content.
+
+A thematic break such as C<***> or C<_ _ _> is not emphasis and is not reported.
 
 C<punctuation> (string; default C<.,;:!?>) lists terminal characters that exempt
 a paragraph. An empty string removes that exemption. Automatic conversion to a

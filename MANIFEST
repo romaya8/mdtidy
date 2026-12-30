@@ -691,6 +691,10 @@ t/fixtures/rules/04_links_spans/MD036_emphasis_header.md
 t/fixtures/rules/04_links_spans/MD036_emphasis_header.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD036_emphasis_header.md.expected
 t/fixtures/rules/04_links_spans/MD036_emphasis_header.md.options
+t/fixtures/rules/04_links_spans/MD036_thematic_break.md
+t/fixtures/rules/04_links_spans/MD036_thematic_break.md.diagnostics.json
+t/fixtures/rules/04_links_spans/MD036_thematic_break.md.expected
+t/fixtures/rules/04_links_spans/MD036_thematic_break.md.options
 t/fixtures/rules/04_links_spans/MD037_inline_code_spaces.md
 t/fixtures/rules/04_links_spans/MD037_inline_code_spaces.md.diagnostics.json
 t/fixtures/rules/04_links_spans/MD037_inline_code_spaces.md.expected
