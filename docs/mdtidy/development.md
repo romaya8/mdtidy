@@ -90,7 +90,9 @@ prove -lv xt/release/rule-coverage.t
 
 `xt/author/emphasis-pandoc.t` generates lines of emphasis and list markers and
 checks that MD036 and MD037 do not report a line that `pandoc` reads as a list
-item or a thematic break. It is skipped without `pandoc`.
+item or a thematic break. It also checks which lines directly before the
+emphasis, such as a heading, make MD036 report it. It is skipped without
+`pandoc`.
 
 The distribution version comes from `lib/Markdown/Tidy.pm`. Runtime dependency
 minimums include IO::Any 0.09, Moose 2.4000, and
