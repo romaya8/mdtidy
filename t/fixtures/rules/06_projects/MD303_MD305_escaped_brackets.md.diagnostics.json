@@ -1,0 +1,249 @@
+{
+   "check" : [
+      {
+         "column" : 15,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 37,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 58,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 30,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 9,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 53,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Missing local heading anchor",
+         "policy" : "error",
+         "rule" : "MD305"
+      },
+      {
+         "column" : 39,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 13,
+         "message" : "Missing local heading anchor",
+         "policy" : "error",
+         "rule" : "MD305"
+      }
+   ],
+   "result" : {
+      "attempts" : 1,
+      "changed" : false,
+      "diff" : "",
+      "edit_log" : [],
+      "exhausted" : false,
+      "has_warnings" : false,
+      "incomplete" : false,
+      "is_valid" : false
+   },
+   "tidy_after" : [
+      {
+         "column" : 15,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 9,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 37,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 9,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 58,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 9,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 30,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 11,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 9,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 18,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 53,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 11,
+         "message" : "Missing local heading anchor",
+         "policy" : "error",
+         "rule" : "MD305"
+      },
+      {
+         "column" : 39,
+         "correction" : {
+            "message" : null,
+            "status" : "not-permitted"
+         },
+         "line" : 13,
+         "message" : "Missing local heading anchor",
+         "policy" : "error",
+         "rule" : "MD305"
+      }
+   ],
+   "tidy_before" : [
+      {
+         "column" : 15,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 37,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 58,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 9,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 30,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 9,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 18,
+         "message" : "Missing referenced file",
+         "policy" : "error",
+         "rule" : "MD303"
+      },
+      {
+         "column" : 53,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 11,
+         "message" : "Missing local heading anchor",
+         "policy" : "error",
+         "rule" : "MD305"
+      },
+      {
+         "column" : 39,
+         "correction" : {
+            "message" : null,
+            "status" : "not-requested"
+         },
+         "line" : 13,
+         "message" : "Missing local heading anchor",
+         "policy" : "error",
+         "rule" : "MD305"
+      }
+   ]
+}

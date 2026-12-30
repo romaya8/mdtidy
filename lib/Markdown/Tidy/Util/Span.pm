@@ -248,6 +248,13 @@ sub is_in_code_span {
     return overlaps($ranges, $offset, $offset + 1);
 }
 
+sub mask_escaped_brackets {
+    my ($text) = @_;
+    # Consume every escape, so that the second backslash of a pair escapes nothing.
+    $text =~ s{\\([[:punct:]])}{$1 eq '[' || $1 eq ']' ? 'xx' : "\\$1"}age;
+    return $text;
+}
+
 sub masked_code_lines {
     my ($doc, $fill, $lines) = @_;
     return _masked_lines($doc, $fill, _code_spans($doc), $lines);
@@ -369,6 +376,13 @@ simple reference definitions at the start of an inline region.
 =head2 is_in_code_span($document, $byte_offset)
 
 Return true if the byte offset falls inside an inline code span.
+
+=head2 mask_escaped_brackets($text)
+
+Return a copy of the text with each backslash-escaped square bracket replaced
+by two ordinary characters. The brackets that remain can delimit a link, and
+all character columns stay the same. Read labels and destinations from the
+original text at the matched offsets.
 
 =head2 masked_code_lines($document, $fill, $lines)
 

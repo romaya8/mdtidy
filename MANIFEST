@@ -947,6 +947,10 @@ t/fixtures/rules/06_projects/MD302_warn.md
 t/fixtures/rules/06_projects/MD302_warn.md.diagnostics.json
 t/fixtures/rules/06_projects/MD302_warn.md.expected
 t/fixtures/rules/06_projects/MD302_warn.md.options
+t/fixtures/rules/06_projects/MD303_MD305_escaped_brackets.md
+t/fixtures/rules/06_projects/MD303_MD305_escaped_brackets.md.diagnostics.json
+t/fixtures/rules/06_projects/MD303_MD305_escaped_brackets.md.expected
+t/fixtures/rules/06_projects/MD303_MD305_escaped_brackets.md.options
 t/fixtures/rules/06_projects/MD303_missing_file.md
 t/fixtures/rules/06_projects/MD303_missing_file.md.diagnostics.json
 t/fixtures/rules/06_projects/MD303_missing_file.md.expected

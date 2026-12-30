@@ -43,7 +43,7 @@ sub check {
         my ($raw) = ($raw_line =~ /\A(.*?)(\r\n|\r|\n)?\z/s);
         my $str = eval { decode('UTF-8', $raw, FB_CROAK) } // $raw;
 
-        if ($str =~ /\A\s*\[([^\]]+)\]:\s*(\S+)/) {
+        if ($str =~ /\A\s*\[((?:[^\]\\]|\\.)+)\]:\s*(\S+)/) {
             my $label = lc($1);
             my $dest = $2;
             my $dest_col = index($str, $dest) + 1;
@@ -55,12 +55,13 @@ sub check {
         }
 
         next if $doc->is_protected_line($cur_line_no);
-        while ($str =~ /!?\[(?:[^\]]*)\]\[([^\]]*)\]/g) {
-            my $label = $1;
+        my $links = Markdown::Tidy::Util::Span::mask_escaped_brackets($str);
+        while ($links =~ /!?\[(?:[^\]]*)\]\[([^\]]*)\]/g) {
+            my $label = substr($str, $-[1], $+[1] - $-[1]);
             $used_refs{lc($label)} = 1 if length($label);
         }
-        while ($str =~ /!?\[([^\]]+)\](?![(:\[])/g) {
-            my $label = $1;
+        while ($links =~ /!?\[([^\]]+)\](?![(:\[])/g) {
+            my $label = substr($str, $-[1], $+[1] - $-[1]);
             $used_refs{lc($label)} = 1;
         }
     }
@@ -78,8 +79,9 @@ sub check {
         my ($raw) = ($raw_line =~ /\A(.*?)(\r\n|\r|\n)?\z/s);
         my $str = eval { decode('UTF-8', $raw, FB_CROAK) } // $raw;
 
-        while ($str =~ /!?\[(?:[^\]]*)\]\(([^)\s]+)(?:\s+[^)]*)?\)/g) {
-            my $dest = $1;
+        my $links = Markdown::Tidy::Util::Span::mask_escaped_brackets($str);
+        while ($links =~ /!?\[(?:[^\]]*)\]\(([^)\s]+)(?:\s+[^)]*)?\)/g) {
+            my $dest = substr($str, $-[1], $+[1] - $-[1]);
             my $dest_char_col = $-[1];
             my $match_prefix_bytes = length(encode('UTF-8', substr($str, 0, $dest_char_col)));
             my $match_byte = $line_start_byte + $match_prefix_bytes;
@@ -217,9 +219,10 @@ or check fragments; MD305 handles heading anchors separately.
 
 Recognized fenced-code lines are skipped, and inline-link destinations inside
 recognized code spans are ignored. Reference collection is line-based and
-does not exclude inline code spans. There is no separate exclusion for
-indented code, escaped link syntax, or front matter in this rule. No network
-requests are made, and target files are never changed.
+does not exclude inline code spans. A backslash-escaped square bracket does
+not delimit a link. There is no separate exclusion for indented code or front
+matter in this rule. No network requests are made, and target files are never
+changed.
 
 =head1 METHODS
 

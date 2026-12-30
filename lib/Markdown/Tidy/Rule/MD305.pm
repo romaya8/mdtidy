@@ -54,7 +54,7 @@ sub check {
         my ($raw) = ($raw_line =~ /\A(.*?)(\r\n|\r|\n)?\z/s);
         my $str = eval { my $c = $raw; decode('UTF-8', $c, FB_CROAK) } // $raw;
 
-        if ($str =~ /\A\s*\[([^\]]+)\]:\s*(\S+)/) {
+        if ($str =~ /\A\s*\[((?:[^\]\\]|\\.)+)\]:\s*(\S+)/) {
             my $label = lc($1);
             my $dest = $2;
             my $dest_col = index($str, $dest) + 1;
@@ -67,12 +67,13 @@ sub check {
 
         # Track used reference links (excluding images ![...])
         next if $doc->is_protected_line($cur_line_no);
-        while ($str =~ /(?<!\!)\[(?:[^\]]*)\]\[([^\]]*)\]/g) {
-            my $label = $1;
+        my $links = Markdown::Tidy::Util::Span::mask_escaped_brackets($str);
+        while ($links =~ /(?<!\!)\[(?:[^\]]*)\]\[([^\]]*)\]/g) {
+            my $label = substr($str, $-[1], $+[1] - $-[1]);
             $used_refs{lc($label)} = 1 if length($label);
         }
-        while ($str =~ /(?<!\!)\[([^\]]+)\](?![(:\[])/g) {
-            my $label = $1;
+        while ($links =~ /(?<!\!)\[([^\]]+)\](?![(:\[])/g) {
+            my $label = substr($str, $-[1], $+[1] - $-[1]);
             $used_refs{lc($label)} = 1;
         }
     }
@@ -216,15 +217,16 @@ sub check {
         my $str = eval { decode('UTF-8', $copy, FB_CROAK) } // $raw;
 
         # Match inline links: [text](dest) not preceded by !
-        while ($str =~ /(?<!\!)\[(?:[^\]]*)\]\(([^)]+)\)/g) {
-            my $raw_dest = $1;
+        my $links = Markdown::Tidy::Util::Span::mask_escaped_brackets($str);
+        while ($links =~ /(?<!\!)\[(?:[^\]]*)\]\(([^)]+)\)/g) {
+            my $raw_dest = substr($str, $-[1], $+[1] - $-[1]);
+            my $col = $-[1] + 1;
             my $dest = ($raw_dest =~ /\A<([^>]+)>(?:\s+.*)?\z/s)
                 ? $1
                 : ($raw_dest =~ /\A(\S+)(?:\s+.*)?\z/s)
                 ? $1
                 : $raw_dest;
 
-            my $col = index($str, $raw_dest) + 1;
             $check_destination->($dest, $cur_line_no, $col);
         }
     }
@@ -342,8 +344,9 @@ is absent from the target's ID set. The message does not include the target or
 requested anchor. A used reference definition is checked once; undefined labels
 and unused definitions produce no finding.
 
-Recognized fenced-code lines are skipped. Inline code spans, escaped syntax,
-indented code, and front matter are not separately masked during link scanning.
+Recognized fenced-code lines are skipped. A backslash-escaped square bracket
+does not delimit a link. Inline code spans, indented code, and front matter are
+not separately masked during link scanning.
 Image destinations and raw HTML attributes are outside scope.
 
 =head2 tidy(document => $document, params => $params)

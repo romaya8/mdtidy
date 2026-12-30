@@ -30,6 +30,11 @@ Unreleased
     - MD032: a thematic break written "* * *" or "- - -" is no longer taken for a
       list item; as with "---", only a list directly before or after it is
       reported; mdl still reports the line itself
+    - MD303, MD305: an escaped bracket, as in "\[ab](cde)", is no longer read
+      as part of a link; a link with escaped brackets in its label, such as
+      "[a\]b](cde)", is now checked
+    - MD305: with the same destination twice on a line, each finding has its
+      own column
     - README and Markdown::Tidy POD: "See also" lists similar projects
     - POD: every public method of Block, Document, Edit, Edits, Rules and
       Role::Base has its own entry
